@@ -7,7 +7,7 @@
    Browser only (needs a canvas). No libraries. Used by admin.html. */
 (function () {
   "use strict";
-  var P = { W: 78, H: 93.6, T: 2.4, FOOT: 36, ANG: 75, R: 10, INL: 0.8, RES: 0.2, BED: 250, GAP: 5, MINFONT: 5 };
+  var P = { W: 78, H: 93.6, T: 1.6, FOOT: 28, FOOTW: 50, ANG: 75, R: 10, INL: 0.6, RES: 0.2, BED: 250, GAP: 5, MINFONT: 5 };
   var FAMILY = '"Bricolage Grotesque", "Arial Black", Arial, sans-serif';
 
   function ready() { try { return Promise.all([document.fonts.load('800 20px "Bricolage Grotesque"'), document.fonts.load('700 20px "Bricolage Grotesque"'), document.fonts.load('400 20px "Instrument Serif"'), document.fonts.load('500 20px "JetBrains Mono"')]).catch(function () {}); } catch (e) { return Promise.resolve(); } }
@@ -189,7 +189,7 @@
     boxes(R, function (v) { return v === 2; }, 0, zi, text);
     var a = P.ANG * Math.PI / 180, sy = P.FOOT * Math.cos(a), sz = P.FOOT * Math.sin(a), tw = T / Math.sin(a);
     var yz = [[0, T], [tw, T], [tw + sy, T + sz], [sy, T + sz]], hp = [];
-    [0, W].forEach(function (x) { yz.forEach(function (p) { hp.push([x, p[0], p[1]]); }); });
+    [(W - P.FOOTW) / 2, (W + P.FOOTW) / 2].forEach(function (x) { yz.forEach(function (p) { hp.push([x, p[0], p[1]]); }); });   /* the foot is narrower than the plate to save plastic */
     body.hex(hp);                                  /* the foot leans 15 degrees over the face, so the face leans back when it stands */
     return { parts: [body, detail, text], warn: R.warn };
   }
@@ -243,7 +243,7 @@
     var rel = '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>';
     /* Slicer settings (Bambu / Orca style, which Elegoo Slicer reads): each colour part goes on its own filament, 1 = stand, 2 = detail, 3 = text. */
     var cfg = '<?xml version="1.0" encoding="UTF-8"?><config>' + cfgObjs + "</config>";
-    return { blob: zip([{ name: "[Content_Types].xml", data: ct }, { name: "_rels/.rels", data: rel }, { name: "3D/3dmodel.model", data: model }, { name: "Metadata/model_settings.config", data: cfg }].concat(opts && opts.colours ? [{ name: "Metadata/project_settings.config", data: JSON.stringify({ filament_colour: colours.map(function (c) { return c.toUpperCase(); }), filament_type: ["PLA", "PLA", "PLA"] }) }] : [])), warn: B.warn, onFile: n, perPlate: pl.per, mesh: B, model: model };
+    return { blob: zip([{ name: "[Content_Types].xml", data: ct }, { name: "_rels/.rels", data: rel }, { name: "3D/3dmodel.model", data: model }, { name: "Metadata/model_settings.config", data: cfg }].concat([{ name: "Metadata/project_settings.config", data: JSON.stringify({ filament_colour: colours.map(function (c) { return c.toUpperCase(); }), filament_type: ["PLA", "PLA", "PLA"], layer_height: "0.2", initial_layer_print_height: "0.2", wall_loops: "2", top_shell_layers: "3", bottom_shell_layers: "3", sparse_infill_density: "10%" }) }])), warn: B.warn, onFile: n, perPlate: pl.per, mesh: B, model: model };
   }
   var api = { make3mf: make3mf, build: build, params: P, plan: plan, ready: ready };
   if (typeof window !== "undefined") window.Stand3D = api; if (typeof module !== "undefined") module.exports = api;

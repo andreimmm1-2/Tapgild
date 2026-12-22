@@ -385,7 +385,7 @@
               <div class="card"><h3>Stand design</h3><div id="dsvg" style="margin:0 auto"></div><dl class="kv" id="ddesign" style="margin-top:0.8rem"></dl></div>
               <div class="card"><h3>Print job</h3>
               <p class="note" style="margin:.4rem 0 0">A sheet for the printer: a picture of the stand, the colours to load, and the exact words. One page per stand in the order.</p>
-              <p style="margin-top:.6rem"><button type="button" class="primary" id="d3mf">Download print file (3MF)</button> <label style="display:inline-flex;gap:.4rem;align-items:center;color:var(--ink);margin:0"><input id="dexp" type="checkbox"> try built-in colours (experimental)</label> <button type="button" id="dprint">Print job sheet</button> <button type="button" id="ddl">Download SVG</button></p>
+              <p style="margin-top:.6rem"><button type="button" class="primary" id="d3mf">Download print file (3MF)</button> <button type="button" id="dprint">Print job sheet</button> <button type="button" id="ddl">Download SVG</button></p>
               <p class="note" id="d3note" style="margin-top:.4rem"></p>
               <p class="note">The 3MF opens in Elegoo Slicer with the stand, detail and text as three separate colour parts. The SVG is a flat picture of the front, just for reference.</p>
               </div>
@@ -493,7 +493,7 @@
       <section id="v-queue" hidden>
         <div class="pagehead"><h2>Print queue</h2><span class="note">Approved and paid orders, ready to print</span></div>
         <div class="card" style="margin-bottom:1rem">
-          <p style="margin:0"><button class="primary" id="q3mf">Download print files (3MF)</button> <label style="display:inline-flex;gap:.4rem;align-items:center;color:var(--ink);margin:0"><input id="qexp" type="checkbox"> try built-in colours (experimental)</label> <button id="qprint">Print job sheets</button> <button id="qdone">Mark selected as printed</button> <span class="note" id="qsum"></span></p>
+          <p style="margin:0"><button class="primary" id="q3mf">Download print files (3MF)</button> <button id="qprint">Print job sheets</button> <button id="qdone">Mark selected as printed</button> <span class="note" id="qsum"></span></p>
           <p class="note">One page per stand: a picture, the colours to load, and the exact words. Stands default to what was ordered (1 per stand, 2 per bundle). Change the number if you need to. Colours marked NOT IN STOCK need changing with the customer first.</p></div>
         <div class="tablewrap"><table><thead><tr><th></th><th>Order</th><th>Stand</th><th>Shop</th><th>Colours</th><th>Stands</th></tr></thead><tbody id="qtable"></tbody></table><p id="qempty" class="empty" hidden>Nothing is waiting to be printed. Orders appear here once approved or paid.</p></div>
         <p class="msg" id="qmsg" role="status"></p>
@@ -534,9 +534,9 @@
   <div id="pal" hidden role="dialog" aria-modal="true" aria-label="Search"><div class="box"><input id="palq" type="search" placeholder="Search orders, customers, tap links or pages" autocomplete="off" aria-label="Search"><ul id="pall" role="listbox"></ul></div></div>
   <div id="printArea" aria-hidden="true"></div>
 
-  <script src="config.js?v=20261222d"></script>
-  <script src="sticker.js?v=20261222d"></script>
-  <script src="stand3d.js?v=20261222d"></script>
+  <script src="config.js?v=20261222e"></script>
+  <script src="sticker.js?v=20261222e"></script>
+  <script src="stand3d.js?v=20261222e"></script>
   <script>
   (function () {
     var S = window.SITE || {}, BASE = (S.supabaseUrl || "").replace(/\/+$/, ""), KEY = S.supabaseAnonKey || "";
@@ -872,7 +872,7 @@
     function queue3mf() { if (window.Stand3D) { say("qmsg", "Making the files\u2026"); Stand3D.ready().then(queue3mfNow); } else queue3mfNow(); }
     function queue3mfNow() {
       var sel = queueRows.filter(function (o) { return queueSel[o.id] && (queueCopies[o.id] || 0) > 0; }); if (!sel.length) return say("qmsg", "Tick at least one order with a number of stands above 0.", "err");
-      var total = 0, warn = [], guides = []; sel.forEach(function (o, i) { var r = download3mf(o, queueCopies[o.id], $("qexp").checked); if (r.err) { warn.push(r.err); return; } total += r.files; guides.push(o.number + ": " + r.guide.replace("Load in the slicer: ", "")); r.warn.forEach(function (w) { warn.push(o.number + ": " + w); }); });
+      var total = 0, warn = [], guides = []; sel.forEach(function (o, i) { var r = download3mf(o, queueCopies[o.id], true); if (r.err) { warn.push(r.err); return; } total += r.files; guides.push(o.number + ": " + r.guide.replace("Load in the slicer: ", "")); r.warn.forEach(function (w) { warn.push(o.number + ": " + w); }); });
       say("qmsg", "Downloading " + total + " print file" + (total === 1 ? "" : "s") + ". Open them in your slicer. " + guides.join(" ") + (warn.length ? " Check: " + warn.join("; ") : ""), warn.length ? "err" : "ok");
     }
     function queueDone() {
@@ -1214,7 +1214,7 @@
     $("dcopyall").addEventListener("click", function () { var d = D(current); copy([current.number, d.name, d.shop, d.email, d.phone, addr(current), itemText(current) + " · " + gbp(value(current))].filter(Boolean).join("\n"), "Details copied"); });
     $("d3mf").addEventListener("click", function () { if (window.Stand3D) Stand3D.ready().then(do3mf); else do3mf(); });
     function do3mf() {
-      if (!current || !D(current).design) return; var r = download3mf(current, Math.max(1, stickersFor(current)), $("dexp").checked);
+      if (!current || !D(current).design) return; var r = download3mf(current, Math.max(1, stickersFor(current)), true);
       $("d3note").textContent = r.err ? r.err : "Downloading " + r.files + " file" + (r.files === 1 ? "" : "s") + ", up to " + r.per + " stands per plate. " + r.guide + (r.warn.length ? " Check: " + r.warn.join("; ") + "." : "");
     }
     $("dprint").addEventListener("click", function () {
