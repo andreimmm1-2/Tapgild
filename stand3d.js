@@ -7,7 +7,7 @@
    Browser only (needs a canvas). No libraries. Used by admin.html. */
 (function () {
   "use strict";
-  var P = { W: 78, H: 93.6, T: 1.6, FOOT: 28, FOOTW: 50, ANG: 75, R: 10, INL: 0.6, RES: 0.2, BED: 250, GAP: 5, MINFONT: 5 };
+  var P = { W: 78, H: 93.6, T: 1.6, FOOT: 28, FOOTW: 50, ANG: 75, R: 10, INL: 0.6, RES: 0.1, BED: 250, GAP: 5, MINFONT: 5 };
   var FAMILY = '"Bricolage Grotesque", "Arial Black", Arial, sans-serif';
 
   function ready() { try { return Promise.all([document.fonts.load('800 20px "Bricolage Grotesque"'), document.fonts.load('700 20px "Bricolage Grotesque"'), document.fonts.load('400 20px "Instrument Serif"'), document.fonts.load('500 20px "JetBrains Mono"')]).catch(function () {}); } catch (e) { return Promise.resolve(); } }
@@ -105,22 +105,25 @@
       if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
     }
   }
-  function box3(m, nx, ny, grow) {   /* 3 x 3 grow (or shrink) of a mask by one cell */
-    var o = new Uint8Array(m.length), i, j, a, b;
+  function boxR(m, nx, ny, r, grow) {   /* square grow (or shrink) of a mask by r cells, done one direction at a time so it stays fast */
+    var t = new Uint8Array(m.length), o = new Uint8Array(m.length), i, j, k;
     for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) {
-      var hit = grow ? 0 : 1;
-      for (b = -1; b <= 1; b++) for (a = -1; a <= 1; a++) {
-        var x = i + a, y = j + b, v = x < 0 || y < 0 || x >= nx || y >= ny ? 0 : m[y * nx + x];
-        if (grow) { if (v) hit = 1; } else if (!v) hit = 0;
-      }
-      o[j * nx + i] = hit;
+      var h = grow ? 0 : 1;
+      for (k = -r; k <= r; k++) { var x = i + k, v = x < 0 || x >= nx ? 0 : m[j * nx + x]; if (grow ? v : !v) { h = grow ? 1 : 0; break; } }
+      t[j * nx + i] = h;
+    }
+    for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) {
+      var h2 = grow ? 0 : 1;
+      for (k = -r; k <= r; k++) { var y = j + k, v2 = y < 0 || y >= ny ? 0 : t[y * nx + i]; if (grow ? v2 : !v2) { h2 = grow ? 1 : 0; break; } }
+      o[j * nx + i] = h2;
     }
     return o;
   }
-  function thicken(m, nx, ny) {      /* thin lines (under about 0.6 mm) get fatter so the printer can lay them down; thick parts are left alone */
-    var opened = box3(box3(m, nx, ny, false), nx, ny, true), thin = new Uint8Array(m.length), i;
+  function thicken(m, nx, ny) {      /* thin lines (under about 0.7 mm) get fatter so the printer can lay them down; thick parts are left alone */
+    var ro = Math.round(0.3 / P.RES), rg = Math.round(0.2 / P.RES);
+    var opened = boxR(boxR(m, nx, ny, ro, false), nx, ny, ro, true), thin = new Uint8Array(m.length), i;
     for (i = 0; i < m.length; i++) thin[i] = m[i] && !opened[i] ? 1 : 0;
-    var g = box3(thin, nx, ny, true), out = new Uint8Array(m.length);
+    var g = boxR(thin, nx, ny, rg, true), out = new Uint8Array(m.length);
     for (i = 0; i < m.length; i++) out[i] = m[i] || g[i] ? 1 : 0;
     return out;
   }
