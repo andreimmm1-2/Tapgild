@@ -99,7 +99,7 @@
   /* one box per run of cells, merging identical runs of neighbouring rows so the file stays small */
   function boxes(R, pred, z0, z1, mesh) {
     var nx = R.nx, ny = R.ny, res = P.RES, H = P.H, open = {}, r, i;
-    function close(k, endRow) { var o = open[k]; mesh.box(o.a * res, H - endRow * res, z0, o.b * res, H - o.r0 * res, z1); delete open[k]; }
+    function close(k, endRow) { var o = open[k]; mesh.box(P.W - o.b * res, H - endRow * res, z0, P.W - o.a * res, H - o.r0 * res, z1)   /* x is mirrored: the face is seen from the bed side, so it reads correctly when you flip the stand over */; delete open[k]; }
     for (r = 0; r <= ny; r++) {
       var runs = {}, a = -1;
       if (r < ny) for (i = 0; i <= nx; i++) {
@@ -157,16 +157,21 @@
   function make3mf(d, names, copies, opts) {
     var B = build(d), colours = [d.bg, d.accent, d.text], labels = ["Stand colour " + names.bg, "Detail colour " + names.accent, "Text colour " + names.text];
     var base = colours.map(function (c, i) { return '<base name="' + esc(labels[i]) + '" displaycolor="' + c.toUpperCase() + 'FF"/>'; }).join("");
-    var objs = B.parts.map(function (m, i) { return '<object id="' + (i + 1) + '" type="model" pid="10" pindex="' + i + '" name="' + esc(labels[i]) + '">' + meshXml(m) + "</object>"; }).join("");
-    var asm = '<object id="4" type="model" name="Tapgild stand"><components><component objectid="1"/><component objectid="2"/><component objectid="3"/></components></object>';
-    var pl = plan(copies), n = Math.max(1, Math.min(copies, pl.per)), items = "", k;
-    for (k = 0; k < n; k++) { var col = k % pl.cols, row = Math.floor(k / pl.cols); items += '<item objectid="4" transform="1 0 0 0 1 0 0 0 1 ' + (8 + col * (P.W + P.GAP)).toFixed(1) + " " + (8 + row * (P.H + P.GAP)).toFixed(1) + ' 0"/>'; }
-    var model = '<?xml version="1.0" encoding="UTF-8"?><model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Title">Tapgild stand</metadata><resources><basematerials id="10">' + base + "</basematerials>" + objs + asm + "</resources><build>" + items + "</build></model>";
+    var meshes = B.parts.map(meshXml);
+    var pl = plan(copies), n = Math.max(1, Math.min(copies, pl.per)), objs = "", items = "", cfgObjs = "", k;
+    for (k = 0; k < n; k++) {   /* every copy is its own object, so each one keeps its three colour parts in the slicer */
+      var b0 = k * 4 + 1, asm = b0 + 3;
+      B.parts.forEach(function (m, i) { objs += '<object id="' + (b0 + i) + '" type="model" pid="10" pindex="' + i + '" name="' + esc(labels[i]) + '">' + meshes[i] + "</object>"; });
+      objs += '<object id="' + asm + '" type="model" name="Tapgild stand ' + (k + 1) + '"><components><component objectid="' + b0 + '"/><component objectid="' + (b0 + 1) + '"/><component objectid="' + (b0 + 2) + '"/></components></object>';
+      var col = k % pl.cols, row = Math.floor(k / pl.cols);
+      items += '<item objectid="' + asm + '" transform="1 0 0 0 1 0 0 0 1 ' + (8 + col * (P.W + P.GAP)).toFixed(1) + " " + (8 + row * (P.H + P.GAP)).toFixed(1) + ' 0"/>';
+      cfgObjs += '<object id="' + asm + '"><metadata key="name" value="Tapgild stand ' + (k + 1) + '"/><metadata key="extruder" value="1"/>' + labels.map(function (l, i) { return '<part id="' + (b0 + i) + '" subtype="normal_part"><metadata key="name" value="' + esc(l) + '"/><metadata key="extruder" value="' + (i + 1) + '"/></part>'; }).join("") + "</object>";
+    }
+    var model = '<?xml version="1.0" encoding="UTF-8"?><model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Title">Tapgild stand</metadata><resources><basematerials id="10">' + base + "</basematerials>" + objs + "</resources><build>" + items + "</build></model>";
     var ct = '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>';
     var rel = '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>';
     /* Slicer settings (Bambu / Orca style, which Elegoo Slicer reads): each colour part goes on its own filament, 1 = stand, 2 = detail, 3 = text. */
-    var cfg = '<?xml version="1.0" encoding="UTF-8"?><config><object id="4"><metadata key="name" value="Tapgild stand"/><metadata key="extruder" value="1"/>' +
-      labels.map(function (l, i) { return '<part id="' + (i + 1) + '" subtype="normal_part"><metadata key="name" value="' + esc(l) + '"/><metadata key="extruder" value="' + (i + 1) + '"/></part>'; }).join("") + "</object></config>";
+    var cfg = '<?xml version="1.0" encoding="UTF-8"?><config>' + cfgObjs + "</config>";
     return { blob: zip([{ name: "[Content_Types].xml", data: ct }, { name: "_rels/.rels", data: rel }, { name: "3D/3dmodel.model", data: model }, { name: "Metadata/model_settings.config", data: cfg }].concat(opts && opts.colours ? [{ name: "Metadata/project_settings.config", data: JSON.stringify({ filament_colour: colours.map(function (c) { return c.toUpperCase(); }), filament_type: ["PLA", "PLA", "PLA"] }) }] : [])), warn: B.warn, onFile: n, perPlate: pl.per, mesh: B, model: model };
   }
   var api = { make3mf: make3mf, build: build, params: P, plan: plan, ready: ready };
