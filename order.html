@@ -46,7 +46,7 @@
     .lead { margin-top: .8rem; color: var(--muted); font-size: 1.3rem; max-width: 38rem; }
 
     /* ---------- shared form bits ---------- */
-    .wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr); gap: clamp(1.5rem, 4vw, 4rem); padding: clamp(2rem, 5vw, 3.5rem) var(--pad) 5rem; max-width: 84rem; margin: 0 auto; align-items: start; }
+    .wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr); gap: clamp(1.5rem, 4vw, 4rem); padding: clamp(2rem, 5vw, 3.5rem) var(--pad) 5rem; max-width: none; margin: 0; align-items: start; }
     fieldset { border: 0; margin-top: 2.25rem; display: grid; gap: 1rem; }
     legend { font-family: var(--display); font-weight: 800; letter-spacing: -.03em; font-size: 1.5rem; margin-bottom: .9rem; width: 100%; border-bottom: 1px solid var(--line); padding-bottom: .6rem; }
     legend small { font-family: var(--mono); font-weight: 400; font-size: .72rem; color: var(--muted); letter-spacing: 0; margin-left: .6rem; }
@@ -163,7 +163,7 @@
     @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
 
     /* ---------- step 3: review + payment ---------- */
-    .rev { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr); gap: clamp(1.5rem, 4vw, 4rem); padding: clamp(2rem, 5vw, 3.5rem) var(--pad) 5rem; max-width: 84rem; margin: 0 auto; align-items: start; }
+    .rev { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr); gap: clamp(1.5rem, 4vw, 4rem); padding: clamp(2rem, 5vw, 3.5rem) var(--pad) 5rem; max-width: none; margin: 0; align-items: start; }
     .card { border: 1px solid var(--line); border-radius: 22px; padding: 1.3rem 1.5rem; background: rgba(255,255,255,.025); }
     .card + .card { margin-top: 1rem; }
     .card h2 { font-size: 1.3rem; margin-bottom: .8rem; display: flex; align-items: baseline; gap: .8rem; } .card h2 .lk { margin-left: auto; font-family: var(--mono); font-size: .78rem; color: var(--muted); }
@@ -175,7 +175,7 @@
     .secure { display: flex; gap: .6rem; align-items: center; margin-top: 1rem; font-family: var(--mono); font-size: .74rem; color: var(--muted); }
 
     /* ---------- confirmation ---------- */
-    .done { padding: clamp(2rem, 6vw, 5rem) var(--pad) 5rem; max-width: 70rem; margin: 0 auto; }
+    .done { padding: clamp(2rem, 6vw, 5rem) var(--pad) 5rem; max-width: none; margin: 0; }
     .done h1 { max-width: 14ch; }
     .num { margin-top: 2rem; display: inline-flex; flex-direction: column; gap: .4rem; border: 1.5px solid var(--accent); border-radius: 22px; padding: 1.25rem 1.75rem; background: rgba(232,185,74,.1); box-shadow: 0 0 60px -10px rgba(232,185,74,.42); }
     .num small { font-family: var(--mono); font-size: .78rem; color: var(--muted); } .num b { font-family: var(--mono); font-weight: 500; font-size: clamp(1.8rem, 5vw, 3.4rem); letter-spacing: .02em; }

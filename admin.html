@@ -98,7 +98,7 @@
     nav.tabs button[aria-selected="true"] { color:var(--gold); border-color:var(--gold); background:rgba(232,185,74,.08); }
     .badge { display:inline-block; min-width:1.3rem; padding:0 0.35rem; margin-left:0.35rem; border-radius:999px; background:var(--gold); color:#0b0b0b; font-size:0.75rem; font-weight:700; text-align:center; }
     .who { color:var(--muted); font-size:0.82rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:14rem; }
-    main { max-width:1180px; margin:0 auto; padding:1.25rem; }
+    main { max-width:none; margin:0; padding:1.25rem clamp(1.25rem,3vw,3rem) 3rem; }
     .pagehead { display:flex; align-items:baseline; gap:1rem; flex-wrap:wrap; margin-bottom:1rem; }
     .pagehead h2 { font-size:1.6rem; } .pagehead .note { margin-left:auto; }
 
@@ -138,13 +138,15 @@
     input[type=checkbox] { width:auto; accent-color:var(--gold); }
 
     /* ---------- order detail ---------- */
-    .dwrap { max-width:46rem; display:grid; gap:1rem; }
+    .dwrap { display:grid; gap:1rem; }
     .nxt { display:flex; gap:1rem; align-items:center; justify-content:space-between; flex-wrap:wrap; border-color:var(--gold); background:rgba(232,185,74,.07); }
     .nxtx { display:grid; gap:.15rem; max-width:30rem; } .nxtx small { color:var(--gold); font-family:var(--mono); } .nxtx b { font-family:var(--display); font-size:1.2rem; letter-spacing:-.02em; } .nxtx span { color:var(--muted); font-size:.92rem; }
     .dtabs { display:flex; gap:.4rem; flex-wrap:wrap; padding-bottom:.2rem; }
     .dtabs button { border-radius:999px; font-size:.9rem; padding:.45rem 1rem; }
     .dtabs button[aria-selected="true"] { color:var(--gold); border-color:var(--gold); background:rgba(232,185,74,.1); font-weight:600; }
-    .dpanel { display:grid; gap:1rem; } .dpanel[hidden] { display:none; }
+    .dpanel { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr)); gap:1rem; align-items:start; } .dpanel[hidden] { display:none; }
+    .dpair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr)); gap:1rem; grid-column:1/-1; align-items:start; } .dpair[hidden] { display:none; }
+    .dpair #dsvg { max-width:22rem !important; }
     .dhead { display:flex; align-items:center; gap:0.7rem; flex-wrap:wrap; margin-bottom:1rem; }
     .dhead h2 { font-size:1.6rem; font-family:var(--mono); letter-spacing:0; font-weight:500; }
     dl.kv { display:grid; grid-template-columns:8.5rem 1fr; gap:0.4rem 1rem; margin:0; font-size:0.92rem; }
@@ -316,16 +318,20 @@
             </div>
           </div>
           <div class="dpanel" data-p="cust" hidden>
-            <div class="card"><h3>Customer</h3><dl class="kv" id="dcust"></dl>
+            <div class="card"><h3>Contact</h3><dl class="kv" id="dcust"></dl></div>
+            <div class="card"><h3>Delivery and details</h3><dl class="kv" id="dcust2"></dl>
               <p style="margin-top:0.8rem"><button class="small" id="dcopyaddr">Copy delivery address</button> <button class="small" id="dcopyall">Copy all details</button></p>
             </div>
           </div>
           <div class="dpanel" data-p="art" hidden>
-            <div class="card" id="dart" hidden><h3>Sticker design</h3><div id="dsvg" style="max-width:16rem;margin:0 auto"></div><dl class="kv" id="ddesign" style="margin-top:0.8rem"></dl>
+            <div id="dart" class="dpair" hidden>
+              <div class="card"><h3>Sticker design</h3><div id="dsvg" style="margin:0 auto"></div><dl class="kv" id="ddesign" style="margin-top:0.8rem"></dl></div>
+              <div class="card"><h3>Print</h3>
               <div class="grid2" style="margin-top:0.6rem"><label style="margin:0">Width (mm) <input id="pw_mm" type="number" min="30" max="190" value="100"></label><label style="margin:0">Copies <input id="pcopies" type="number" min="1" max="8" value="1"></label></div>
               <label style="display:flex;gap:.5rem;align-items:center;color:var(--ink)"><input id="pguide" type="checkbox" checked> Print a cut guide</label>
               <p style="margin-top:.6rem"><button type="button" class="primary" id="dprint">Print sticker</button> <button type="button" id="ddl">Download SVG</button></p>
               <p class="note">Print on A4 at 100% (not "fit to page"). Height is 1.2 × width. With home-printer margins, four fit up to 90 mm wide.</p>
+              </div>
             </div>
             <div class="card" id="dnoart" hidden><p class="note" style="margin:0">This order has no sticker design.</p></div>
           </div>
@@ -698,7 +704,7 @@
       $("dnote").value = o.admin_note || ""; say("dmsg", "");
       var c = clear($("dcust")); kvRow(c, "Name", d.name); kvRow(c, "Shop", d.shop); kvRow(c, "Business type", d.trade);
       kvRow(c, "Email", d.email, d.email ? "mailto:" + d.email : null); kvRow(c, "Phone", d.phone, d.phone ? "tel:" + String(d.phone).replace(/[^\d+]/g, "") : null);
-      kvRow(c, "Deliver to", addr(o)); kvRow(c, "First link", d.link, /^https?:\/\//i.test(d.link || "") ? d.link : null); kvRow(c, "Logo", d.logo); kvRow(c, "Customer note", d.note);
+      c = clear($("dcust2")); kvRow(c, "Deliver to", addr(o)); kvRow(c, "First link", d.link, /^https?:\/\//i.test(d.link || "") ? d.link : null); kvRow(c, "Logo", d.logo); kvRow(c, "Customer note", d.note);
       var od = clear($("dorder")); kvRow(od, "Received", fmt(o.created_at) + " (" + ago(o.created_at) + ")"); kvRow(od, "Item", d.pack === "bundle" ? "Shop bundle (2 stands + 2 window stickers)" : "Stand with sticker");
       kvRow(od, "Quantity", String(qty(o))); kvRow(od, "Items total", gbp(value(o))); kvRow(od, "Monthly plan", d.plan ? "Yes, £5 a month after 30 free days" : "No"); kvRow(od, "Payment", d.payment === "card" ? "Chose to pay by card now" : d.payment ? "Pay after proof approval" : "");
       var art = clear($("dsvg")), dd = clear($("ddesign")), hasD = d.design && typeof d.design === "object"; show("dart", !!hasD); show("dnoart", !hasD);

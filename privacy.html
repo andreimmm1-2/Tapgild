@@ -20,7 +20,8 @@
     .bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 1.5rem; height: 3.75rem; padding: 0 var(--pad); background: rgba(11, 11, 11, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
     .wm { font-family: var(--display); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.03em; text-decoration: none; color: var(--ink); margin-right: auto; }
     .bar a:not(.wm) { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); text-decoration: none; } .bar a:not(.wm):hover { color: var(--ink); }
-    .doc { display: grid; grid-template-columns: 15rem minmax(0, 46rem); gap: clamp(2rem, 6vw, 6rem); padding: clamp(2rem, 6vw, 5rem) var(--pad) 6rem; max-width: 78rem; margin: 0 auto; }
+    .doc { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); padding: clamp(2rem, 6vw, 5rem) var(--pad) 6rem; max-width: none; margin: 0; }
+    .legal { column-width: 34rem; column-gap: clamp(2rem, 5vw, 5rem); } .legal h2 { break-after: avoid; } .legal table { break-inside: avoid; } .legal h2:first-child { margin-top: 0; }
     h1 { font-family: var(--display); font-weight: 800; letter-spacing: -0.05em; line-height: 0.95; font-size: clamp(2.6rem, 6vw, 4.6rem); }
     .meta { margin-top: 0.8rem; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
     .toc { position: sticky; top: 5.5rem; align-self: start; display: grid; gap: 0.45rem; font-family: var(--mono); font-size: 0.78rem; } .toc a { color: var(--muted); text-decoration: none; } .toc a:hover { color: var(--accent); }
@@ -45,6 +46,7 @@
       <h1>Privacy notice</h1>
       <p class="meta">Last updated 21 December 2026</p>
       <p class="lead">This notice explains what personal information Tapgild collects, why, and what your rights are. We keep it to what we need to run the business.</p>
+      <div class="legal">
 
       <h2 id="who">1. Who we are</h2>
       <p>Tapgild is run by <span class="ph">[Company name]</span>, a company registered in England and Wales, company number <span class="ph">[number]</span>, with its registered office at <span class="ph">[registered address]</span> ("we", "us"). We are the controller of the personal information described here. <span class="ph">[ICO registration number, if registered]</span></p>
@@ -116,6 +118,7 @@
       <h2 id="contact">11. Contact and complaints</h2>
       <p>Questions or requests about your information: <span class="ph">[contact email]</span>, or write to <span class="ph">[postal address]</span>.</p>
       <p>If you are unhappy with how we use your information, please tell us first so we can put it right. You also have the right to complain to the Information Commissioner's Office at <a href="https://ico.org.uk" rel="noopener">ico.org.uk</a> or on 0303 123 1113.</p>
+      </div>
     </main>
   </div>
   <script src="config.js"></script>

@@ -20,7 +20,8 @@
     .bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 1.5rem; height: 3.75rem; padding: 0 var(--pad); background: rgba(11, 11, 11, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
     .wm { font-family: var(--display); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.03em; text-decoration: none; color: var(--ink); margin-right: auto; }
     .bar a:not(.wm) { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); text-decoration: none; } .bar a:not(.wm):hover { color: var(--ink); }
-    .doc { display: grid; grid-template-columns: 15rem minmax(0, 46rem); gap: clamp(2rem, 6vw, 6rem); padding: clamp(2rem, 6vw, 5rem) var(--pad) 6rem; max-width: 78rem; margin: 0 auto; }
+    .doc { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); padding: clamp(2rem, 6vw, 5rem) var(--pad) 6rem; max-width: none; margin: 0; }
+    .legal { column-width: 34rem; column-gap: clamp(2rem, 5vw, 5rem); } .legal h2 { break-after: avoid; } .legal table { break-inside: avoid; } .legal h2:first-child { margin-top: 0; }
     h1 { font-family: var(--display); font-weight: 800; letter-spacing: -0.05em; line-height: 0.95; font-size: clamp(2.6rem, 6vw, 4.6rem); }
     .meta { margin-top: 0.8rem; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
     .toc { position: sticky; top: 5.5rem; align-self: start; display: grid; gap: 0.45rem; font-family: var(--mono); font-size: 0.78rem; } .toc a { color: var(--muted); text-decoration: none; } .toc a:hover { color: var(--accent); }
@@ -45,6 +46,7 @@
       <h1>Terms of sale and service</h1>
       <p class="meta">Last updated 21 December 2026</p>
       <p class="lead">These terms apply when you buy a Tapgild stand or use the Tapgild link service. Please read them before you order.</p>
+      <div class="legal">
 
       <h2 id="about">1. About these terms</h2>
       <ul class="cl">
@@ -131,6 +133,7 @@
 
       <h2 id="contact">11. Contact</h2>
       <p><span class="ph">[Company name]</span><br><span class="ph">[Registered address]</span><br><span class="ph">[Contact email]</span> · <span class="ph">[Phone]</span></p>
+      </div>
     </main>
   </div>
   <script src="config.js"></script>

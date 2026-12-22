@@ -19,7 +19,11 @@
     .wm { font-family: var(--display); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.03em; text-decoration: none; color: var(--ink); margin-right: auto; }
     .tgmark { width: 1.55em; height: 1.55em; vertical-align: -.36em; margin-right: .45em; flex: none; display: inline-block; }
     .bar a:not(.wm) { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); text-decoration: none; } .bar a:not(.wm):hover { color: var(--ink); }
-    main { max-width: 52rem; margin: 0 auto; padding: clamp(2rem, 6vw, 4.5rem) var(--pad) 6rem; }
+    main { max-width: none; margin: 0; padding: clamp(2rem, 6vw, 4.5rem) var(--pad) 6rem; }
+    .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; }
+    .top form { margin-top: 0; }
+    .rhead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+    .rhead .scene { margin-top: 0; }
     h1 { font-family: var(--display); font-weight: 800; letter-spacing: -0.05em; line-height: 0.95; font-size: clamp(2.4rem, 6vw, 4rem); }
     .lead { color: #d6d2c8; margin-top: 1rem; max-width: 36rem; }
     form { margin-top: 2rem; display: grid; gap: 1rem; grid-template-columns: 1fr 1fr auto; align-items: end; }
@@ -47,6 +51,7 @@
     ol.steps li.cur::before { box-shadow: 0 0 0 4px rgba(232, 185, 74, 0.28); }
     ol.steps li small { display: block; color: var(--muted); font-size: 0.68rem; }
     .fine { margin-top: 1.4rem; font-size: 0.95rem; color: var(--muted); }
+    @media (max-width: 900px) { .top, .rhead { grid-template-columns: 1fr; } .top form { margin-top: 2rem; } .rhead .scene { margin-top: 1.4rem; } }
     @media (max-width: 720px) {
       form { grid-template-columns: 1fr; }
       ol.steps { grid-template-columns: 1fr; gap: 0.3rem; }
@@ -59,18 +64,22 @@
 <body>
   <header class="bar"><a class="wm" href="index.html"><svg class="tgmark" aria-hidden="true" viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="15" fill="#111" stroke="#E8B94A" stroke-width="2"/><path d="M18 30H46M32 30V52" stroke="#E8B94A" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M24.21 21.5 A9 9 0 0 1 39.79 21.5" stroke="#E8B94A" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M19.01 18.5 A15 15 0 0 1 44.99 18.5" stroke="#E8B94A" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.6"/><path d="M13.81 15.5 A21 21 0 0 1 50.19 15.5" stroke="#E8B94A" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.3"/></svg>Tapgild</a><a href="order.html">Order</a><a href="index.html">Back to site</a></header>
   <main>
+    <div class="top"><div>
     <h1>Where's my order?</h1>
     <p class="lead">Type the order number from your confirmation and the email you used when you ordered.</p>
+    </div>
     <form id="f" novalidate>
       <label>Order number<input id="n" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TG-261222-AB3K" required></label>
       <label>Email<input id="e" type="email" autocomplete="email" placeholder="you@example.com" required></label>
       <button id="go" type="submit">Track order</button>
-    </form>
+    </form></div>
     <p id="msg" role="alert"></p>
     <section id="res" hidden aria-live="polite">
+      <div class="rhead"><div>
       <p class="ordno" id="on"></p>
       <h2 id="st"></h2>
       <p id="sd"></p>
+      </div>
       <svg class="scene" id="scene" viewBox="0 0 680 120" role="img" aria-label="A delivery truck on its way from our workshop to your shop"><title>Delivery progress</title>
         <rect x="20" y="96" width="640" height="8" rx="2" fill="#1b1b1b"/>
         <line x1="24" y1="100" x2="656" y2="100" stroke="#F4F1EA" stroke-width="1" stroke-dasharray="10 8" opacity=".25"/>
@@ -82,7 +91,7 @@
         <rect x="622" y="68" width="14" height="28" fill="#0b0b0b" stroke="#F4F1EA" stroke-width=".5"/>
         <rect x="640" y="78" width="6" height="18" rx="1" fill="#E8B94A"/>
         <g id="truck" style="transform:translate(90px,96px)"><g id="bob"><rect x="0" y="-30" width="40" height="24" rx="3" fill="#E8B94A" stroke="#0b0b0b" stroke-width="1"/><rect x="40" y="-23" width="16" height="17" rx="3" fill="#BA7517" stroke="#0b0b0b" stroke-width="1"/><rect x="44" y="-19" width="8" height="7" rx="1" fill="#E6F1FB"/><circle cx="10" cy="-5" r="5" fill="#0b0b0b"/><circle cx="47" cy="-5" r="5" fill="#0b0b0b"/><circle cx="10" cy="-5" r="1.8" fill="#F4F1EA"/><circle cx="47" cy="-5" r="1.8" fill="#F4F1EA"/></g></g>
-      </svg>
+      </svg></div>
       <ol class="steps" id="steps"></ol>
       <p class="fine">If something looks wrong, reply to the email we sent you and quote your order number.</p>
     </section>
