@@ -534,9 +534,9 @@
   <div id="pal" hidden role="dialog" aria-modal="true" aria-label="Search"><div class="box"><input id="palq" type="search" placeholder="Search orders, customers, tap links or pages" autocomplete="off" aria-label="Search"><ul id="pall" role="listbox"></ul></div></div>
   <div id="printArea" aria-hidden="true"></div>
 
-  <script src="config.js?v=20261222h"></script>
-  <script src="sticker.js?v=20261222h"></script>
-  <script src="stand3d.js?v=20261222h"></script>
+  <script src="config.js?v=20261222i"></script>
+  <script src="sticker.js?v=20261222i"></script>
+  <script src="stand3d.js?v=20261222i"></script>
   <script>
   (function () {
     var S = window.SITE || {}, BASE = (S.supabaseUrl || "").replace(/\/+$/, ""), KEY = S.supabaseAnonKey || "";
@@ -863,7 +863,7 @@
         var r = Stand3D.make3mf(cl, names, c, { colours: !!exp }); r.warn.forEach(function (w) { if (warn.indexOf(w) < 0) warn.push(w); });
         (function (blob, name, delay) { setTimeout(function () { var url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 4000); }, delay); })(r.blob, (o.number || "stand") + "-" + String(names.bg).replace(/[^A-Za-z0-9]+/g, "") + (files > 1 ? "-plate" + k : "") + ".3mf", (k - 1) * 700);
       }
-      return { files: files, warn: warn, per: per, guide: "Load in the slicer: stand = " + names.bg + ", detail (border, ring, tap line) = " + names.accent + ", text = " + names.text + "." };
+      return { files: files, warn: warn, per: per, guide: "In the slicer, right-click each part and set its filament: Stand colour = " + names.bg + ", Detail colour (border, ring, tap line) = " + names.accent + ", Text colour = " + names.text + "." };
     }
     function printQueue() {
       var count = printJobs(queueRows.filter(function (o) { return queueSel[o.id]; }).map(function (o) { return { o: o, n: queueCopies[o.id] || 0 }; }));
@@ -872,7 +872,7 @@
     function queue3mf() { if (window.Stand3D) { say("qmsg", "Making the files\u2026"); Stand3D.ready().then(queue3mfNow); } else queue3mfNow(); }
     function queue3mfNow() {
       var sel = queueRows.filter(function (o) { return queueSel[o.id] && (queueCopies[o.id] || 0) > 0; }); if (!sel.length) return say("qmsg", "Tick at least one order with a number of stands above 0.", "err");
-      var total = 0, warn = [], guides = []; sel.forEach(function (o, i) { var r = download3mf(o, queueCopies[o.id], true); if (r.err) { warn.push(r.err); return; } total += r.files; guides.push(o.number + ": " + r.guide.replace("Load in the slicer: ", "")); r.warn.forEach(function (w) { warn.push(o.number + ": " + w); }); });
+      var total = 0, warn = [], guides = []; sel.forEach(function (o, i) { var r = download3mf(o, queueCopies[o.id], true); if (r.err) { warn.push(r.err); return; } total += r.files; guides.push(o.number + ": " + r.guide.replace("In the slicer, right-click each part and set its filament: ", "")); r.warn.forEach(function (w) { warn.push(o.number + ": " + w); }); });
       say("qmsg", "Downloading " + total + " print file" + (total === 1 ? "" : "s") + ". Open them in your slicer. " + guides.join(" ") + (warn.length ? " Check: " + warn.join("; ") : ""), warn.length ? "err" : "ok");
     }
     function queueDone() {
