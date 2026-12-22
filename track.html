@@ -93,6 +93,7 @@
         <g id="truck" style="transform:translate(90px,96px)"><g id="bob"><rect x="0" y="-30" width="40" height="24" rx="3" fill="#E8B94A" stroke="#0b0b0b" stroke-width="1"/><rect x="40" y="-23" width="16" height="17" rx="3" fill="#BA7517" stroke="#0b0b0b" stroke-width="1"/><rect x="44" y="-19" width="8" height="7" rx="1" fill="#E6F1FB"/><circle cx="10" cy="-5" r="5" fill="#0b0b0b"/><circle cx="47" cy="-5" r="5" fill="#0b0b0b"/><circle cx="10" cy="-5" r="1.8" fill="#F4F1EA"/><circle cx="47" cy="-5" r="1.8" fill="#F4F1EA"/></g></g>
       </svg></div>
       <ol class="steps" id="steps"></ol>
+      <p class="fine" id="trk" hidden></p>
       <p class="fine">If something looks wrong, reply to the email we sent you and quote your order number.</p>
     </section>
   </main>
@@ -117,6 +118,7 @@
       var cancelled = o.status === "cancelled", t = TEXT[o.status] || TEXT["new"];
       $("on").textContent = "Order " + o.number + (o.shop ? " · " + o.shop : "");
       $("st").textContent = t[0]; $("sd").textContent = t[1];
+      var tk = $("trk"); if (o.tracking && !cancelled) { tk.textContent = "Tracking number: " + o.tracking; tk.style.color = "var(--ink)"; tk.style.fontFamily = "var(--mono)"; tk.hidden = false; } else { tk.hidden = true; }
       var ol = $("steps"); ol.textContent = "";
       STEPS.forEach(function (s, i) {
         var li = document.createElement("li"); li.textContent = s[1];

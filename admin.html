@@ -311,6 +311,12 @@
           </nav>
           <div class="dpanel" data-p="ov">
             <div class="card"><h3>Order</h3><dl class="kv" id="dorder"></dl></div>
+            <div class="card"><h3>Shipping and tap link</h3>
+              <label for="dtrack">Tracking number (shown to the customer)</label>
+              <input id="dtrack" maxlength="60" placeholder="e.g. AB123456789GB" autocapitalize="characters" spellcheck="false">
+              <p><button class="small primary" id="dtsave" type="button">Save tracking</button> <button class="small" id="dmklink" type="button">Create the tap link from this order</button></p>
+              <p class="note" id="dtnote" style="margin:0">Add this before you mark it shipped, then use the "It's on its way" email so the number is included.</p>
+            </div>
             <div class="card"><h3>Private note</h3>
               <label for="dnote">Only admins see this</label>
               <textarea id="dnote" rows="3" maxlength="2000"></textarea>
@@ -348,7 +354,7 @@
             </div>
             <div class="card"><h3>Other emails</h3>
               <label for="dtpl">Email the customer</label>
-              <div class="grid2"><select id="dtpl"><option value="hello">We've got your order</option><option value="proof">Your proof is ready</option><option value="shipped">It's on its way</option><option value="blank">Blank</option></select><a class="btn" id="dmail" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Open in Gmail</a></div><p style="margin:8px 0 0"><button class="small" id="dsendnow">Send this email from the site now</button></p><p class="hint" style="margin:6px 0 0"><a id="dmail2" style="color:inherit">Use my default email app instead</a></p>
+              <div class="grid2"><select id="dtpl"><option value="hello">We've got your order</option><option value="proof">Your proof is ready</option><option value="pay">Payment details</option><option value="shipped">It's on its way</option><option value="blank">Blank</option></select><a class="btn" id="dmail" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Open in Gmail</a></div><p style="margin:8px 0 0"><button class="small" id="dsendnow">Send this email from the site now</button></p><p class="hint" style="margin:6px 0 0"><a id="dmail2" style="color:inherit">Use my default email app instead</a></p>
             </div>
           </div>
           <div class="dpanel" data-p="hist" hidden>
@@ -522,7 +528,7 @@
     /* ---------- orders ---------- */
     function loadOrders(quiet) {
       if (!quiet) say("omsg", "Loading…");
-      return api("orders?select=id,number,data,status,admin_note,created_at&order=created_at.desc&limit=1000").then(function (rows) {
+      return api("orders?select=id,number,data,status,admin_note,created_at,tracking,change_request,change_request_at&order=created_at.desc&limit=1000").then(function (rows) {
         orders = rows || []; updatedAt = new Date(); say("omsg", ""); say("hmsg", ""); renderOrders(); renderHome(); renderCust(); renderQueue();
       }).catch(function (e) { if (e.message !== "expired") { say("omsg", "Couldn't load orders: " + e.message, "err"); say("hmsg", "Couldn't load orders: " + e.message, "err"); } });
     }
@@ -547,12 +553,20 @@
         tr.appendChild(el("td", o.number, "num"));
         var c = el("td"); c.appendChild(el("b", shop(o) || who(o))); if (shop(o) && who(o)) { c.appendChild(document.createElement("br")); c.appendChild(el("span", who(o), "note")); } tr.appendChild(c);
         var it = el("td", null, "hide-sm"); it.appendChild(document.createTextNode(itemText(o) + " · " + gbp(value(o)))); tr.appendChild(it);
-        var st = el("td"); st.appendChild(pill(o.status)); tr.appendChild(st);
+        var st = el("td"); st.appendChild(pill(o.status)); var fl = flagOf(o); if (fl) { var fe = el("small", " " + fl); fe.style.color = "#e0a030"; st.appendChild(fe); } tr.appendChild(st);
         var rc = el("td", ago(o.created_at), "hide-sm"); rc.title = fmt(o.created_at); tr.appendChild(rc);
         tr.addEventListener("click", function () { openOrder(o.id); }); tr.addEventListener("keydown", function (e) { if (e.key === "Enter") openOrder(o.id); });
         tb.appendChild(tr);
       });
       show("oempty", shown.length === 0); renderBulk();
+    }
+    function flagOf(o) {
+      var days = (Date.now() - new Date(o.created_at).getTime()) / 864e5;
+      if (o.status === "proof sent" && o.change_request) return "wants changes";
+      if (o.status === "new" && days > 1) return "needs a proof";
+      if (o.status === "proof sent" && days > 5) return "chase";
+      if (o.status === "approved" && days > 6) return "unpaid?";
+      return "";
     }
     function renderBulk() {
       var n = Object.keys(selected).length; show("bulk", n > 0); $("bulkN").textContent = n + " selected";
@@ -701,10 +715,10 @@
       $("dtitle").textContent = o.number; clear($("dpill")).appendChild(pill(o.status));
       $("dprev").disabled = idx <= 0; $("dnext").disabled = idx < 0 || idx >= visible.length - 1;
       var st = clear($("stepper")); STATUSES.forEach(function (s) { var b = el("button", s); b.type = "button"; if (s === o.status) b.className = "cur"; b.addEventListener("click", function () { setStatus(s); }); st.appendChild(b); });
-      $("dnote").value = o.admin_note || ""; say("dmsg", "");
+      $("dnote").value = o.admin_note || ""; $("dtrack").value = o.tracking || ""; say("dmsg", "");
       var c = clear($("dcust")); kvRow(c, "Name", d.name); kvRow(c, "Shop", d.shop); kvRow(c, "Business type", d.trade);
       kvRow(c, "Email", d.email, d.email ? "mailto:" + d.email : null); kvRow(c, "Phone", d.phone, d.phone ? "tel:" + String(d.phone).replace(/[^\d+]/g, "") : null);
-      c = clear($("dcust2")); kvRow(c, "Deliver to", addr(o)); kvRow(c, "First link", d.link, /^https?:\/\//i.test(d.link || "") ? d.link : null); kvRow(c, "Logo", d.logo); kvRow(c, "Customer note", d.note);
+      c = clear($("dcust2")); kvRow(c, "Deliver to", addr(o)); kvRow(c, "First link", d.link, /^https?:\/\//i.test(d.link || "") ? d.link : null); kvRow(c, "Customer note", d.note);
       var od = clear($("dorder")); kvRow(od, "Received", fmt(o.created_at) + " (" + ago(o.created_at) + ")"); kvRow(od, "Item", d.pack === "bundle" ? "Shop bundle (2 stands + 2 window stickers)" : "Stand with sticker");
       kvRow(od, "Quantity", String(qty(o))); kvRow(od, "Items total", gbp(value(o))); kvRow(od, "Monthly plan", d.plan ? "Yes, £5 a month after 30 free days" : "No"); kvRow(od, "Payment", d.payment === "card" ? "Chose to pay by card now" : d.payment ? "Pay after proof approval" : "");
       var art = clear($("dsvg")), dd = clear($("ddesign")), hasD = d.design && typeof d.design === "object"; show("dart", !!hasD); show("dnoart", !hasD);
@@ -735,8 +749,9 @@
     function templates(o) {
       var d = D(o), first = (d.name || "there").split(" ")[0], sig = "\n\nThanks,\n" + (S.brand || "Tapgild");
       return { hello: ["We've got your order " + o.number, "Hi " + first + ",\n\nThanks for your order (" + o.number + "). We'll check your details and design your sticker, then send you a proof to approve before anything is printed." + sig],
-        proof: ["Your proof for order " + o.number, "Hi " + first + ",\n\nYour sticker proof is ready. Please reply to approve it or tell us what to change. We only print once you've said yes." + sig],
-        shipped: ["Your order " + o.number + " is on its way", "Hi " + first + ",\n\nYour stand is on its way to " + (d.postcode || "you").toUpperCase() + ". Tap it with your phone once it arrives to check it opens the right page." + sig],
+        proof: ["Your proof for order " + o.number, "Hi " + first + ",\n\nYour sticker proof is ready, the picture is below. Use the buttons below to approve it or ask for a change. We only print once you've said yes." + sig],
+        pay: ["Payment for order " + o.number, "Hi " + first + ",\n\nThanks for approving your proof. The total is " + gbp(value(o)) + ".\n\n" + (/^https:\/\//i.test(S.paymentLink || "") ? "You can pay securely here: " + S.paymentLink : "We'll send you a secure payment link in a moment.") + "\n\nWe print and post your stand as soon as the payment arrives." + sig],
+        shipped: ["Your order " + o.number + " is on its way", "Hi " + first + ",\n\nYour stand is on its way to " + (d.postcode || "you").toUpperCase() + ". " + (o.tracking ? "Tracking number: " + o.tracking + ".\n\n" : "") + "Tap it with your phone once it arrives to check it opens the right page. You can also see where your order is here: " + (location.origin + location.pathname.replace(/[^\/]*$/, "")) + "track.html?n=" + o.number + sig],
         blank: ["Re: order " + o.number, "Hi " + first + ",\n\n" + sig.trim()] };
     }
     function setTemplate() { var o = current, t = templates(o)[$("dtpl").value], to = D(o).email || ""; var su = encodeURIComponent(t[0]), bd = encodeURIComponent(t[1]); $("dmail").href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) + "&su=" + su + "&body=" + bd; $("dmail2").href = "mailto:" + to + "?subject=" + su + "&body=" + bd; }
@@ -750,11 +765,11 @@
     function renderNext(o) {
       var N = {
         "new": ["Send the customer a proof", "Check the order and design, then email them the picture to approve.", "Send a proof", function () { dtabShow("msg"); $("pfile").focus(); }],
-        "proof sent": ["Waiting for the customer to approve", "When they reply yes, mark the order as approved.", "Mark as approved", function () { setStatus("approved"); }],
-        "approved": ["Get paid", "Email the customer the payment link, then mark the order as paid once the money has arrived.", "Mark as paid", function () { if (window.confirm("Have you checked that the payment has arrived?")) setStatus("paid"); }],
+        "proof sent": o.change_request ? ["The customer asked for changes", "\u201c" + o.change_request + "\u201d", "Send a new proof", function () { dtabShow("msg"); $("pfile").focus(); }] : ["Waiting for the customer to approve", "The email has Approve and Change buttons and this order updates itself when they use them. If they replied some other way, mark it as approved yourself.", "Mark as approved", function () { setStatus("approved"); }],
+        "approved": ["Send the payment link", "Email the customer how to pay. Once the money has arrived (check Stripe or the bank), set the status above to paid.", "Write the payment email", function () { dtabShow("msg"); $("dtpl").value = "pay"; setTemplate(); }],
         "paid": ["Print the sticker and build the stand", "Print it, then mark the order as printed.", "Open print", function () { dtabShow("art"); }],
-        "printed": ["Set the tap link and post it", "Add their tap link under Tap links, post the stand, then mark as shipped.", "Mark as shipped", function () { if (window.confirm("Mark this order as shipped?")) setStatus("shipped"); }],
-        "shipped": ["Done. It is on its way", "You can email the customer to say it has shipped.", "Write the email", function () { dtabShow("msg"); $("dtpl").value = "shipped"; setTemplate(); }],
+        "printed": ["Set the tap link and post it", "Create their tap link, add the tracking number on the Overview tab, post the stand, then mark as shipped.", "Mark as shipped", function () { if (window.confirm("Mark this order as shipped?")) setStatus("shipped"); }],
+        "shipped": ["Done. It is on its way", "Email the customer so they get the tracking number.", "Write the shipped email", function () { dtabShow("msg"); $("dtpl").value = "shipped"; setTemplate(); }],
         "cancelled": ["This order is cancelled", "Nothing more to do.", "", null]
       };
       var n = N[o.status] || N["new"]; $("nxtT").textContent = n[0]; $("nxtD").textContent = n[1];
@@ -935,6 +950,17 @@
     $("dback").addEventListener("click", function () { go("orders"); });
     $("dprev").addEventListener("click", function () { var i = visible.indexOf(current); if (i > 0) openOrder(visible[i - 1].id); });
     $("dnext").addEventListener("click", function () { var i = visible.indexOf(current); if (i > -1 && i < visible.length - 1) openOrder(visible[i + 1].id); });
+    $("dtsave").addEventListener("click", function () {
+      var v = $("dtrack").value.trim().toUpperCase(); if (v && !/^[A-Z0-9 -]{5,40}$/.test(v)) return say("dmsg", "The tracking number can only use letters, numbers, spaces and dashes.", "err");
+      api("orders?id=eq." + encodeURIComponent(current.id), { method: "PATCH", body: { tracking: v || null } }).then(function (rows) {
+        if (!rows || !rows.length) throw new Error("Nothing was saved."); current.tracking = rows[0].tracking; $("dtrack").value = current.tracking || ""; toast(v ? "Tracking saved" : "Tracking removed", "ok");
+      }).catch(function (e) { if (e.message !== "expired") say("dmsg", "Couldn't save: " + e.message, "err"); });
+    });
+    $("dmklink").addEventListener("click", function () {
+      var d = D(current), slug = String(d.shop || d.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
+      go("links"); $("rp").value = slug; $("rn").value = d.shop || d.name || ""; $("rd").value = /^https?:\/\//i.test(d.link || "") ? d.link : ""; previewLink();
+      toast("Check the details and press Save to create the link.", "ok"); $("rd").focus();
+    });
     $("dsave").addEventListener("click", saveNote); Array.prototype.forEach.call(document.querySelectorAll("#dtabs button"), function (b) { b.addEventListener("click", function () { dtabShow(b.getAttribute("data-dt")); }); }); $("pfile").addEventListener("change", previewProof); $("psend").addEventListener("click", sendProof); $("dsendnow").addEventListener("click", sendNow); $("dtpl").addEventListener("change", setTemplate);
     $("dcopyaddr").addEventListener("click", function () { copy((D(current).name ? D(current).name + "\n" : "") + addr(current), "Address copied"); });
     $("dcopyall").addEventListener("click", function () { var d = D(current); copy([current.number, d.name, d.shop, d.email, d.phone, addr(current), itemText(current) + " · " + gbp(value(current))].filter(Boolean).join("\n"), "Details copied"); });

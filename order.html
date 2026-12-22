@@ -257,8 +257,6 @@
             <fieldset>
               <legend>Your tap</legend>
               <label class="fld"><span>Where should the first tap go? <i>*</i></span><input type="text" name="link" placeholder="e.g. https://instagram.com/cornerbarbers" autocomplete="url"><em class="err">Please paste the full link, such as your Instagram or menu page.</em></label>
-              <label class="fld"><span>How will we get your logo? <i>*</i></span>
-                <select name="logo"><option value="">Choose one</option><option>I'll email my logo after ordering</option><option>My logo is on my website or Instagram</option><option>I don't have a logo, please use my shop name as text</option></select><em class="err">Please choose one.</em></label>
               <label class="fld"><span>Anything else we should know?</span><textarea name="note" placeholder="Opening hours, questions, special requests"></textarea></label>
             </fieldset>
 
@@ -457,9 +455,9 @@
       phone: function (v) { return v.replace(/[^\d]/g, "").length >= 10; },
       trade: function (v) { return !!v; }, addr1: function (v) { return v.length > 3; }, city: function (v) { return v.length > 1; },
       postcode: function (v) { return /^[A-Za-z]{1,2}\d[A-Za-z\d]?\s*\d[A-Za-z]{2}$/.test(v); },
-      logo: function (v) { return !!v; }, link: function (v) { return v.length > 3; }, headline: function (v) { return v.length > 1; }
+      link: function (v) { return v.length > 3; }, headline: function (v) { return v.length > 1; }
     };
-    var STEP1 = ["name", "shop", "email", "phone", "trade", "addr1", "city", "postcode", "link", "logo"];
+    var STEP1 = ["name", "shop", "email", "phone", "trade", "addr1", "city", "postcode", "link"];
     function check(names) { var first = null; names.forEach(function (n) { var e = f.elements[n], ok = rules[n](val(n)); setBad(e, !ok); if (!ok && !first) first = e; }); return first; }
     Array.prototype.forEach.call(f.elements, function (e) { e.addEventListener("input", function () { if (rules[e.name] && rules[e.name](val(e.name))) setBad(e, false); }); });
 
@@ -611,7 +609,7 @@
     function buildReview() {
       var o = snapshot(), d = A.clean(D), total = PRICE[o.pack] * o.qty;
       dlRows($("rOrder"), [["Item", NAMES[o.pack]], ["Quantity", o.qty], ["Items total", gbp(total)], ["Monthly plan", o.plan ? "Yes, £5 a month after 30 free days" : "No"]]);
-      dlRows($("rYou"), [["Name", o.name], ["Shop", o.shop], ["Business", o.trade], ["Email", o.email], ["Phone", o.phone], ["Deliver to", addrText(o)], ["First link", o.link], ["Logo", o.logo], ["Notes", o.note]]);
+      dlRows($("rYou"), [["Name", o.name], ["Shop", o.shop], ["Business", o.trade], ["Email", o.email], ["Phone", o.phone], ["Deliver to", addrText(o)], ["First link", o.link], ["Notes", o.note]]);
       dlRows($("rStk"), [["Name", d.headline], ["Small line", d.sub], ["Button line", d.cta], ["Colours", "Background " + d.bg + ", accent " + d.accent + ", text " + d.text], ["Style", d.font + ", " + d.border + " border, " + d.corners + " corners, symbol: " + d.icon]]);
       clear($("r3stk")).appendChild(A.render(d));
       dlRows($("r3dl"), [["Item", o.pack === "bundle" ? "Shop bundle" : "Stand"], ["Quantity", o.qty], ["Monthly plan", o.plan ? "£5 a month after 30 free days" : "No"]]);
@@ -631,7 +629,7 @@
         ["Name", o.name], ["Shop", o.shop], ["Business type", o.trade], ["Email", o.email], ["Phone", o.phone], ["Deliver to", addrText(o)],
         ["Sticker design", o.style], ["Sticker name", o.design.headline], ["Small line", o.design.sub || "(none)"], ["Button line", o.design.cta || "(none)"],
         ["Colours", "Background " + o.design.bg + ", accent " + o.design.accent + ", text " + o.design.text],
-        ["Lettering / border", o.design.font + " / " + o.design.border + ", " + o.design.corners + " corners, symbol: " + o.design.icon], ["Logo", o.logo], ["First link", o.link]];
+        ["Lettering / border", o.design.font + " / " + o.design.border + ", " + o.design.corners + " corners, symbol: " + o.design.icon], ["First link", o.link]];
       if (o.note) rows.push(["Notes", o.note]); return rows;
     }
     function setStatus(ok, text, note) { var c = $("oChip"); c.textContent = text; c.classList.toggle("ok", ok); $("oMsg").textContent = note || ""; }

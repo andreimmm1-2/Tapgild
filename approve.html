@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your proof — Tapgild</title>
+  <meta name="theme-color" content="#0b0b0b">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20x=%221%22%20y=%221%22%20width=%2262%22%20height=%2262%22%20rx=%2215%22%20fill=%22%23111%22%20stroke=%22%23E8B94A%22%20stroke-width=%222%22/%3E%3Cpath%20d=%22M18%2030H46M32%2030V52%22%20stroke=%22%23E8B94A%22%20stroke-width=%227%22%20stroke-linecap=%22round%22%20fill=%22none%22/%3E%3Cpath%20d=%22M24.21%2021.5%20A9%209%200%200%201%2039.79%2021.5%22%20stroke=%22%23E8B94A%22%20stroke-width=%223%22%20stroke-linecap=%22round%22%20fill=%22none%22/%3E%3Cpath%20d=%22M18.14%2018.0%20A16%2016%200%200%201%2045.86%2018.0%22%20stroke=%22%23E8B94A%22%20stroke-width=%222.4%22%20stroke-linecap=%22round%22%20fill=%22none%22%20opacity=%220.6%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif; --serif: "Instrument Serif", Georgia, serif; --mono: "JetBrains Mono", Consolas, monospace; --black: #0b0b0b; --ink: #F4F1EA; --muted: #A3A097; --accent: #E8B94A; --line: rgba(244, 241, 234, 0.14); --pad: clamp(1.25rem, 4.5vw, 4rem); }
+    html { color-scheme: dark; background: var(--black); }
+    body { font-family: var(--serif); font-size: 1.25rem; line-height: 1.5; background: radial-gradient(60rem 30rem at 50% -8rem, rgba(232, 185, 74, 0.12), transparent), var(--black); color: var(--ink); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-underline-offset: 3px; } :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .bar { display: flex; align-items: center; gap: 1.5rem; height: 3.75rem; padding: 0 var(--pad); border-bottom: 1px solid var(--line); }
+    .wm { font-family: var(--display); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.03em; text-decoration: none; color: var(--ink); margin-right: auto; }
+    .tgmark { width: 1.55em; height: 1.55em; vertical-align: -.36em; margin-right: .45em; flex: none; display: inline-block; }
+    .bar a:not(.wm) { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); text-decoration: none; } .bar a:not(.wm):hover { color: var(--ink); }
+    main { max-width: none; margin: 0; padding: clamp(2rem, 6vw, 4.5rem) var(--pad) 6rem; }
+    
+    h1 { font-family: var(--display); font-weight: 800; letter-spacing: -0.05em; line-height: 0.95; font-size: clamp(2.4rem, 6vw, 4rem); }
+    .lead { color: #d6d2c8; margin-top: 1rem; max-width: 44rem; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; margin-top: 2.2rem; }
+    .card { padding: clamp(1.2rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 1.2rem; background: rgba(20, 20, 20, 0.7); }
+    .card h2 { font-family: var(--display); font-weight: 800; font-size: 1.5rem; letter-spacing: -0.03em; }
+    .card p { color: #d6d2c8; margin-top: 0.6rem; }
+    textarea { font: inherit; font-family: var(--mono); font-size: 0.95rem; color: var(--ink); background: #141414; border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.8rem 0.9rem; width: 100%; min-height: 8rem; margin-top: 0.8rem; resize: vertical; }
+    textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(232, 185, 74, 0.25); }
+    button { font-family: var(--display); font-weight: 700; font-size: 1.05rem; background: var(--accent); color: #0b0b0b; border: 0; border-radius: 999px; padding: 0.9rem 1.7rem; cursor: pointer; margin-top: 1rem; }
+    button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    #msg { margin-top: 1rem; min-height: 1.5em; font-size: 1.05rem; color: #f0a79a; }
+    .done { text-align: left; }
+    .done h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+    [hidden] { display: none !important; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="bar"><a class="wm" href="index.html"><svg class="tgmark" aria-hidden="true" viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="15" fill="#111" stroke="#E8B94A" stroke-width="2"/><path d="M18 30H46M32 30V52" stroke="#E8B94A" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M24.21 21.5 A9 9 0 0 1 39.79 21.5" stroke="#E8B94A" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M19.01 18.5 A15 15 0 0 1 44.99 18.5" stroke="#E8B94A" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.6"/><path d="M13.81 15.5 A21 21 0 0 1 50.19 15.5" stroke="#E8B94A" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.3"/></svg>Tapgild</a><a href="order.html">Order</a><a href="index.html">Back to site</a></header>
+  <main>
+    <h1 id="h">Your proof</h1>
+    <p class="lead" id="lead">Check the picture in your email. If it's right, approve it and we'll make it. If you want something changed, tell us what.</p>
+    <p id="msg" role="status"></p>
+    <div class="grid" id="ask" hidden>
+      <div class="card">
+        <h2>Looks good</h2>
+        <p>Check the spelling, colours and link in the proof first. Once you approve, we print what you approved.</p>
+        <button id="yes" type="button">Approve my proof</button>
+      </div>
+      <div class="card" id="chg">
+        <h2>I want a change</h2>
+        <label for="note" style="margin-top:.8rem">What should we change?</label>
+        <textarea id="note" maxlength="1000" placeholder="For example: make the shop name bigger, or change the link."></textarea>
+        <button class="ghost" id="no" type="button">Send my changes</button>
+      </div>
+    </div>
+    <div class="card done" id="done" hidden style="margin-top:2.2rem;max-width:44rem"><h2 id="dh"></h2><p id="dp"></p><p><a id="dl" href="track.html">See where your order is</a></p></div>
+  </main>
+  <script src="config.js"></script>
+  <script>
+  (function () {
+    var S = window.SITE || {}, $ = function (id) { return document.getElementById(id); };
+    var q = new URLSearchParams(location.search), N = (q.get("n") || "").toUpperCase(), T = q.get("t") || "";
+    function say(m) { $("msg").textContent = m || ""; }
+    function finish(kind) {
+      $("ask").hidden = true; $("msg").textContent = ""; $("done").hidden = false; $("dl").href = "track.html?n=" + encodeURIComponent(N);
+      if (kind === "approved") { $("h").textContent = "Thank you"; $("lead").textContent = ""; $("dh").textContent = "Proof approved"; $("dp").textContent = "We'll send your payment details next, then print and post your stand. Nothing else for you to do."; }
+      else if (kind === "changes") { $("h").textContent = "Got it"; $("lead").textContent = ""; $("dh").textContent = "Your changes are with us"; $("dp").textContent = "We'll update the design and email you a new proof to check."; }
+      else { $("h").textContent = "Already dealt with"; $("lead").textContent = ""; $("dh").textContent = "This proof is closed"; $("dp").textContent = "It has already been approved, or the order has moved on. If you need anything, just reply to our email."; }
+    }
+    function notify() { try { fetch(S.supabaseUrl + "/functions/v1/mail", { method: "POST", headers: { "Content-Type": "application/json", apikey: S.supabaseAnonKey, Authorization: "Bearer " + S.supabaseAnonKey }, body: JSON.stringify({ action: "notify", number: N, token: T }) }).catch(function () {}); } catch (e) {} }
+    function call(action, note, btn, label) {
+      if (!S.supabaseUrl || !S.supabaseAnonKey) return say("This isn't available right now. Please reply to our email instead.");
+      btn.disabled = true; btn.textContent = "Sending…"; say("");
+      fetch(S.supabaseUrl + "/rest/v1/rpc/approve_proof", { method: "POST", headers: { "Content-Type": "application/json", apikey: S.supabaseAnonKey, Authorization: "Bearer " + S.supabaseAnonKey }, body: JSON.stringify({ p_number: N, p_token: T, p_action: action, p_note: note || null }) })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (r) {
+          if (!r.ok) { btn.disabled = false; btn.textContent = label; return say(/too many/i.test(JSON.stringify(r.j)) ? "Too many tries. Please wait ten minutes and try again." : "Something went wrong. Please try again in a minute."); }
+          if (r.j === "approved" || r.j === "changes") { notify(); return finish(r.j); }
+          if (r.j === "closed") return finish("closed");
+          btn.disabled = false; btn.textContent = label; say("This link isn't valid. Please use the link in the latest email we sent you.");
+        })
+        .catch(function () { btn.disabled = false; btn.textContent = label; say("Couldn't connect. Please check your internet and try again."); });
+    }
+    if (!/^T[HG]-[0-9]{6}-[A-Z2-9]{4}$/.test(N) || T.length < 20) { say("This link isn't complete. Please use the button in the email we sent you."); return; }
+    $("ask").hidden = false; $("lead").textContent = "Order " + N + ". Check the picture in your email. If it's right, approve it. If not, tell us what to change.";
+    if (q.get("c")) { $("note").focus(); }
+    $("yes").addEventListener("click", function () { call("approve", "", $("yes"), "Approve my proof"); });
+    $("no").addEventListener("click", function () { var t = $("note").value.trim(); if (t.length < 3) return say("Please tell us what to change."); call("changes", t, $("no"), "Send my changes"); });
+  })();
+  </script>
+</body>
+</html>
