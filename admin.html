@@ -209,7 +209,11 @@
     @media (prefers-reduced-motion: reduce) { .stage svg { animation:none; } * { transition:none !important; } }
     @media print {
       body > *:not(#printArea) { display:none !important; } body { background:#fff !important; }
-      #printArea { display:flex; flex-wrap:wrap; gap:8mm; align-content:flex-start; }
+      #printArea { display:block; }
+      #printArea .job { break-after:page; page-break-after:always; color:#000; font-family:Arial,Helvetica,sans-serif; padding:6mm 0; } #printArea .job:last-child { break-after:auto; page-break-after:auto; }
+      #printArea .job * { color:#000 !important; } #printArea .job h2 { font-size:20pt; margin:0 0 2mm; } #printArea .job .jsub { font-size:12pt; margin:0 0 4mm; }
+      #printArea .job .jart { width:70mm; margin:0 0 6mm; } #printArea .job .jart svg { display:block; width:100%; height:auto; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+      #printArea .job dl.kv { display:grid; grid-template-columns:34mm 1fr; gap:2mm 4mm; font-size:12pt; } #printArea .job dl.kv dt { font-weight:700; } #printArea .job dl.kv dd { margin:0; }
       #printArea .st { position:relative; } #printArea .st svg { display:block; width:100%; height:100%; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
       #printArea .st.guide { outline:0.25mm dashed #888; outline-offset:1.5mm; }
       @page { size:A4; margin:10mm; }
@@ -227,7 +231,7 @@
     <div class="auth-art">
       <div class="brand"><svg class="tgmark" aria-hidden="true" viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="15" fill="#111" stroke="#E8B94A" stroke-width="2"/><path d="M18 30H46M32 30V52" stroke="#E8B94A" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M24.21 21.5 A9 9 0 0 1 39.79 21.5" stroke="#E8B94A" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M19.01 18.5 A15 15 0 0 1 44.99 18.5" stroke="#E8B94A" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.6"/><path d="M13.81 15.5 A21 21 0 0 1 50.19 15.5" stroke="#E8B94A" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.3"/></svg>Tapgild</div>
       <div class="stage" id="loginArt" aria-hidden="true"></div>
-      <div><h2>Everything for your shops, in one place.</h2><p>See new orders, move them through proof, print and shipping, print each customer's sticker, and look after every tap link.</p></div>
+      <div><h2>Everything for your shops, in one place.</h2><p>See new orders, move them through proof, print and shipping, print each customer's stand, and look after every tap link.</p></div>
     </div>
     <div class="auth-form">
       <a class="backlnk" href="index.html">← Back to site</a>
@@ -304,7 +308,7 @@
           <div class="card w4"><h3>Customers by business type</h3><div class="chart" id="chTrade"></div></div>
           <div class="card w4"><h3>Orders by weekday</h3><div class="chart" id="chWeek"></div></div>
           <div class="card w6"><h3>Most-tapped links</h3><div class="hb" id="chLinks"></div></div>
-          <div class="card w6"><h3>Sticker looks people pick</h3><div class="hb" id="chStyle"></div></div>
+          <div class="card w6"><h3>Stand looks people pick</h3><div class="hb" id="chStyle"></div></div>
           <div class="card w6"><h3>Needs your attention</h3><div class="list" id="attn"></div></div>
           <div class="card w6"><h3>Latest orders</h3><div class="list" id="recent"></div></div>
         </div>
@@ -378,15 +382,15 @@
           </div>
           <div class="dpanel" data-p="art" hidden>
             <div id="dart" class="dpair" hidden>
-              <div class="card"><h3>Sticker design</h3><div id="dsvg" style="margin:0 auto"></div><dl class="kv" id="ddesign" style="margin-top:0.8rem"></dl></div>
-              <div class="card"><h3>Print</h3>
-              <div class="grid2" style="margin-top:0.6rem"><label style="margin:0">Width (mm) <input id="pw_mm" type="number" min="30" max="190" value="100"></label><label style="margin:0">Copies <input id="pcopies" type="number" min="1" max="8" value="1"></label></div>
-              <label style="display:flex;gap:.5rem;align-items:center;color:var(--ink)"><input id="pguide" type="checkbox" checked> Print a cut guide</label>
-              <p style="margin-top:.6rem"><button type="button" class="primary" id="dprint">Print sticker</button> <button type="button" id="ddl">Download SVG</button></p>
-              <p class="note">Print on A4 at 100% (not "fit to page"). Height is 1.2 × width. With home-printer margins, four fit up to 90 mm wide.</p>
+              <div class="card"><h3>Stand design</h3><div id="dsvg" style="margin:0 auto"></div><dl class="kv" id="ddesign" style="margin-top:0.8rem"></dl></div>
+              <div class="card"><h3>Print job</h3>
+              <p class="note" style="margin:.4rem 0 0">A sheet for the printer: a picture of the stand, the colours to load, and the exact words. One page per stand in the order.</p>
+              <p style="margin-top:.6rem"><button type="button" class="primary" id="d3mf">Download print file (3MF)</button> <button type="button" id="dprint">Print job sheet</button> <button type="button" id="ddl">Download SVG</button></p>
+              <p class="note" id="d3note" style="margin-top:.4rem"></p>
+              <p class="note">The 3MF opens in Elegoo Slicer with the stand, detail and text as three separate colour parts. The SVG is a flat picture of the front, just for reference.</p>
               </div>
             </div>
-            <div class="card" id="dnoart" hidden><p class="note" style="margin:0">This order has no sticker design.</p></div>
+            <div class="card" id="dnoart" hidden><p class="note" style="margin:0">This order has no stand design.</p></div>
           </div>
           <div class="dpanel" data-p="msg" hidden>
             <div class="card" id="dproof"><h3>Send a proof</h3>
@@ -488,10 +492,10 @@
       <!-- Print queue -->
       <section id="v-queue" hidden>
         <div class="pagehead"><h2>Print queue</h2><span class="note">Approved and paid orders, ready to print</span></div>
-        <div class="card" style="margin-bottom:1rem"><div class="grid2"><label style="margin:0">Sticker width (mm) <input id="qw" type="number" min="30" max="190" value="90"></label><label style="margin:0;display:flex;gap:.5rem;align-items:center;color:var(--ink)"><input id="qguide" type="checkbox" checked> Cut guides</label></div>
-          <p style="margin-top:.8rem"><button class="primary" id="qprint">Print selected</button> <button id="qdone">Mark selected as printed</button> <span class="note" id="qsum"></span></p>
-          <p class="note">Print on A4 at 100% (not "fit to page"). Copies default to the stickers in the pack: 1 per stand, 4 per bundle. Change them if you need to.</p></div>
-        <div class="tablewrap"><table><thead><tr><th></th><th>Order</th><th>Sticker</th><th>Shop</th><th>Copies</th></tr></thead><tbody id="qtable"></tbody></table><p id="qempty" class="empty" hidden>Nothing is waiting to be printed. Orders appear here once approved or paid.</p></div>
+        <div class="card" style="margin-bottom:1rem">
+          <p style="margin:0"><button class="primary" id="q3mf">Download print files (3MF)</button> <button id="qprint">Print job sheets</button> <button id="qdone">Mark selected as printed</button> <span class="note" id="qsum"></span></p>
+          <p class="note">One page per stand: a picture, the colours to load, and the exact words. Stands default to what was ordered (1 per stand, 2 per bundle). Change the number if you need to. Colours marked NOT IN STOCK need changing with the customer first.</p></div>
+        <div class="tablewrap"><table><thead><tr><th></th><th>Order</th><th>Stand</th><th>Shop</th><th>Colours</th><th>Stands</th></tr></thead><tbody id="qtable"></tbody></table><p id="qempty" class="empty" hidden>Nothing is waiting to be printed. Orders appear here once approved or paid.</p></div>
         <p class="msg" id="qmsg" role="status"></p>
       </section>
 
@@ -532,6 +536,7 @@
 
   <script src="config.js"></script>
   <script src="sticker.js"></script>
+  <script src="stand3d.js"></script>
   <script>
   (function () {
     var S = window.SITE || {}, BASE = (S.supabaseUrl || "").replace(/\/+$/, ""), KEY = S.supabaseAnonKey || "";
@@ -710,7 +715,7 @@
     }
     function csvCell(v) { v = v == null ? "" : String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }
     function exportCsv() {
-      var head = ["Number", "Status", "Received", "Name", "Shop", "Email", "Phone", "Address", "Pack", "Qty", "Total", "Monthly plan", "Sticker", "Sticker name", "First link", "Customer note", "Admin note"];
+      var head = ["Number", "Status", "Received", "Name", "Shop", "Email", "Phone", "Address", "Pack", "Qty", "Total", "Monthly plan", "Stand style", "Stand name", "First link", "Customer note", "Admin note"];
       var rows = [head].concat(visible.map(function (o) { var d = D(o), g = d.design || {}; return [o.number, o.status, o.created_at, d.name, d.shop, d.email, d.phone, addr(o).replace(/\n/g, ", "), d.pack, qty(o), value(o), d.plan ? "yes" : "no", d.style, g.headline, d.link, d.note, o.admin_note]; }));
       var blob = new Blob(["\ufeff" + rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n")], { type: "text/csv" }), url = URL.createObjectURL(blob), a = document.createElement("a");
       a.href = url; a.download = "tapgild-orders-" + new Date().toISOString().slice(0, 10) + ".csv"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
@@ -822,21 +827,52 @@
     }
 
     /* ---------- print queue ---------- */
-    function stickersFor(o) { return qty(o) * (D(o).pack === "bundle" ? 4 : 1); }
+    function stickersFor(o) { return qty(o) * (D(o).pack === "bundle" ? 2 : 1); }
+    function colourLabel(hex) { var n = StickerArt.colourName(hex); return n + (StickerArt.inStock(hex) ? "" : " (NOT IN STOCK)"); }
+    function jobPage(o, i, n) {
+      var cl = StickerArt.clean(D(o).design), d = D(o), pg = el("div", null, "job");
+      pg.appendChild(el("h2", (shop(o) || who(o)) + " · " + o.number)); pg.appendChild(el("p", "Stand " + i + " of " + n, "jsub"));
+      var art = el("div", null, "jart"); art.appendChild(StickerArt.render(cl)); pg.appendChild(art);
+      var dl = el("dl", null, "kv");
+      kvRow(dl, "Stand colour", colourLabel(cl.bg) + " " + cl.bg); kvRow(dl, "Detail colour", colourLabel(cl.accent) + " " + cl.accent); kvRow(dl, "Text colour", colourLabel(cl.text) + " " + cl.text);
+      kvRow(dl, "Name", cl.headline); kvRow(dl, "Small line", cl.sub); kvRow(dl, "Button line", cl.cta); kvRow(dl, "Symbol", cl.icon);
+      kvRow(dl, "Lettering", cl.font); kvRow(dl, "Border", cl.border); kvRow(dl, "Corners", cl.corners); kvRow(dl, "NFC tag", "Fit one tag, then test it with a phone"); kvRow(dl, "Customer note", d.note);
+      pg.appendChild(dl); return pg;
+    }
+    function printJobs(list) {
+      var area = clear($("printArea")), count = 0;
+      list.forEach(function (x) { for (var i = 1; i <= x.n; i++) { area.appendChild(jobPage(x.o, i, x.n)); count++; } });
+      return count;
+    }
     function renderQueue() {
       var rows = orders.filter(function (o) { return (o.status === "approved" || o.status === "paid") && D(o).design; }), tb = clear($("qtable"));
       rows.forEach(function (o) { if (!(o.id in queueSel)) queueSel[o.id] = true; if (!(o.id in queueCopies)) queueCopies[o.id] = stickersFor(o);
         var tr = el("tr"), c0 = el("td"), cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!queueSel[o.id]; cb.setAttribute("aria-label", "Select " + o.number); cb.addEventListener("change", function () { queueSel[o.id] = cb.checked; qsum(rows); }); c0.appendChild(cb); tr.appendChild(c0);
         var n = el("td", o.number, "num"); n.style.cursor = "pointer"; n.addEventListener("click", function () { openOrder(o.id); }); tr.appendChild(n); var t = el("td", null, "thumbsm"); t.appendChild(StickerArt.render(StickerArt.clean(D(o).design))); tr.appendChild(t);
-        tr.appendChild(el("td", shop(o) || who(o))); var cp = el("td"), inp = document.createElement("input"); inp.type = "number"; inp.min = 0; inp.max = 40; inp.value = queueCopies[o.id]; inp.style.width = "5rem"; inp.setAttribute("aria-label", "Copies for " + o.number); inp.addEventListener("input", function () { queueCopies[o.id] = Math.max(0, Math.min(40, Number(inp.value) || 0)); qsum(rows); }); cp.appendChild(inp); tr.appendChild(cp); tb.appendChild(tr); });
+        tr.appendChild(el("td", shop(o) || who(o))); var cn = el("td"), ccl = StickerArt.clean(D(o).design), bad = [ccl.bg, ccl.accent, ccl.text].some(function (h) { return !StickerArt.inStock(h); }); cn.appendChild(el("span", [ccl.bg, ccl.accent, ccl.text].map(StickerArt.colourName).join(" / "), "note")); if (bad) { var wn = el("div", "NOT IN STOCK"); wn.style.cssText = "color:var(--bad);font-size:.78rem;font-weight:700"; cn.appendChild(wn); } tr.appendChild(cn); var cp = el("td"), inp = document.createElement("input"); inp.type = "number"; inp.min = 0; inp.max = 40; inp.value = queueCopies[o.id]; inp.style.width = "5rem"; inp.setAttribute("aria-label", "Stands to print for " + o.number); inp.addEventListener("input", function () { queueCopies[o.id] = Math.max(0, Math.min(40, Number(inp.value) || 0)); qsum(rows); }); cp.appendChild(inp); tr.appendChild(cp); tb.appendChild(tr); });
       show("qempty", rows.length === 0); qsum(rows); queueRows = rows;
     }
     var queueRows = [];
-    function qsum(rows) { var sel = rows.filter(function (o) { return queueSel[o.id]; }), n = sel.reduce(function (a, o) { return a + (queueCopies[o.id] || 0); }, 0), w = Number($("qw").value) || 90; $("qsum").textContent = sel.length + " orders, " + n + " stickers, about " + Math.ceil(n / (w <= 90 ? 4 : w <= 130 ? 2 : 1)) + " A4 sheets"; }
+    function qsum(rows) { var sel = rows.filter(function (o) { return queueSel[o.id]; }), n = sel.reduce(function (a, o) { return a + (queueCopies[o.id] || 0); }, 0); $("qsum").textContent = sel.length + " orders, " + n + " stands to print"; }
+    function download3mf(o, n) {
+      if (!window.Stand3D) return { err: "The 3D file maker didn't load. Refresh the page." };
+      var cl = StickerArt.clean(D(o).design), names = { bg: StickerArt.colourName(cl.bg), accent: StickerArt.colourName(cl.accent), text: StickerArt.colourName(cl.text) };
+      var per = Stand3D.plan(n).per, files = Math.max(1, Math.ceil(n / per)), warn = [], left = n, k;
+      for (k = 1; k <= files; k++) {
+        var c = Math.min(per, left); left -= c;
+        var r = Stand3D.make3mf(cl, names, c); r.warn.forEach(function (w) { if (warn.indexOf(w) < 0) warn.push(w); });
+        (function (blob, name, delay) { setTimeout(function () { var url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 4000); }, delay); })(r.blob, (o.number || "stand") + "-" + String(names.bg).replace(/[^A-Za-z0-9]+/g, "") + (files > 1 ? "-plate" + k : "") + ".3mf", (k - 1) * 700);
+      }
+      return { files: files, warn: warn, per: per };
+    }
     function printQueue() {
-      var area = clear($("printArea")), w = Math.max(30, Math.min(190, Number($("qw").value) || 90)), count = 0;
-      queueRows.forEach(function (o) { if (!queueSel[o.id]) return; var svg = StickerArt.render(StickerArt.clean(D(o).design)); for (var i = 0; i < (queueCopies[o.id] || 0); i++) { var b = el("div", null, "st" + ($("qguide").checked ? " guide" : "")); b.style.width = w + "mm"; b.style.height = (w * 1.2) + "mm"; b.appendChild(svg.cloneNode(true)); area.appendChild(b); count++; } });
-      if (!count) return say("qmsg", "Tick at least one order with copies above 0.", "err"); say("qmsg", ""); window.print();
+      var count = printJobs(queueRows.filter(function (o) { return queueSel[o.id]; }).map(function (o) { return { o: o, n: queueCopies[o.id] || 0 }; }));
+      if (!count) return say("qmsg", "Tick at least one order with a number of stands above 0.", "err"); say("qmsg", ""); window.print();
+    }
+    function queue3mf() {
+      var sel = queueRows.filter(function (o) { return queueSel[o.id] && (queueCopies[o.id] || 0) > 0; }); if (!sel.length) return say("qmsg", "Tick at least one order with a number of stands above 0.", "err");
+      var total = 0, warn = []; sel.forEach(function (o, i) { var r = download3mf(o, queueCopies[o.id]); if (r.err) { warn.push(r.err); return; } total += r.files; r.warn.forEach(function (w) { warn.push(o.number + ": " + w); }); });
+      say("qmsg", "Downloading " + total + " print file" + (total === 1 ? "" : "s") + ". Open them in your slicer." + (warn.length ? " Check: " + warn.join("; ") : ""), warn.length ? "err" : "ok");
     }
     function queueDone() {
       var ids = queueRows.filter(function (o) { return queueSel[o.id]; }).map(function (o) { return o.id; }); if (!ids.length) return say("qmsg", "Tick the orders you've printed first.", "err");
@@ -856,11 +892,11 @@
       var c = clear($("dcust")); kvRow(c, "Name", d.name); kvRow(c, "Shop", d.shop); kvRow(c, "Business type", d.trade);
       kvRow(c, "Email", d.email, d.email ? "mailto:" + d.email : null); kvRow(c, "Phone", d.phone, d.phone ? "tel:" + String(d.phone).replace(/[^\d+]/g, "") : null);
       c = clear($("dcust2")); kvRow(c, "Deliver to", addr(o)); kvRow(c, "First link", d.link, /^https?:\/\//i.test(d.link || "") ? d.link : null); kvRow(c, "Customer note", d.note);
-      var od = clear($("dorder")); kvRow(od, "Received", fmt(o.created_at) + " (" + ago(o.created_at) + ")"); kvRow(od, "Item", d.pack === "bundle" ? "Shop bundle (2 stands + 2 window stickers)" : "Stand with sticker");
+      var od = clear($("dorder")); kvRow(od, "Received", fmt(o.created_at) + " (" + ago(o.created_at) + ")"); kvRow(od, "Item", d.pack === "bundle" ? "Shop bundle (2 stands)" : "3D printed stand");
       kvRow(od, "Quantity", String(qty(o))); kvRow(od, "Items total", gbp(value(o))); kvRow(od, "Monthly plan", d.plan ? "Yes, £5 a month after 30 free days" : "No"); kvRow(od, "Payment", d.payment === "card" ? "Chose to pay by card now" : d.payment ? "Pay after proof approval" : "");
       var art = clear($("dsvg")), dd = clear($("ddesign")), hasD = d.design && typeof d.design === "object"; show("dart", !!hasD); show("dnoart", !hasD);
       if (hasD) { var cl = StickerArt.clean(d.design); art.appendChild(StickerArt.render(cl));
-        kvRow(dd, "Name", cl.headline); kvRow(dd, "Small line", cl.sub); kvRow(dd, "Button line", cl.cta); kvRow(dd, "Colours", "bg " + cl.bg + " · accent " + cl.accent + " · text " + cl.text); kvRow(dd, "Style", cl.font + ", border " + cl.border + ", " + cl.corners + " corners, symbol " + cl.icon); }
+        kvRow(dd, "Name", cl.headline); kvRow(dd, "Small line", cl.sub); kvRow(dd, "Button line", cl.cta); kvRow(dd, "Stand colour", colourLabel(cl.bg)); kvRow(dd, "Detail colour", colourLabel(cl.accent)); kvRow(dd, "Text colour", colourLabel(cl.text)); kvRow(dd, "Style", cl.font + ", border " + cl.border + ", " + cl.corners + " corners, symbol " + cl.icon); }
       setTemplate(); fillProofMsg(o); loadHistory(o); if (lastOpenId !== o.id) { lastOpenId = o.id; dtabShow("ov"); } else dtabShow(dtab); renderNext(o); go("detail");
     }
     function setStatus(s) {
@@ -885,8 +921,8 @@
     }
     function templates(o) {
       var d = D(o), first = (d.name || "there").split(" ")[0], sig = "\n\nThanks,\n" + (S.brand || "Tapgild");
-      return { hello: ["We've got your order " + o.number, "Hi " + first + ",\n\nThanks for your order (" + o.number + "). We'll check your details and design your sticker, then send you a proof to approve before anything is printed." + sig],
-        proof: ["Your proof for order " + o.number, "Hi " + first + ",\n\nYour sticker proof is ready, the picture is below. Use the buttons below to approve it or ask for a change. We only print once you've said yes." + sig],
+      return { hello: ["We've got your order " + o.number, "Hi " + first + ",\n\nThanks for your order (" + o.number + "). We'll check your details and design your stand, then send you a proof to approve before anything is printed." + sig],
+        proof: ["Your proof for order " + o.number, "Hi " + first + ",\n\nYour stand proof is ready, the picture is below. Use the buttons below to approve it or ask for a change. We only print once you've said yes." + sig],
         pay: ["Payment for order " + o.number, "Hi " + first + ",\n\nThanks for approving your proof. The total is " + gbp(value(o)) + ".\n\n" + (/^https:\/\//i.test(S.paymentLink || "") ? "You can pay securely here: " + S.paymentLink : "We'll send you a secure payment link in a moment.") + "\n\nWe print and post your stand as soon as the payment arrives." + sig],
         shipped: ["Your order " + o.number + " is on its way", "Hi " + first + ",\n\nYour stand is on its way to " + (d.postcode || "you").toUpperCase() + ". " + (o.tracking ? "Tracking number: " + o.tracking + ".\n\n" : "") + "Tap it with your phone once it arrives to check it opens the right page. You can also see where your order is here: " + (location.origin + location.pathname.replace(/[^\/]*$/, "")) + "track.html?n=" + o.number + sig],
         mystand: ["Your " + (S.brand || "Tapgild") + " My stand page", (function () { var l = links.filter(function (x) { return x.order_number === o.number; })[0]; return "Hi " + first + ",\n\nHere's your private page for your stand. It shows how many people tap it, when they tap, and lets you ask us to change your link or set a timed one (like a lunch menu):\n\n" + (l && l.stand_token ? standUrl(l) : "[Create the tap link for this order first, then come back]") + "\n\nKeep this email, the link is just for you." + sig; })()],
@@ -905,7 +941,7 @@
         "new": ["Send the customer a proof", "Check the order and design, then email them the picture to approve.", "Send a proof", function () { dtabShow("msg"); $("pfile").focus(); }],
         "proof sent": o.change_request ? ["The customer asked for changes", "\u201c" + o.change_request + "\u201d", "Send a new proof", function () { dtabShow("msg"); $("pfile").focus(); }] : ["Waiting for the customer to approve", "The email has Approve and Change buttons and this order updates itself when they use them. If they replied some other way, mark it as approved yourself.", "Mark as approved", function () { setStatus("approved"); }],
         "approved": ["Send the payment link", "Email the customer how to pay. Once the money has arrived (check Stripe or the bank), set the status above to paid.", "Write the payment email", function () { dtabShow("msg"); $("dtpl").value = "pay"; setTemplate(); }],
-        "paid": ["Print the sticker and build the stand", "Print it, then mark the order as printed.", "Open print", function () { dtabShow("art"); }],
+        "paid": ["Print the stand", "Print it, then mark the order as printed.", "Open print", function () { dtabShow("art"); }],
         "printed": ["Set the tap link and post it", "Create their tap link, add the tracking number on the Overview tab, post the stand, then mark as shipped.", "Mark as shipped", function () { if (window.confirm("Mark this order as shipped?")) setStatus("shipped"); }],
         "shipped": ["Done. It is on its way", "Email the customer so they get the tracking number.", "Write the shipped email", function () { dtabShow("msg"); $("dtpl").value = "shipped"; setTemplate(); }],
         "cancelled": ["This order is cancelled", "Nothing more to do.", "", null]
@@ -1175,20 +1211,21 @@
     $("dsave").addEventListener("click", saveNote); Array.prototype.forEach.call(document.querySelectorAll("#dtabs button"), function (b) { b.addEventListener("click", function () { dtabShow(b.getAttribute("data-dt")); }); }); $("pfile").addEventListener("change", previewProof); $("psend").addEventListener("click", sendProof); $("dsendnow").addEventListener("click", sendNow); $("dtpl").addEventListener("change", setTemplate);
     $("dcopyaddr").addEventListener("click", function () { copy((D(current).name ? D(current).name + "\n" : "") + addr(current), "Address copied"); });
     $("dcopyall").addEventListener("click", function () { var d = D(current); copy([current.number, d.name, d.shop, d.email, d.phone, addr(current), itemText(current) + " · " + gbp(value(current))].filter(Boolean).join("\n"), "Details copied"); });
+    $("d3mf").addEventListener("click", function () {
+      if (!current || !D(current).design) return; var r = download3mf(current, Math.max(1, stickersFor(current)));
+      $("d3note").textContent = r.err ? r.err : "Downloading " + r.files + " file" + (r.files === 1 ? "" : "s") + ", up to " + r.per + " stands per plate." + (r.warn.length ? " Check: " + r.warn.join("; ") + "." : "");
+    });
     $("dprint").addEventListener("click", function () {
-      var svg = $("dsvg").firstChild; if (!svg) return;
-      var w = Math.max(30, Math.min(190, Number($("pw_mm").value) || 100)), n = Math.max(1, Math.min(8, Math.round(Number($("pcopies").value) || 1))), area = clear($("printArea"));
-      for (var i = 0; i < n; i++) { var b = el("div", null, "st" + ($("pguide").checked ? " guide" : "")); b.style.width = w + "mm"; b.style.height = (w * 1.2) + "mm"; var c = svg.cloneNode(true); c.removeAttribute("style"); b.appendChild(c); area.appendChild(b); }
-      window.print();
+      if (!current || !D(current).design) return; if (!printJobs([{ o: current, n: Math.max(1, stickersFor(current)) }])) return; window.print();
     });
     $("ddl").addEventListener("click", function () {
       var svg = $("dsvg").firstChild; if (!svg) return; var c = svg.cloneNode(true); c.setAttribute("xmlns", "http://www.w3.org/2000/svg"); c.setAttribute("width", "1000"); c.setAttribute("height", "1200"); c.removeAttribute("style");
       var url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)], { type: "image/svg+xml" })), a = document.createElement("a");
-      a.href = url; a.download = (current.number || "sticker") + ".svg"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      a.href = url; a.download = (current.number || "stand") + ".svg"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
     });
     $("rf").addEventListener("submit", saveLink); $("rclear").addEventListener("click", function () { pendingLinkOrder = null; $("rf").reset(); previewLink(); }); $("rp").addEventListener("input", previewLink); $("rd").addEventListener("input", previewLink); $("lsearch").addEventListener("input", renderLinks);
     $("pf").addEventListener("submit", changePw);
-    $("csearch").addEventListener("input", renderCust); $("qw").addEventListener("input", function () { qsum(queueRows); }); $("qprint").addEventListener("click", printQueue); $("qdone").addEventListener("click", queueDone);
+    $("csearch").addEventListener("input", renderCust); $("qprint").addEventListener("click", printQueue); $("q3mf").addEventListener("click", queue3mf); $("qdone").addEventListener("click", queueDone);
     Array.prototype.forEach.call(document.querySelectorAll("#range button"), function (b) { b.addEventListener("click", function () { days = +b.getAttribute("data-d"); Array.prototype.forEach.call(document.querySelectorAll("#range button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); renderHome(); }); });
     var light = true; try { light = localStorage.getItem("tapgild_admin_theme") !== "dark"; } catch (e) {}
     function applyTheme() { document.documentElement.classList.toggle("light", light); $("theme").textContent = light ? "Dark" : "Light"; var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#ffffff" : "#0b0b0b"; }

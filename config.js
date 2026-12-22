@@ -10,6 +10,19 @@ window.SITE = {
   orderEmail: "",               // where order emails go, e.g. "hello@yourdomain.co.uk". Also shown if a tap link is unavailable.
   company: "",                  // footer line, e.g. "Tapgild Ltd · Registered in England and Wales, company number 12345678 · Registered office: ... · hello@..."
 
+  /* Filament colours you can print in. stock:true = shown as available; stock:false = shown as "Coming soon" and can't be picked.
+     Change these as your filament changes. Hex colours must look like #RRGGBB. */
+  colours: [
+    { name: "Black",  hex: "#141414", stock: true },
+    { name: "White",  hex: "#F2F0EA", stock: true },
+    { name: "Gold",   hex: "#E8B94A", stock: true },
+    { name: "Red",    hex: "#C0281E", stock: false },
+    { name: "Blue",   hex: "#1F4E9E", stock: false },
+    { name: "Green",  hex: "#2A7A4B", stock: false },
+    { name: "Orange", hex: "#E87A1E", stock: false },
+    { name: "Purple", hex: "#6B3FA0", stock: false }
+  ],
+
   /* Back end (Supabase). Leave both empty and the site still works:
      the order page just shows a preview, and tap links show "This link isn't active". See SETUP.md. */
   adminMfa: false,              // admin sign-in needs only a password. Set true AND re-enable the authenticator rule in schema.sql (see SETUP.md) for password + authenticator code

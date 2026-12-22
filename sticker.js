@@ -5,12 +5,28 @@
   var NS = "http://www.w3.org/2000/svg";
   var HEX = /^#[0-9a-fA-F]{6}$/;
 
+  /* Filament colours. The list comes from config.js (window.SITE.colours); this is the fallback. */
+  var FALLBACK = [["Black", "#141414", true], ["White", "#F2F0EA", true], ["Gold", "#E8B94A", true], ["Red", "#C0281E", false], ["Blue", "#1F4E9E", false], ["Green", "#2A7A4B", false], ["Orange", "#E87A1E", false], ["Purple", "#6B3FA0", false]];
+  function colours() {
+    var c = window.SITE && window.SITE.colours, out = [];
+    if (c && c.length) c.forEach(function (x) { if (x && HEX.test(x.hex || "") && x.name) out.push({ name: String(x.name).slice(0, 20), hex: x.hex.toLowerCase(), stock: x.stock !== false }); });
+    if (!out.length) FALLBACK.forEach(function (x) { out.push({ name: x[0], hex: x[1].toLowerCase(), stock: x[2] }); });
+    return out;
+  }
+  var COLS = colours();
+  function H(name, dflt) { for (var i = 0; i < COLS.length; i++) if (COLS[i].name === name) return COLS[i].hex; return dflt; }
+  function colourName(hex) { hex = String(hex || "").toLowerCase(); for (var i = 0; i < COLS.length; i++) if (COLS[i].hex === hex) return COLS[i].name; return hex; }
+  function inStock(hex) { hex = String(hex || "").toLowerCase(); for (var i = 0; i < COLS.length; i++) if (COLS[i].hex === hex) return COLS[i].stock; return false; }
+  var K = H("Black", "#141414"), W = H("White", "#f2f0ea"), G = H("Gold", "#e8b94a");
   var PRESETS = {
-    "Black and gold": { bg: "#0b0b0b", accent: "#E8B94A", text: "#F4F1EA" },
-    "Marble":         { bg: "#f3f0ea", accent: "#b8913a", text: "#1b1a17" },
-    "Red":            { bg: "#b81818", accent: "#f2b134", text: "#fff6e8" },
-    "Navy":           { bg: "#0f1d33", accent: "#c3cad3", text: "#f4f7fb" }
+    "Black and gold": { bg: K, accent: G, text: W },
+    "Black and white": { bg: K, accent: W, text: W },
+    "White and gold": { bg: W, accent: G, text: K },
+    "Red and gold": { bg: H("Red", "#c0281e"), accent: G, text: W },
+    "Blue and white": { bg: H("Blue", "#1f4e9e"), accent: W, text: W },
+    "Green and gold": { bg: H("Green", "#2a7a4b"), accent: G, text: W }
   };
+  function presetReady(p) { return inStock(p.bg) && inStock(p.accent) && inStock(p.text); }
   var FONTS = {
     bold:    { label: "Bold",    family: "'Bricolage Grotesque','Arial Black',system-ui,sans-serif", weight: 800, w: 0.58, k: 1 },
     classic: { label: "Classic", family: "'Instrument Serif',Georgia,'Times New Roman',serif",        weight: 400, w: 0.46, k: 1.18 },
@@ -53,9 +69,11 @@
   }
 
   function render(design) {
-    var d = clean(design), F = FONTS[d.font], svg = mk("svg", { viewBox: "0 0 300 360", role: "img", "aria-label": "Sticker preview" });
+    var d = clean(design), F = FONTS[d.font], svg = mk("svg", { viewBox: "0 0 300 360", role: "img", "aria-label": "Stand preview" });
     var hasIcon = d.icon !== "none", r = d.corners === "round" ? 22 : 0;
     svg.appendChild(mk("rect", { "data-part": "bg", x: 0, y: 0, width: 300, height: 360, rx: r, fill: d.bg }));
+    var defs = mk("defs"), pat = mk("pattern", { id: "tg-layers", width: 4, height: 3, patternUnits: "userSpaceOnUse" });   // faint 3D print layer lines
+    pat.appendChild(mk("rect", { width: 4, height: 1, fill: "#000", opacity: 0.08 })); defs.appendChild(pat); svg.appendChild(defs);
     if (d.border === "thin") svg.appendChild(mk("rect", { x: 10, y: 10, width: 280, height: 340, rx: Math.max(0, r - 8), fill: "none", stroke: d.accent, "stroke-width": 1.6 }));
     if (d.border === "double") {
       svg.appendChild(mk("rect", { x: 9, y: 9, width: 282, height: 342, rx: Math.max(0, r - 7), fill: "none", stroke: d.accent, "stroke-width": 2.4 }));
@@ -93,6 +111,7 @@
       svg.appendChild(mk("rect", { "data-part": "cta", x: (150 - w / 2).toFixed(1), y: 296, width: w.toFixed(1), height: 32, rx: 16, fill: d.accent }));
       svg.appendChild(mk("text", { "data-part": "cta", x: 150, y: 316, "text-anchor": "middle", fill: d.bg, "font-family": FONTS.bold.family, "font-weight": 800, "font-size": s.toFixed(1) }, d.cta));
     }
+    svg.appendChild(mk("rect", { x: 0, y: 0, width: 300, height: 360, rx: r, fill: "url(#tg-layers)", "pointer-events": "none" }));
     return svg;
   }
 
@@ -102,5 +121,5 @@
   }
   function contrast(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
 
-  window.StickerArt = { render: render, clean: clean, defaults: defaults, presets: PRESETS, fonts: FONTS, borders: BORDERS, icons: ICONS, corners: CORNERS, contrast: contrast, HEX: HEX };
+  window.StickerArt = { render: render, clean: clean, defaults: defaults, presets: PRESETS, fonts: FONTS, borders: BORDERS, icons: ICONS, corners: CORNERS, contrast: contrast, HEX: HEX, colours: COLS, colourName: colourName, inStock: inStock, presetReady: presetReady };
 })();

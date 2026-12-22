@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0b0b0b">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20x=%221%22%20y=%221%22%20width=%2262%22%20height=%2262%22%20rx=%2215%22%20fill=%22%23111%22%20stroke=%22%23E8B94A%22%20stroke-width=%222%22/%3E%3Cpath%20d=%22M18%2030H46M32%2030V52%22%20stroke=%22%23E8B94A%22%20stroke-width=%227%22%20stroke-linecap=%22round%22%20fill=%22none%22/%3E%3Cpath%20d=%22M24.21%2021.5%20A9%209%200%200%201%2039.79%2021.5%22%20stroke=%22%23E8B94A%22%20stroke-width=%223%22%20stroke-linecap=%22round%22%20fill=%22none%22/%3E%3Cpath%20d=%22M18.14%2018.0%20A16%2016%200%200%201%2045.86%2018.0%22%20stroke=%22%23E8B94A%22%20stroke-width=%222.4%22%20stroke-linecap=%22round%22%20fill=%22none%22%20opacity=%220.6%22/%3E%3C/svg%3E">
-  <meta name="description" content="Order your custom Tapgild tap stand in three steps: choose your pack, design your sticker, then confirm.">
+  <meta name="description" content="Order your custom Tapgild tap stand in three steps: choose your pack, design your stand, then confirm.">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
   <style>
@@ -109,7 +109,8 @@
     .pal { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; } .pal .sw { display: contents; }
     .pal button { width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 2px solid rgba(255,255,255,.22); cursor: pointer; padding: 0; transition: transform .15s; } .pal button:hover { transform: scale(1.15); }
     .pal button[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 2px; border-color: #0b0b0b; }
-    .pal input[type=color] { width: 2.6rem; height: 2.1rem; padding: 0; border: 1.5px solid var(--line); border-radius: 8px; background: none; cursor: pointer; } .pal small { font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+    .pal button.soon { opacity: .4; cursor: not-allowed; position: relative; overflow: hidden; } .pal button.soon:hover { transform: none; } .pal button.soon::after { content: ""; position: absolute; left: -2px; right: -2px; top: 48%; height: 2px; background: #fff; transform: rotate(-45deg); opacity: .8; }
+    .thumb.soon { opacity: .45; cursor: not-allowed; } .pal input[type=color] { width: 2.6rem; height: 2.1rem; padding: 0; border: 1.5px solid var(--line); border-radius: 8px; background: none; cursor: pointer; } .pal small { font-family: var(--mono); font-size: .72rem; color: var(--muted); }
     .meter { height: .5rem; border-radius: 999px; background: #1c1c1c; overflow: hidden; } .meter i { display: block; height: 100%; width: 0; background: #ff7a8a; transition: width .4s, background .4s; }
     .hint { font-family: var(--mono); font-size: .74rem; color: var(--muted); line-height: 1.45; } .hint.warn { color: #ffcf7a; }
     .cnt { float: right; font-family: var(--mono); }
@@ -210,17 +211,17 @@
         <div class="wrap">
           <div>
             <h1 id="h1">Order yours.</h1>
-            <p class="lead">Three quick steps: pick your pack and tell us about your shop, design your sticker, then confirm. We send you a proof to approve before anything is printed.</p>
+            <p class="lead">Three quick steps: pick your pack and tell us about your shop, design your stand, then confirm. We send you a proof to approve before anything is printed.</p>
 
             <fieldset>
               <legend>Pick your pack</legend>
               <div class="packs" id="packCards">
                 <label><input type="radio" name="pack" value="stand" checked><span class="pack">
                   <svg viewBox="0 0 220 100" aria-hidden="true"><ellipse cx="110" cy="90" rx="62" ry="6" fill="rgba(0,0,0,.5)"/><path d="M80 82h60l10 8H70z" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.35)"/><rect x="86" y="12" width="48" height="70" rx="7" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.4)"/><rect x="92" y="18" width="36" height="44" rx="4" fill="#0b0b0b" stroke="#E8B94A"/><circle cx="110" cy="34" r="4" fill="#E8B94A"/><path d="M99 50h22" stroke="#F4F1EA" stroke-width="2" stroke-linecap="round"/></svg>
-                  <b>Stand</b><span class="pr">£20 <small>each</small></span><p>One stand with your custom sticker. Perfect for a till or counter.</p></span></label>
+                  <b>Stand</b><span class="pr">£20 <small>each</small></span><p>One 3D printed stand with your name and colours. Perfect for a till or counter.</p></span></label>
                 <label><input type="radio" name="pack" value="bundle"><span class="pack"><span class="tag">Best value</span>
                   <svg viewBox="0 0 220 100" aria-hidden="true"><ellipse cx="70" cy="90" rx="46" ry="5" fill="rgba(0,0,0,.5)"/><path d="M48 82h44l8 7H40z" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.35)"/><rect x="52" y="14" width="36" height="68" rx="6" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.4)"/><rect x="57" y="19" width="26" height="40" rx="3" fill="#0b0b0b" stroke="#E8B94A"/><circle cx="70" cy="33" r="3" fill="#E8B94A"/><ellipse cx="150" cy="90" rx="46" ry="5" fill="rgba(0,0,0,.5)"/><path d="M128 82h44l8 7h-60z" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.35)"/><rect x="132" y="14" width="36" height="68" rx="6" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.4)"/><rect x="137" y="19" width="26" height="40" rx="3" fill="#0b0b0b" stroke="#E8B94A"/><circle cx="150" cy="33" r="3" fill="#E8B94A"/><rect x="186" y="10" width="24" height="30" rx="3" fill="#0b0b0b" stroke="#E8B94A"/><circle cx="198" cy="20" r="2.5" fill="#E8B94A"/></svg>
-                  <b>Shop bundle</b><span class="pr">£35 <small>each</small></span><p>2 stands and 2 window stickers, so every counter and door is covered.</p></span></label>
+                  <b>Shop bundle</b><span class="pr">£35 <small>each</small></span><p>2 matching 3D printed stands, so every counter and till is covered.</p></span></label>
               </div>
               <div class="row">
                 <div class="fld"><span>How many?</span>
@@ -262,7 +263,7 @@
 
             <p class="formerr" id="e1" role="alert"></p>
             <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-            <button class="go" type="submit">Next: design your sticker <span aria-hidden="true">→</span></button>
+            <button class="go" type="submit">Next: design your stand <span aria-hidden="true">→</span></button>
           </div>
 
           <aside class="sum" aria-label="Your order summary">
@@ -281,7 +282,7 @@
       <!-- ============ STEP 2: studio ============ -->
       <div class="pg" id="p2">
         <div class="dz">
-          <aside class="panel" aria-label="Sticker controls">
+          <aside class="panel" aria-label="Stand controls">
             <div class="ptabs" role="tablist" aria-label="Design sections">
               <button type="button" role="tab" data-tab="look" aria-selected="true">Look</button>
               <button type="button" role="tab" data-tab="colour" aria-selected="false">Colours</button>
@@ -295,20 +296,20 @@
               <div class="thumbs" id="gIdeas"></div>
             </div>
             <div class="pbody" id="tab-colour" hidden>
-              <div class="fld"><span>Background</span><div class="pal" id="gBg"></div></div>
-              <div class="fld"><span>Accent (border, button, symbol)</span><div class="pal" id="gAccent"></div></div>
-              <div class="fld"><span>Text</span><div class="pal" id="gText"></div></div>
+              <div class="fld"><span>Stand colour</span><div class="pal" id="gBg"></div></div>
+              <div class="fld"><span>Detail colour (border, button, symbol)</span><div class="pal" id="gAccent"></div></div>
+              <div class="fld"><span>Text colour</span><div class="pal" id="gText"></div></div>
               <div><span class="lbl">Readability</span><div class="meter" aria-hidden="true"><i id="mBar"></i></div></div>
               <p class="hint" id="hContrast" role="status"></p>
-              <p class="hint">Printed colours can look a little different from your screen, and we can't print true white or metallic gold. You approve a proof before anything is printed.</p>
+              <p class="hint">Your stand is 3D printed in PLA+, so colours can look a little different from your screen. Colours marked as coming soon aren't in stock yet. You approve a proof before anything is printed.</p>
             </div>
             <div class="pbody" id="tab-text" hidden>
-              <label class="fld"><span>Main name <i style="color:#ff9aa6;font-style:normal">*</i> <b class="cnt" id="cHead">0/28</b></span><input type="text" name="headline" id="iHead" maxlength="28" placeholder="Corner Barbers" autocomplete="off"><em class="err">Please enter the name for your sticker.</em></label>
+              <label class="fld"><span>Main name <i style="color:#ff9aa6;font-style:normal">*</i> <b class="cnt" id="cHead">0/28</b></span><input type="text" name="headline" id="iHead" maxlength="28" placeholder="Corner Barbers" autocomplete="off"><em class="err">Please enter the name for your stand.</em></label>
               <label class="fld"><span>Small line <b class="cnt" id="cSub">0/40</b></span><input type="text" id="iSub" maxlength="40" autocomplete="off"></label>
               <div class="chips" id="qSub" aria-label="Small line ideas"></div>
               <label class="fld"><span>Button line <b class="cnt" id="cCta">0/28</b></span><input type="text" id="iCta" maxlength="28" autocomplete="off"></label>
               <div class="chips" id="qCta" aria-label="Button line ideas"></div>
-              <p class="hint">Tip: click any text on the sticker to jump to it.</p>
+              <p class="hint">Tip: click any text on the stand to jump to it.</p>
             </div>
             <div class="pbody" id="tab-finish" hidden>
               <div class="fld"><span>Lettering</span><div class="chips" id="gFont"></div></div>
@@ -321,20 +322,20 @@
           <div class="stagewrap">
             <div class="stbar">
               <div class="views" role="group" aria-label="Preview">
-                <button type="button" data-view="sticker" aria-pressed="true">Sticker</button>
+                <button type="button" data-view="sticker" aria-pressed="true">Front</button>
                 <button type="button" data-view="stand" aria-pressed="false">On the stand</button>
                 <button type="button" data-view="tap" aria-pressed="false">Tap test</button>
               </div>
               <span class="urlpill" id="urlpill"></span>
             </div>
-            <div class="stage" id="stage"><div id="scene" aria-live="polite"></div><p class="hintfloat" id="hintfloat">Move your mouse over the sticker to tilt it.</p></div>
+            <div class="stage" id="stage"><div id="scene" aria-live="polite"></div><p class="hintfloat" id="hintfloat">Move your mouse over the stand to tilt it.</p></div>
             <div class="dock">
               <button type="button" class="mini" id="bUndo" disabled>Undo</button>
               <button type="button" class="mini" id="bRedo" disabled>Redo</button>
               <button type="button" class="mini" id="bShuffle">Surprise me</button>
               <button type="button" class="mini" id="bReset">Reset</button>
               <span class="sp"></span>
-              <span class="size">Prints about 10 × 12 cm</span>
+              <span class="size">3D printed in PLA+</span>
               <button type="button" class="go ghost" id="b2back">← Details</button>
               <button type="submit" class="go">Next: payment <span aria-hidden="true">→</span></button>
             </div>
@@ -351,7 +352,7 @@
             <div style="margin-top:2rem">
               <div class="card"><h2>Your order <button type="button" class="lk" data-goto="1">Change</button></h2><dl id="rOrder"></dl></div>
               <div class="card"><h2>You and delivery <button type="button" class="lk" data-goto="1">Change</button></h2><dl id="rYou"></dl></div>
-              <div class="card"><h2>Your sticker <button type="button" class="lk" data-goto="2">Change</button></h2><dl id="rStk"></dl></div>
+              <div class="card"><h2>Your stand <button type="button" class="lk" data-goto="2">Change</button></h2><dl id="rStk"></dl></div>
               <div class="card"><h2>How you'd like to pay</h2>
                 <div class="paychoice" id="payBox">
                   <label class="po"><input type="radio" name="pay" value="later" checked><span><b>Pay after I approve my proof</b><small>Nothing is charged now. Once you're happy with the proof, we email you a payment link.</small></span></label>
@@ -363,7 +364,7 @@
             </div>
           </div>
           <aside class="sum" aria-label="Order total">
-            <div class="stk3" id="r3stk" aria-label="Your sticker design"></div>
+            <div class="stk3" id="r3stk" aria-label="Your stand design"></div>
             <h2>Total</h2>
             <dl id="r3dl"></dl>
             <div class="tot"><span>Items total</span><b id="r3tot">£20</b></div>
@@ -383,11 +384,11 @@
       <div class="num"><small>Your order number</small><b id="oNum">TG-000000-XXXX</b></div>
       <div><span class="chip" id="oChip">Not sent yet</span></div>
       <div class="dgrid">
-        <div class="card"><h2>Order details</h2><div class="stk3" id="oSticker" aria-label="Your sticker design" style="margin:0 0 1rem"></div><dl id="oDl"></dl></div>
+        <div class="card"><h2>Order details</h2><div class="stk3" id="oSticker" aria-label="Your stand design" style="margin:0 0 1rem"></div><dl id="oDl"></dl></div>
         <div class="card next"><h2>What happens next</h2>
           <ol>
             <li><b>1</b><span id="n1">Send this order to us with the button below.</span></li>
-            <li><b>2</b><span>We check your details and design your sticker, then send you a proof.</span></li>
+            <li><b>2</b><span>We check your details and design your stand, then send you a proof.</span></li>
             <li><b>3</b><span id="n3">You approve the proof. Only then do we print it and send your stand.</span></li>
           </ol>
         </div>
@@ -409,7 +410,7 @@
   <script>
   (function () {
     var S = window.SITE || {}, A = window.StickerArt, f = document.getElementById("f");
-    var PRICE = { stand: 20, bundle: 35 }, NAMES = { stand: "Stand with your sticker", bundle: "Shop bundle (2 stands + 2 window stickers)" };
+    var PRICE = { stand: 20, bundle: 35 }, NAMES = { stand: "3D printed stand", bundle: "Shop bundle (2 stands)" };
     function $(id) { return document.getElementById(id); }
     function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
     function clear(n) { n.textContent = ""; return n; }
@@ -463,10 +464,9 @@
 
     /* ---------- step 2: the studio ---------- */
     var D = A.defaults(), headTouched = false, modified = false, view = "sticker", hist = [], hi = -1, tabNow = "look";
-    var PAL = { bg: ["#0b0b0b", "#23252a", "#0f1d33", "#12301f", "#4a1220", "#b81818", "#f3f0ea", "#ffffff"],
-                accent: ["#E8B94A", "#c3cad3", "#c77b4a", "#e58aa5", "#3fc1b0", "#6bb7ff", "#b6e04a", "#ffffff"],
-                text: ["#F4F1EA", "#ffffff", "#0b0b0b", "#1b1a17", "#E8B94A", "#c3cad3", "#fff6e8", "#f4f7fb"] };
-    var NAMEOF = { bg: "Background", accent: "Accent", text: "Text" };
+    var STOCK = A.colours.filter(function (c) { return c.stock; }).map(function (c) { return c.hex; });
+    var PAL = { bg: STOCK, accent: STOCK, text: STOCK };
+    var NAMEOF = { bg: "Stand colour", accent: "Detail colour", text: "Text colour" };
     var SUBS = ["Follow · Menu · Reviews", "Book your next visit", "Menu · Offers · Find us", "Leave us a review", "Follow us on Instagram"], CTAS = ["Tap your phone here", "Tap to follow", "Tap to book", "Tap for the menu", "Tap to review us"];
     var ideas = [];
 
@@ -484,31 +484,30 @@
       clear(parent);
       items.forEach(function (it) { var b = el("button", it[1]); b.type = "button"; b.setAttribute("aria-pressed", cur === it[0] ? "true" : "false"); b.addEventListener("click", function () { set(it[0]); }); parent.appendChild(b); });
     }
-    function thumb(parent, d, caption, pressed, fn) {
-      var b = el("button", null, "thumb"); b.type = "button"; b.setAttribute("aria-pressed", pressed ? "true" : "false"); b.setAttribute("aria-label", caption);
+    function thumb(parent, d, caption, pressed, fn, soon) {
+      var b = el("button", null, "thumb" + (soon ? " soon" : "")); b.type = "button"; if (soon) { b.disabled = true; caption += " (coming soon)"; } b.setAttribute("aria-pressed", pressed ? "true" : "false"); b.setAttribute("aria-label", caption);
       b.appendChild(A.render(Object.assign({}, D, d, { headline: D.headline || "Your shop name" }))); b.appendChild(document.createTextNode(caption)); b.addEventListener("click", fn); parent.appendChild(b);
     }
     function applyColours(p, name) { D.bg = p.bg; D.accent = p.accent; D.text = p.text; if (name) D.preset = name; modified = !name; changed(); }
     function makeIdeas() {
       function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
       ideas = []; var tries = 0;
-      while (ideas.length < 6 && tries++ < 200) { var c = { bg: pick(PAL.bg), accent: pick(PAL.accent), text: pick(PAL.text) }; if (A.contrast(c.bg, c.text) >= 4.5 && A.contrast(c.bg, c.accent) >= 3 && c.accent !== c.bg) ideas.push(c); }
+      while (ideas.length < 6 && tries++ < 200) { var c = { bg: pick(PAL.bg), accent: pick(PAL.accent), text: pick(PAL.text) }; if (A.contrast(c.bg, c.text) >= 4.5 && A.contrast(c.bg, c.accent) >= 3 && c.accent !== c.bg && !ideas.some(function (x) { return x.bg === c.bg && x.accent === c.accent && x.text === c.text; })) ideas.push(c); }
     }
     function paintLook() {
-      var g = clear($("gPreset")); Object.keys(A.presets).forEach(function (k) { var p = A.presets[k]; thumb(g, p, k, D.preset === k && !modified, function () { applyColours(p, k); }); });
+      var g = clear($("gPreset")); Object.keys(A.presets).forEach(function (k) { var p = A.presets[k]; thumb(g, p, k, D.preset === k && !modified, function () { applyColours(p, k); }, !A.presetReady(p)); });
       var gi = clear($("gIdeas")); ideas.forEach(function (c, i) { thumb(gi, c, "Idea " + (i + 1), false, function () { applyColours(c, null); }); });
     }
     function paintPal(key) {
-      var g = $({ bg: "gBg", accent: "gAccent", text: "gText" }[key]), sw = g.querySelector(".sw"), pick = g.querySelector("input"), sm = g.querySelector("small");
-      if (!sw) { sw = el("span", null, "sw"); g.appendChild(sw); pick = document.createElement("input"); pick.type = "color"; pick.setAttribute("aria-label", "Pick your own " + NAMEOF[key].toLowerCase() + " colour");
-        pick.addEventListener("input", function () { D[key] = pick.value; modified = true; paintStage(); paintPanels(key); fields(); }); pick.addEventListener("change", commit); g.appendChild(pick); sm = el("small"); g.appendChild(sm); }
-      clear(sw); PAL[key].forEach(function (c) { var b = document.createElement("button"); b.type = "button"; b.style.background = c; b.setAttribute("aria-label", NAMEOF[key] + " " + c); b.setAttribute("aria-pressed", D[key].toLowerCase() === c.toLowerCase() ? "true" : "false");
-        b.addEventListener("click", function () { D[key] = c; modified = true; changed(); }); sw.appendChild(b); });
-      if (pick !== document.activeElement) pick.value = D[key]; sm.textContent = D[key];
+      var g = $({ bg: "gBg", accent: "gAccent", text: "gText" }[key]), sw = g.querySelector(".sw"), sm = g.querySelector("small");
+      if (!sw) { sw = el("span", null, "sw"); g.appendChild(sw); sm = el("small"); g.appendChild(sm); }
+      clear(sw); A.colours.forEach(function (c) { var b = document.createElement("button"), soon = !c.stock; b.type = "button"; b.style.background = c.hex; if (soon) { b.className = "soon"; b.disabled = true; }
+        b.title = c.name + (soon ? " (coming soon)" : ""); b.setAttribute("aria-label", NAMEOF[key] + " " + c.name + (soon ? ", coming soon" : "")); b.setAttribute("aria-pressed", D[key].toLowerCase() === c.hex.toLowerCase() ? "true" : "false");
+        b.addEventListener("click", function () { D[key] = c.hex; modified = true; changed(); }); sw.appendChild(b); });
+      sm.textContent = A.colourName(D[key]) + (A.colours.some(function (c) { return !c.stock; }) ? "  \u00B7  crossed-out colours are coming soon" : "");
     }
     function paintPanels(skipKey) {
-      ["bg", "accent", "text"].forEach(function (k) { if (k !== skipKey) paintPal(k); else g2(k); });
-      function g2(k) { var g = $({ bg: "gBg", accent: "gAccent", text: "gText" }[k]); g.querySelector("small").textContent = D[k]; Array.prototype.forEach.call(g.querySelectorAll("button"), function (b, i) { b.setAttribute("aria-pressed", PAL[k][i].toLowerCase() === D[k].toLowerCase() ? "true" : "false"); }); }
+      ["bg", "accent", "text"].forEach(function (k) { paintPal(k); });
       chipRow($("gFont"), Object.keys(A.fonts).map(function (k) { return [k, A.fonts[k].label]; }), D.font, function (k) { D.font = k; changed(); });
       chipRow($("gBorder"), A.borders.map(function (k) { return [k, k.charAt(0).toUpperCase() + k.slice(1)]; }), D.border, function (k) { D.border = k; changed(); });
       chipRow($("gCorners"), A.corners.map(function (k) { return [k, k.charAt(0).toUpperCase() + k.slice(1)]; }), D.corners, function (k) { D.corners = k; changed(); });
@@ -530,7 +529,7 @@
       if (view === "sticker") {
         var t = el("div", null, "tilt"); t.appendChild(stickerSvg()); t.appendChild(el("div", null, "glare")); sc.appendChild(t); sc.appendChild(el("div", null, "floor")); tiltEl = t;
         t.firstChild.addEventListener("click", function (e) { var part = e.target.getAttribute && e.target.getAttribute("data-part"); if (part === "bg") return; var tab = "text", id = part === "sub" ? "iSub" : part === "cta" ? "iCta" : "iHead"; if (part === "icon") { setTab("finish"); return; } setTab(tab); $(id).focus(); $(id).select(); });
-        $("hintfloat").textContent = "Move over the sticker to tilt it. Click its text to edit.";
+        $("hintfloat").textContent = "Move over the stand to tilt it. Click its text to edit.";
       } else if (view === "stand") {
         tiltEl = null; sc.appendChild(standScene()); $("hintfloat").textContent = "An illustration. Your real stand may look a little different.";
       } else {
@@ -540,7 +539,7 @@
     var NS = "http://www.w3.org/2000/svg";
     function sv(tag, attrs, text) { var e = document.createElementNS(NS, tag); Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); }); if (text != null) e.textContent = text; return e; }
     function standScene() {
-      var s = sv("svg", { viewBox: "0 0 640 440", "class": "standsvg", role: "img", "aria-label": "Your sticker on a stand" }), defs = sv("defs");
+      var s = sv("svg", { viewBox: "0 0 640 440", "class": "standsvg", role: "img", "aria-label": "Your stand on a counter" }), defs = sv("defs");
       var g1 = sv("linearGradient", { id: "wall", x1: 0, y1: 0, x2: 0, y2: 1 }); g1.appendChild(sv("stop", { offset: 0, "stop-color": "#1b1b1b" })); g1.appendChild(sv("stop", { offset: 1, "stop-color": "#0e0e0e" })); defs.appendChild(g1);
       var g2 = sv("linearGradient", { id: "top", x1: 0, y1: 0, x2: 0, y2: 1 }); g2.appendChild(sv("stop", { offset: 0, "stop-color": "#2a2620" })); g2.appendChild(sv("stop", { offset: 1, "stop-color": "#15130f" })); defs.appendChild(g2);
       var g3 = sv("linearGradient", { id: "glass", x1: 0, y1: 0, x2: 1, y2: 1 }); g3.appendChild(sv("stop", { offset: 0, "stop-color": "#fff", "stop-opacity": .22 })); g3.appendChild(sv("stop", { offset: .45, "stop-color": "#fff", "stop-opacity": .04 })); g3.appendChild(sv("stop", { offset: 1, "stop-color": "#fff", "stop-opacity": .14 })); defs.appendChild(g3);
@@ -627,7 +626,7 @@
     function rowsFor(o) {
       var rows = [["Item", NAMES[o.pack]], ["Quantity", o.qty], ["Items total", gbp(PRICE[o.pack] * o.qty)], ["Monthly plan", o.plan ? "Yes, £5 a month after 30 free days" : "No"], ["Payment", o.payment === "card" ? "Pay by card now" : "Pay after proof approval"],
         ["Name", o.name], ["Shop", o.shop], ["Business type", o.trade], ["Email", o.email], ["Phone", o.phone], ["Deliver to", addrText(o)],
-        ["Sticker design", o.style], ["Sticker name", o.design.headline], ["Small line", o.design.sub || "(none)"], ["Button line", o.design.cta || "(none)"],
+        ["Stand design", o.style], ["Stand name", o.design.headline], ["Small line", o.design.sub || "(none)"], ["Button line", o.design.cta || "(none)"],
         ["Colours", "Background " + o.design.bg + ", accent " + o.design.accent + ", text " + o.design.text],
         ["Lettering / border", o.design.font + " / " + o.design.border + ", " + o.design.corners + " corners, symbol: " + o.design.icon], ["First link", o.link]];
       if (o.note) rows.push(["Notes", o.note]); return rows;
