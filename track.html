@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track your order — Tapgild</title>
+  <meta name="theme-color" content="#0b0b0b">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect x=%221%22 y=%221%22 width=%2262%22 height=%2262%22 rx=%2215%22 fill=%22%23111%22 stroke=%22%23E8B94A%22 stroke-width=%222%22/%3E%3Cpath d=%22M19 21h26M32 21v26%22 stroke=%22%23E8B94A%22 stroke-width=%226.5%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3Cpath d=%22M22 13.5a14 14 0 0 1 20 0%22 stroke=%22%23E8B94A%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 fill=%22none%22 opacity=%22.8%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif; --serif: "Instrument Serif", Georgia, serif; --mono: "JetBrains Mono", Consolas, monospace; --black: #0b0b0b; --ink: #F4F1EA; --muted: #A3A097; --accent: #E8B94A; --line: rgba(244, 241, 234, 0.14); --pad: clamp(1.25rem, 4.5vw, 4rem); }
+    html { color-scheme: dark; background: var(--black); }
+    body { font-family: var(--serif); font-size: 1.25rem; line-height: 1.5; background: radial-gradient(60rem 30rem at 50% -8rem, rgba(232, 185, 74, 0.12), transparent), var(--black); color: var(--ink); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-underline-offset: 3px; } :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .bar { display: flex; align-items: center; gap: 1.5rem; height: 3.75rem; padding: 0 var(--pad); border-bottom: 1px solid var(--line); }
+    .wm { font-family: var(--display); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.03em; text-decoration: none; color: var(--ink); margin-right: auto; }
+    .tgmark { width: 1.55em; height: 1.55em; vertical-align: -.36em; margin-right: .45em; flex: none; display: inline-block; }
+    .bar a:not(.wm) { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); text-decoration: none; } .bar a:not(.wm):hover { color: var(--ink); }
+    main { max-width: 52rem; margin: 0 auto; padding: clamp(2rem, 6vw, 4.5rem) var(--pad) 6rem; }
+    h1 { font-family: var(--display); font-weight: 800; letter-spacing: -0.05em; line-height: 0.95; font-size: clamp(2.4rem, 6vw, 4rem); }
+    .lead { color: #d6d2c8; margin-top: 1rem; max-width: 36rem; }
+    form { margin-top: 2rem; display: grid; gap: 1rem; grid-template-columns: 1fr 1fr auto; align-items: end; }
+    label { display: grid; gap: 0.35rem; font-family: var(--mono); font-size: 0.74rem; color: var(--muted); }
+    input { font: inherit; font-family: var(--mono); font-size: 0.95rem; color: var(--ink); background: #141414; border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.8rem 0.9rem; width: 100%; }
+    input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(232, 185, 74, 0.25); }
+    button { font-family: var(--display); font-weight: 700; font-size: 1rem; background: var(--accent); color: #0b0b0b; border: 0; border-radius: 999px; padding: 0.85rem 1.5rem; cursor: pointer; }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    #msg { margin-top: 1rem; min-height: 1.5em; font-size: 1.05rem; color: #f0a79a; }
+    #res[hidden] { display: none; }
+    #res { margin-top: 2.2rem; padding: clamp(1.2rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 1.2rem; background: rgba(20, 20, 20, 0.7); }
+    .ordno { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
+    #st { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 4vw, 2.4rem); letter-spacing: -0.04em; line-height: 1.05; margin-top: 0.3rem; }
+    #sd { color: #d6d2c8; margin-top: 0.6rem; max-width: 38rem; }
+    .scene { margin-top: 1.4rem; width: 100%; height: auto; display: block; }
+    #truck { transition: transform 2.4s ease-in-out; }
+    .moving #bob { animation: bob 0.35s ease-in-out infinite; }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+    ol.steps { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; margin-top: 1.4rem; }
+    ol.steps li { position: relative; padding-top: 1.7rem; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); line-height: 1.35; }
+    ol.steps li::before { content: ""; position: absolute; top: 0; left: 0; width: 1.1rem; height: 1.1rem; border-radius: 50%; border: 1.5px solid var(--line); background: #141414; }
+    ol.steps li::after { content: ""; position: absolute; top: 0.55rem; left: 1.3rem; right: -0.4rem; height: 2px; background: var(--line); }
+    ol.steps li:last-child::after { display: none; }
+    ol.steps li.ok { color: var(--ink); } ol.steps li.ok::before { background: var(--accent); border-color: var(--accent); } ol.steps li.ok::after { background: var(--accent); }
+    ol.steps li.cur::before { box-shadow: 0 0 0 4px rgba(232, 185, 74, 0.28); }
+    ol.steps li small { display: block; color: var(--muted); font-size: 0.68rem; }
+    .fine { margin-top: 1.4rem; font-size: 0.95rem; color: var(--muted); }
+    @media (max-width: 720px) {
+      form { grid-template-columns: 1fr; }
+      ol.steps { grid-template-columns: 1fr; gap: 0.3rem; }
+      ol.steps li { padding: 0 0 0 1.9rem; min-height: 1.6rem; font-size: 0.8rem; }
+      ol.steps li::after { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { #truck { transition: none; } .moving #bob { animation: none; } }
+  </style>
+</head>
+<body>
+  <header class="bar"><a class="wm" href="index.html"><svg class="tgmark" aria-hidden="true" viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="15" fill="#111" stroke="#E8B94A" stroke-width="2"/><path d="M19 21h26M32 21v26" stroke="#E8B94A" stroke-width="6.5" stroke-linecap="round" fill="none"/><path d="M22 13.5a14 14 0 0 1 20 0" stroke="#E8B94A" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".8"/></svg>Tapgild</a><a href="order.html">Order</a><a href="index.html">Back to site</a></header>
+  <main>
+    <h1>Where's my order?</h1>
+    <p class="lead">Type the order number from your confirmation and the email you used when you ordered.</p>
+    <form id="f" novalidate>
+      <label>Order number<input id="n" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TG-261222-AB3K" required></label>
+      <label>Email<input id="e" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+      <button id="go" type="submit">Track order</button>
+    </form>
+    <p id="msg" role="alert"></p>
+    <section id="res" hidden aria-live="polite">
+      <p class="ordno" id="on"></p>
+      <h2 id="st"></h2>
+      <p id="sd"></p>
+      <svg class="scene" id="scene" viewBox="0 0 680 120" role="img" aria-label="A delivery truck on its way from our workshop to your shop"><title>Delivery progress</title>
+        <rect x="20" y="96" width="640" height="8" rx="2" fill="#1b1b1b"/>
+        <line x1="24" y1="100" x2="656" y2="100" stroke="#F4F1EA" stroke-width="1" stroke-dasharray="10 8" opacity=".25"/>
+        <rect x="26" y="48" width="44" height="48" rx="3" fill="#141414" stroke="#F4F1EA" stroke-width="1" opacity=".8"/>
+        <rect x="40" y="68" width="14" height="28" fill="#0b0b0b" stroke="#F4F1EA" stroke-width=".5"/>
+        <polygon points="22,48 48,28 74,48" fill="#712B13" stroke="#F4F1EA" stroke-width=".5"/>
+        <rect x="610" y="48" width="44" height="48" rx="3" fill="#141414" stroke="#F4F1EA" stroke-width="1" opacity=".8"/>
+        <polygon points="606,48 632,28 658,48" fill="#712B13" stroke="#F4F1EA" stroke-width=".5"/>
+        <rect x="622" y="68" width="14" height="28" fill="#0b0b0b" stroke="#F4F1EA" stroke-width=".5"/>
+        <rect x="640" y="78" width="6" height="18" rx="1" fill="#E8B94A"/>
+        <g id="truck" style="transform:translate(90px,96px)"><g id="bob"><rect x="0" y="-30" width="40" height="24" rx="3" fill="#E8B94A" stroke="#0b0b0b" stroke-width="1"/><rect x="40" y="-23" width="16" height="17" rx="3" fill="#BA7517" stroke="#0b0b0b" stroke-width="1"/><rect x="44" y="-19" width="8" height="7" rx="1" fill="#E6F1FB"/><circle cx="10" cy="-5" r="5" fill="#0b0b0b"/><circle cx="47" cy="-5" r="5" fill="#0b0b0b"/><circle cx="10" cy="-5" r="1.8" fill="#F4F1EA"/><circle cx="47" cy="-5" r="1.8" fill="#F4F1EA"/></g></g>
+      </svg>
+      <ol class="steps" id="steps"></ol>
+      <p class="fine">If something looks wrong, reply to the email we sent you and quote your order number.</p>
+    </section>
+  </main>
+  <script src="config.js"></script>
+  <script>
+  (function () {
+    var $ = function (i) { return document.getElementById(i); };
+    var S = window.SITE || {};
+    var STEPS = [["new", "Order received"], ["proof sent", "Proof sent"], ["approved", "Design approved"], ["paid", "Paid"], ["printed", "Printed and packed"], ["shipped", "On its way"]];
+    var TEXT = {
+      "new": ["Order received", "We've got your order. We'll check your details and email you a proof of your sticker to approve."],
+      "proof sent": ["Your proof is ready", "We've emailed your proof. Check your inbox (and spam folder) and reply to approve it or ask for changes."],
+      "approved": ["Design approved", "Thanks for approving. Next is payment, then we print and build your stand."],
+      "paid": ["Payment received", "We're printing your sticker and putting your stand together."],
+      "printed": ["Printed and packed", "Your stand is made and packed. It goes in the post next."],
+      "shipped": ["On its way to you", "Your stand has been posted. Delivery usually takes a few working days."],
+      "cancelled": ["Order cancelled", "This order has been cancelled. If you weren't expecting that, reply to our email and we'll sort it out."]
+    };
+    function fmt(t) { if (!t) return ""; var d = new Date(t); return isNaN(d) ? "" : d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); }
+    function show(o) {
+      var idx = -1; STEPS.forEach(function (s, i) { if (s[0] === o.status) idx = i; });
+      var cancelled = o.status === "cancelled", t = TEXT[o.status] || TEXT["new"];
+      $("on").textContent = "Order " + o.number + (o.shop ? " · " + o.shop : "");
+      $("st").textContent = t[0]; $("sd").textContent = t[1];
+      var ol = $("steps"); ol.textContent = "";
+      STEPS.forEach(function (s, i) {
+        var li = document.createElement("li"); li.textContent = s[1];
+        if (!cancelled && i <= idx) li.className = "ok" + (i === idx ? " cur" : "");
+        var when = i === 0 ? o.placed : (o.times || {})[s[0]];
+        if (!cancelled && i <= idx && fmt(when)) { var sm = document.createElement("small"); sm.textContent = fmt(when); li.appendChild(sm); }
+        ol.appendChild(li);
+      });
+      var frac = cancelled ? 0 : Math.max(0, idx) / (STEPS.length - 1), x = 90 + frac * 450;
+      var sc = $("scene"), tr = $("truck");
+      $("res").hidden = false;
+      tr.style.transform = "translate(90px,96px)"; sc.classList.remove("moving");
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        tr.style.transform = "translate(" + x + "px,96px)";
+        if (frac > 0) { sc.classList.add("moving"); setTimeout(function () { sc.classList.remove("moving"); }, 2400); }
+      }); });
+    }
+    function err(m) { $("msg").textContent = m; $("res").hidden = true; }
+    $("f").addEventListener("submit", function (ev) {
+      ev.preventDefault(); $("msg").textContent = "";
+      var n = $("n").value.trim(), e = $("e").value.trim();
+      if (!n || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) return err("Please enter your order number and the email you ordered with.");
+      if (!S.supabaseUrl || !S.supabaseAnonKey) return err("Tracking isn't available right now. Please try again later.");
+      var b = $("go"); b.disabled = true; b.textContent = "Checking…";
+      fetch(S.supabaseUrl + "/rest/v1/rpc/track_order", { method: "POST", headers: { "Content-Type": "application/json", apikey: S.supabaseAnonKey, Authorization: "Bearer " + S.supabaseAnonKey }, body: JSON.stringify({ p_number: n, p_email: e }) })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (r) {
+          if (!r.ok) return err(/too many/i.test(JSON.stringify(r.j)) ? "Too many tries. Please wait ten minutes and try again." : "Something went wrong. Please try again in a minute.");
+          if (!r.j) return err("We couldn't find an order with that number and email. Check both match what you used when you ordered.");
+          show(r.j);
+        })
+        .catch(function () { err("Couldn't reach us. Check your connection and try again."); })
+        .then(function () { b.disabled = false; b.textContent = "Track order"; });
+    });
+    var q = new URLSearchParams(location.search).get("n"); if (q) { $("n").value = q.slice(0, 20); $("e").focus(); }
+  })();
+  </script>
+</body>
+</html>

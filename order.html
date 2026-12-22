@@ -382,7 +382,7 @@
     <!-- ============ DONE ============ -->
     <section class="pg done" id="done" aria-live="polite">
       <h1 id="dh">Your order is ready to send.</h1>
-      <div class="num"><small>Your order number</small><b id="oNum">TH-000000-XXXX</b></div>
+      <div class="num"><small>Your order number</small><b id="oNum">TG-000000-XXXX</b></div>
       <div><span class="chip" id="oChip">Not sent yet</span></div>
       <div class="dgrid">
         <div class="card"><h2>Order details</h2><div class="stk3" id="oSticker" aria-label="Your sticker design" style="margin:0 0 1rem"></div><dl id="oDl"></dl></div>
@@ -397,6 +397,7 @@
       <div class="acts">
         <a class="go" id="oSend" href="#">Send my order by email</a>
         <a class="go" id="oPay" href="#" hidden target="_blank" rel="noopener">Pay now</a>
+        <a class="go" id="oTrack" href="track.html" hidden>Track this order</a>
         <button class="go ghost" id="oCopy" type="button">Copy order number</button>
         <button class="go ghost" id="oEdit" type="button">Edit my order</button>
         <a class="back" href="index.html" style="justify-self:auto">← Back to site</a>
@@ -623,7 +624,7 @@
     function makeNumber() {
       var d = new Date(), p = function (n) { return ("0" + n).slice(-2); }, abc = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", s = "", a = new Uint8Array(4);
       (window.crypto || window.msCrypto).getRandomValues(a); for (var i = 0; i < 4; i++) s += abc[a[i] % abc.length];
-      return "TH-" + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + s;
+      return "TG-" + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + s;
     }
     function rowsFor(o) {
       var rows = [["Item", NAMES[o.pack]], ["Quantity", o.qty], ["Items total", gbp(PRICE[o.pack] * o.qty)], ["Monthly plan", o.plan ? "Yes, £5 a month after 30 free days" : "No"], ["Payment", o.payment === "card" ? "Pay by card now" : "Pay after proof approval"],
@@ -654,7 +655,7 @@
         headers: { "Content-Type": "application/json", "apikey": S.supabaseAnonKey, "Authorization": "Bearer " + S.supabaseAnonKey }, body: JSON.stringify({ p_order: payload }) })
         .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
         .then(function (n) {
-          clearTimeout(t); if (n !== o.number) return Promise.reject("mismatch"); o.recorded = true; $("oEdit").hidden = true;
+          clearTimeout(t); if (n !== o.number) return Promise.reject("mismatch"); o.recorded = true; $("oEdit").hidden = true; $("oTrack").href = "track.html?n=" + encodeURIComponent(o.number); $("oTrack").hidden = false;
           $("dh").textContent = "We've got your order."; $("n1").textContent = "We've received it. We'll email you to check your details.";
           setStatus(true, "Order received", "");
           if (o.payment === "card" && payOK) { var pay = $("oPay"), sep = S.paymentLink.indexOf("?") > -1 ? "&" : "?"; pay.href = S.paymentLink + sep + "client_reference_id=" + encodeURIComponent(o.number.replace(/-/g, "")); pay.textContent = "Pay " + gbp(PRICE[o.pack] * o.qty) + " now"; pay.hidden = false; $("n3").textContent = "Pay with the button, then approve your proof. Only then do we print it and send your stand."; }
