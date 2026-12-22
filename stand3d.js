@@ -246,7 +246,7 @@
     var rel = '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>';
     /* Slicer settings (Bambu / Orca style, which Elegoo Slicer reads): each colour part goes on its own filament, 1 = stand, 2 = detail, 3 = text. */
     var cfg = '<?xml version="1.0" encoding="UTF-8"?><config>' + cfgObjs + "</config>";
-    return { blob: zip([{ name: "[Content_Types].xml", data: ct }, { name: "_rels/.rels", data: rel }, { name: "3D/3dmodel.model", data: model }, { name: "Metadata/model_settings.config", data: cfg }].concat([{ name: "Metadata/project_settings.config", data: JSON.stringify({ filament_colour: colours.map(function (c) { return c.toUpperCase(); }), filament_type: ["PLA", "PLA", "PLA"] }) }])), warn: B.warn, onFile: n, perPlate: pl.per, mesh: B, model: model };
+    return { blob: zip([{ name: "[Content_Types].xml", data: ct }, { name: "_rels/.rels", data: rel }, { name: "3D/3dmodel.model", data: model }, { name: "Metadata/model_settings.config", data: cfg }]), warn: B.warn, onFile: n, perPlate: pl.per, mesh: B, model: model };
   }
   var api = { make3mf: make3mf, build: build, params: P, plan: plan, ready: ready };
   if (typeof window !== "undefined") window.Stand3D = api; if (typeof module !== "undefined") module.exports = api;
