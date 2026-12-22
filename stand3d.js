@@ -154,7 +154,7 @@
     return { per: per, cols: cols, plates: Math.max(1, Math.ceil(copies / per)) };
   }
   /* design: a cleaned StickerArt design. names: {bg, accent, text} colour names. copies: how many stands on this file. */
-  function make3mf(d, names, copies) {
+  function make3mf(d, names, copies, opts) {
     var B = build(d), colours = [d.bg, d.accent, d.text], labels = ["Stand colour " + names.bg, "Detail colour " + names.accent, "Text colour " + names.text];
     var base = colours.map(function (c, i) { return '<base name="' + esc(labels[i]) + '" displaycolor="' + c.toUpperCase() + 'FF"/>'; }).join("");
     var objs = B.parts.map(function (m, i) { return '<object id="' + (i + 1) + '" type="model" pid="10" pindex="' + i + '" name="' + esc(labels[i]) + '">' + meshXml(m) + "</object>"; }).join("");
@@ -167,7 +167,7 @@
     /* Slicer settings (Bambu / Orca style, which Elegoo Slicer reads): each colour part goes on its own filament, 1 = stand, 2 = detail, 3 = text. */
     var cfg = '<?xml version="1.0" encoding="UTF-8"?><config><object id="4"><metadata key="name" value="Tapgild stand"/><metadata key="extruder" value="1"/>' +
       labels.map(function (l, i) { return '<part id="' + (i + 1) + '" subtype="normal_part"><metadata key="name" value="' + esc(l) + '"/><metadata key="extruder" value="' + (i + 1) + '"/></part>'; }).join("") + "</object></config>";
-    return { blob: zip([{ name: "[Content_Types].xml", data: ct }, { name: "_rels/.rels", data: rel }, { name: "3D/3dmodel.model", data: model }, { name: "Metadata/model_settings.config", data: cfg }]), warn: B.warn, onFile: n, perPlate: pl.per, mesh: B, model: model };
+    return { blob: zip([{ name: "[Content_Types].xml", data: ct }, { name: "_rels/.rels", data: rel }, { name: "3D/3dmodel.model", data: model }, { name: "Metadata/model_settings.config", data: cfg }].concat(opts && opts.colours ? [{ name: "Metadata/project_settings.config", data: JSON.stringify({ filament_colour: colours.map(function (c) { return c.toUpperCase(); }), filament_type: ["PLA", "PLA", "PLA"] }) }] : [])), warn: B.warn, onFile: n, perPlate: pl.per, mesh: B, model: model };
   }
   var api = { make3mf: make3mf, build: build, params: P, plan: plan, ready: ready };
   if (typeof window !== "undefined") window.Stand3D = api; if (typeof module !== "undefined") module.exports = api;

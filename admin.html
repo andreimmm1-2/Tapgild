@@ -385,7 +385,7 @@
               <div class="card"><h3>Stand design</h3><div id="dsvg" style="margin:0 auto"></div><dl class="kv" id="ddesign" style="margin-top:0.8rem"></dl></div>
               <div class="card"><h3>Print job</h3>
               <p class="note" style="margin:.4rem 0 0">A sheet for the printer: a picture of the stand, the colours to load, and the exact words. One page per stand in the order.</p>
-              <p style="margin-top:.6rem"><button type="button" class="primary" id="d3mf">Download print file (3MF)</button> <button type="button" id="dprint">Print job sheet</button> <button type="button" id="ddl">Download SVG</button></p>
+              <p style="margin-top:.6rem"><button type="button" class="primary" id="d3mf">Download print file (3MF)</button> <label style="display:inline-flex;gap:.4rem;align-items:center;color:var(--ink);margin:0"><input id="dexp" type="checkbox"> try built-in colours (experimental)</label> <button type="button" id="dprint">Print job sheet</button> <button type="button" id="ddl">Download SVG</button></p>
               <p class="note" id="d3note" style="margin-top:.4rem"></p>
               <p class="note">The 3MF opens in Elegoo Slicer with the stand, detail and text as three separate colour parts. The SVG is a flat picture of the front, just for reference.</p>
               </div>
@@ -493,7 +493,7 @@
       <section id="v-queue" hidden>
         <div class="pagehead"><h2>Print queue</h2><span class="note">Approved and paid orders, ready to print</span></div>
         <div class="card" style="margin-bottom:1rem">
-          <p style="margin:0"><button class="primary" id="q3mf">Download print files (3MF)</button> <button id="qprint">Print job sheets</button> <button id="qdone">Mark selected as printed</button> <span class="note" id="qsum"></span></p>
+          <p style="margin:0"><button class="primary" id="q3mf">Download print files (3MF)</button> <label style="display:inline-flex;gap:.4rem;align-items:center;color:var(--ink);margin:0"><input id="qexp" type="checkbox"> try built-in colours (experimental)</label> <button id="qprint">Print job sheets</button> <button id="qdone">Mark selected as printed</button> <span class="note" id="qsum"></span></p>
           <p class="note">One page per stand: a picture, the colours to load, and the exact words. Stands default to what was ordered (1 per stand, 2 per bundle). Change the number if you need to. Colours marked NOT IN STOCK need changing with the customer first.</p></div>
         <div class="tablewrap"><table><thead><tr><th></th><th>Order</th><th>Stand</th><th>Shop</th><th>Colours</th><th>Stands</th></tr></thead><tbody id="qtable"></tbody></table><p id="qempty" class="empty" hidden>Nothing is waiting to be printed. Orders appear here once approved or paid.</p></div>
         <p class="msg" id="qmsg" role="status"></p>
@@ -854,16 +854,16 @@
     }
     var queueRows = [];
     function qsum(rows) { var sel = rows.filter(function (o) { return queueSel[o.id]; }), n = sel.reduce(function (a, o) { return a + (queueCopies[o.id] || 0); }, 0); $("qsum").textContent = sel.length + " orders, " + n + " stands to print"; }
-    function download3mf(o, n) {
+    function download3mf(o, n, exp) {
       if (!window.Stand3D) return { err: "The 3D file maker didn't load. Refresh the page." };
       var cl = StickerArt.clean(D(o).design), names = { bg: StickerArt.colourName(cl.bg), accent: StickerArt.colourName(cl.accent), text: StickerArt.colourName(cl.text) };
       var per = Stand3D.plan(n).per, files = Math.max(1, Math.ceil(n / per)), warn = [], left = n, k;
       for (k = 1; k <= files; k++) {
         var c = Math.min(per, left); left -= c;
-        var r = Stand3D.make3mf(cl, names, c); r.warn.forEach(function (w) { if (warn.indexOf(w) < 0) warn.push(w); });
+        var r = Stand3D.make3mf(cl, names, c, { colours: !!exp }); r.warn.forEach(function (w) { if (warn.indexOf(w) < 0) warn.push(w); });
         (function (blob, name, delay) { setTimeout(function () { var url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 4000); }, delay); })(r.blob, (o.number || "stand") + "-" + String(names.bg).replace(/[^A-Za-z0-9]+/g, "") + (files > 1 ? "-plate" + k : "") + ".3mf", (k - 1) * 700);
       }
-      return { files: files, warn: warn, per: per };
+      return { files: files, warn: warn, per: per, guide: "Load in the slicer: stand = " + names.bg + ", detail (border, ring, tap line) = " + names.accent + ", text = " + names.text + "." };
     }
     function printQueue() {
       var count = printJobs(queueRows.filter(function (o) { return queueSel[o.id]; }).map(function (o) { return { o: o, n: queueCopies[o.id] || 0 }; }));
@@ -871,8 +871,8 @@
     }
     function queue3mf() {
       var sel = queueRows.filter(function (o) { return queueSel[o.id] && (queueCopies[o.id] || 0) > 0; }); if (!sel.length) return say("qmsg", "Tick at least one order with a number of stands above 0.", "err");
-      var total = 0, warn = []; sel.forEach(function (o, i) { var r = download3mf(o, queueCopies[o.id]); if (r.err) { warn.push(r.err); return; } total += r.files; r.warn.forEach(function (w) { warn.push(o.number + ": " + w); }); });
-      say("qmsg", "Downloading " + total + " print file" + (total === 1 ? "" : "s") + ". Open them in your slicer." + (warn.length ? " Check: " + warn.join("; ") : ""), warn.length ? "err" : "ok");
+      var total = 0, warn = [], guides = []; sel.forEach(function (o, i) { var r = download3mf(o, queueCopies[o.id], $("qexp").checked); if (r.err) { warn.push(r.err); return; } total += r.files; guides.push(o.number + ": " + r.guide.replace("Load in the slicer: ", "")); r.warn.forEach(function (w) { warn.push(o.number + ": " + w); }); });
+      say("qmsg", "Downloading " + total + " print file" + (total === 1 ? "" : "s") + ". Open them in your slicer. " + guides.join(" ") + (warn.length ? " Check: " + warn.join("; ") : ""), warn.length ? "err" : "ok");
     }
     function queueDone() {
       var ids = queueRows.filter(function (o) { return queueSel[o.id]; }).map(function (o) { return o.id; }); if (!ids.length) return say("qmsg", "Tick the orders you've printed first.", "err");
@@ -1186,7 +1186,7 @@
     /* ---------- boot ---------- */
     if (!BASE || !KEY) { show("setup", true); return; }
     STATUSES.forEach(function (s) { var a = el("option", s); a.value = s; $("bulkStatus").appendChild(a); });
-    var art = $("loginArt"); art.appendChild(StickerArt.render({ preset: "Black and gold", headline: "Corner Barbers", sub: "Follow · Menu · Reviews", cta: "Tap your phone here", border: "double", font: "bold", icon: "phone" }));
+    var art = $("loginArt"); art.appendChild(StickerArt.render({ preset: "Black and yellow", headline: "Corner Barbers", sub: "Follow · Menu · Reviews", cta: "Tap your phone here", border: "double", font: "bold", icon: "phone" }));
     $("showpw").addEventListener("click", function () { var on = $("pw").type === "password"; $("pw").type = on ? "text" : "password"; this.textContent = on ? "Hide" : "Show"; this.setAttribute("aria-pressed", on); });
     $("pw").addEventListener("keyup", function (e) { $("caps").textContent = e.getModifierState && e.getModifierState("CapsLock") ? "Caps Lock is on." : ""; });
     Array.prototype.forEach.call(document.querySelectorAll("nav.tabs button"), function (b) { b.addEventListener("click", function () { go(b.getAttribute("data-tab")); }); });
@@ -1212,8 +1212,8 @@
     $("dcopyaddr").addEventListener("click", function () { copy((D(current).name ? D(current).name + "\n" : "") + addr(current), "Address copied"); });
     $("dcopyall").addEventListener("click", function () { var d = D(current); copy([current.number, d.name, d.shop, d.email, d.phone, addr(current), itemText(current) + " · " + gbp(value(current))].filter(Boolean).join("\n"), "Details copied"); });
     $("d3mf").addEventListener("click", function () {
-      if (!current || !D(current).design) return; var r = download3mf(current, Math.max(1, stickersFor(current)));
-      $("d3note").textContent = r.err ? r.err : "Downloading " + r.files + " file" + (r.files === 1 ? "" : "s") + ", up to " + r.per + " stands per plate." + (r.warn.length ? " Check: " + r.warn.join("; ") + "." : "");
+      if (!current || !D(current).design) return; var r = download3mf(current, Math.max(1, stickersFor(current)), $("dexp").checked);
+      $("d3note").textContent = r.err ? r.err : "Downloading " + r.files + " file" + (r.files === 1 ? "" : "s") + ", up to " + r.per + " stands per plate. " + r.guide + (r.warn.length ? " Check: " + r.warn.join("; ") + "." : "");
     });
     $("dprint").addEventListener("click", function () {
       if (!current || !D(current).design) return; if (!printJobs([{ o: current, n: Math.max(1, stickersFor(current)) }])) return; window.print();

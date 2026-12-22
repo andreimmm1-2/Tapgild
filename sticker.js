@@ -6,7 +6,7 @@
   var HEX = /^#[0-9a-fA-F]{6}$/;
 
   /* Filament colours. The list comes from config.js (window.SITE.colours); this is the fallback. */
-  var FALLBACK = [["Black", "#141414", true], ["White", "#F2F0EA", true], ["Gold", "#E8B94A", true], ["Red", "#C0281E", false], ["Blue", "#1F4E9E", false], ["Green", "#2A7A4B", false], ["Orange", "#E87A1E", false], ["Purple", "#6B3FA0", false]];
+  var FALLBACK = [["Black", "#141414", true], ["White", "#F2F0EA", true], ["Grey", "#8A8D91", true], ["Yellow", "#F2C230", true], ["Orange", "#E87A1E", true], ["Red", "#C0281E", true], ["Green", "#2A7A4B", true], ["Blue", "#1F4E9E", false], ["Purple", "#6B3FA0", false], ["Pink", "#E86FA0", false]];
   function colours() {
     var c = window.SITE && window.SITE.colours, out = [];
     if (c && c.length) c.forEach(function (x) { if (x && HEX.test(x.hex || "") && x.name) out.push({ name: String(x.name).slice(0, 20), hex: x.hex.toLowerCase(), stock: x.stock !== false }); });
@@ -17,14 +17,14 @@
   function H(name, dflt) { for (var i = 0; i < COLS.length; i++) if (COLS[i].name === name) return COLS[i].hex; return dflt; }
   function colourName(hex) { hex = String(hex || "").toLowerCase(); for (var i = 0; i < COLS.length; i++) if (COLS[i].hex === hex) return COLS[i].name; return hex; }
   function inStock(hex) { hex = String(hex || "").toLowerCase(); for (var i = 0; i < COLS.length; i++) if (COLS[i].hex === hex) return COLS[i].stock; return false; }
-  var K = H("Black", "#141414"), W = H("White", "#f2f0ea"), G = H("Gold", "#e8b94a");
+  var K = H("Black", "#141414"), W = H("White", "#f2f0ea"), Y = H("Yellow", "#f2c230");
   var PRESETS = {
-    "Black and gold": { bg: K, accent: G, text: W },
+    "Black and yellow": { bg: K, accent: Y, text: W },
     "Black and white": { bg: K, accent: W, text: W },
-    "White and gold": { bg: W, accent: G, text: K },
-    "Red and gold": { bg: H("Red", "#c0281e"), accent: G, text: W },
-    "Blue and white": { bg: H("Blue", "#1f4e9e"), accent: W, text: W },
-    "Green and gold": { bg: H("Green", "#2a7a4b"), accent: G, text: W }
+    "White and black": { bg: W, accent: K, text: K },
+    "Red and white": { bg: H("Red", "#c0281e"), accent: W, text: W },
+    "Green and white": { bg: H("Green", "#2a7a4b"), accent: W, text: W },
+    "Orange and black": { bg: H("Orange", "#e87a1e"), accent: K, text: K }
   };
   function presetReady(p) { return inStock(p.bg) && inStock(p.accent) && inStock(p.text); }
   var FONTS = {
@@ -37,8 +37,8 @@
   var CORNERS = ["round", "square"];
 
   function defaults() {
-    var p = PRESETS["Black and gold"];
-    return { preset: "Black and gold", bg: p.bg, accent: p.accent, text: p.text, font: "bold", border: "thin", corners: "round",
+    var p = PRESETS["Black and yellow"];
+    return { preset: "Black and yellow", bg: p.bg, accent: p.accent, text: p.text, font: "bold", border: "thin", corners: "round",
              icon: "phone", headline: "", sub: "Follow · Menu · Reviews", cta: "Tap your phone here" };
   }
   function clean(d) {

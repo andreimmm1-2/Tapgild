@@ -15,12 +15,14 @@ window.SITE = {
   colours: [
     { name: "Black",  hex: "#141414", stock: true },
     { name: "White",  hex: "#F2F0EA", stock: true },
-    { name: "Gold",   hex: "#E8B94A", stock: true },
-    { name: "Red",    hex: "#C0281E", stock: false },
+    { name: "Grey",   hex: "#8A8D91", stock: true },
+    { name: "Yellow", hex: "#F2C230", stock: true },
+    { name: "Orange", hex: "#E87A1E", stock: true },
+    { name: "Red",    hex: "#C0281E", stock: true },
+    { name: "Green",  hex: "#2A7A4B", stock: true },
     { name: "Blue",   hex: "#1F4E9E", stock: false },
-    { name: "Green",  hex: "#2A7A4B", stock: false },
-    { name: "Orange", hex: "#E87A1E", stock: false },
-    { name: "Purple", hex: "#6B3FA0", stock: false }
+    { name: "Purple", hex: "#6B3FA0", stock: false },
+    { name: "Pink",   hex: "#E86FA0", stock: false }
   ],
 
   /* Back end (Supabase). Leave both empty and the site still works:
