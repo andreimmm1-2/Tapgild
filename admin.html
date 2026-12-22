@@ -405,7 +405,10 @@
             </div>
             <div class="card"><h3>Other emails</h3>
               <label for="dtpl">Email the customer</label>
-              <div class="grid2"><select id="dtpl"><option value="hello">We've got your order</option><option value="proof">Your proof is ready</option><option value="pay">Payment details</option><option value="shipped">It's on its way</option><option value="mystand">Their My stand page</option><option value="blank">Blank</option></select><a class="btn" id="dmail" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Open in Gmail</a></div><p style="margin:8px 0 0"><button class="small" id="dsendnow">Send this email from the site now</button></p><p class="hint" style="margin:6px 0 0"><a id="dmail2" style="color:inherit">Use my default email app instead</a></p>
+              <select id="dtpl"><optgroup label="Order steps"><option value="hello">We've got your order</option><option value="proof">Your proof is ready</option><option value="remind_proof">Reminder: approve your proof</option><option value="pay">Payment details</option><option value="remind_pay">Reminder: payment</option><option value="printing">We've started printing</option><option value="shipped">It's on its way</option></optgroup><optgroup label="Problems"><option value="delay">Sorry, it's taking longer</option><option value="question">We have a question</option><option value="damaged">Sorry it arrived damaged</option><option value="cancelled">Order cancelled</option><option value="refund">Refund sent</option></optgroup><optgroup label="After"><option value="review">Ask how it's going</option><option value="mystand">Their My stand page</option></optgroup><optgroup label="Other"><option value="blank">Blank</option></optgroup></select>
+              <label for="dsubj" style="margin-top:10px">Subject</label><input id="dsubj" type="text" maxlength="150">
+              <label for="dbody" style="margin-top:10px">Message (you can edit it before sending)</label><textarea id="dbody" rows="10"></textarea>
+              <div class="grid2" style="margin-top:8px"><button class="small" id="dsendnow">Send this email from the site now</button><a class="btn" id="dmail" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Open in Gmail instead</a></div><p class="hint" style="margin:6px 0 0">Nothing is sent until you press a button. Changing an order's status never emails anyone. <a id="dmail2" style="color:inherit">Use my default email app instead</a></p>
             </div>
           </div>
           <div class="dpanel" data-p="hist" hidden>
@@ -898,7 +901,7 @@
       var art = clear($("dsvg")), dd = clear($("ddesign")), hasD = d.design && typeof d.design === "object"; show("dart", !!hasD); show("dnoart", !hasD);
       if (hasD) { var cl = StickerArt.clean(d.design); art.appendChild(StickerArt.render(cl));
         kvRow(dd, "Name", cl.headline); kvRow(dd, "Small line", cl.sub); kvRow(dd, "Button line", cl.cta); kvRow(dd, "Stand colour", colourLabel(cl.bg)); kvRow(dd, "Detail colour", colourLabel(cl.accent)); kvRow(dd, "Text colour", colourLabel(cl.text)); kvRow(dd, "Style", cl.font + ", border " + cl.border + ", " + cl.corners + " corners, symbol " + cl.icon); }
-      setTemplate(); fillProofMsg(o); loadHistory(o); if (lastOpenId !== o.id) { lastOpenId = o.id; dtabShow("ov"); } else dtabShow(dtab); renderNext(o); go("detail");
+      setTemplate(true); fillProofMsg(o); loadHistory(o); if (lastOpenId !== o.id) { lastOpenId = o.id; dtabShow("ov"); } else dtabShow(dtab); renderNext(o); go("detail");
     }
     function setStatus(s) {
       if (!current || s === current.status) return; if (s === "cancelled" && !window.confirm("Mark this order as cancelled?")) return;
@@ -927,9 +930,27 @@
         pay: ["Payment for order " + o.number, "Hi " + first + ",\n\nThanks for approving your proof. The total is " + gbp(value(o)) + ".\n\n" + (/^https:\/\//i.test(S.paymentLink || "") ? "You can pay securely here: " + S.paymentLink : "We'll send you a secure payment link in a moment.") + "\n\nWe print and post your stand as soon as the payment arrives." + sig],
         shipped: ["Your order " + o.number + " is on its way", "Hi " + first + ",\n\nYour stand is on its way to " + (d.postcode || "you").toUpperCase() + ". " + (o.tracking ? "Tracking number: " + o.tracking + ".\n\n" : "") + "Tap it with your phone once it arrives to check it opens the right page. You can also see where your order is here: " + (location.origin + location.pathname.replace(/[^\/]*$/, "")) + "track.html?n=" + o.number + sig],
         mystand: ["Your " + (S.brand || "Tapgild") + " My stand page", (function () { var l = links.filter(function (x) { return x.order_number === o.number; })[0]; return "Hi " + first + ",\n\nHere's your private page for your stand. It shows how many people tap it, when they tap, and lets you ask us to change your link or set a timed one (like a lunch menu):\n\n" + (l && l.stand_token ? standUrl(l) : "[Create the tap link for this order first, then come back]") + "\n\nKeep this email, the link is just for you." + sig; })()],
+        remind_proof: ["Your proof for order " + o.number + " is waiting", "Hi " + first + ",\n\nA quick nudge: your stand proof is waiting for you. We only print once you've said yes. Use the buttons in the email we sent earlier to approve it or ask for a change, or just reply to this email." + sig],
+        remind_pay: ["Payment for order " + o.number, "Hi " + first + ",\n\nThanks for approving your proof. We haven't received payment for order " + o.number + " yet (" + gbp(value(o)) + ").\n\n" + (/^https:\/\//i.test(S.paymentLink || "") ? "You can pay securely here: " + S.paymentLink : "Reply to this email and we'll send you a payment link.") + "\n\nWe print and post your stand as soon as it arrives." + sig],
+        printing: ["We've started printing order " + o.number, "Hi " + first + ",\n\nGood news: your stand is being printed now. We'll email you again when it's on its way, usually within a couple of days." + sig],
+        delay: ["An update on order " + o.number, "Hi " + first + ",\n\nA quick update: your order is taking a little longer than we hoped. We're sorry about that. We expect to post it by [date], and we'll email you the moment it's on its way.\n\nIf that doesn't work for you, just reply and we'll sort something out." + sig],
+        question: ["A quick question about order " + o.number, "Hi " + first + ",\n\nBefore we go ahead, we have a quick question about your order:\n\n[your question]\n\nJust reply to this email and we'll carry on from there." + sig],
+        damaged: ["Sorry about your stand, order " + o.number, "Hi " + first + ",\n\nWe're really sorry your stand arrived damaged. Could you reply with a photo of the damage? We'll print a replacement and post it to you at no cost." + sig],
+        cancelled: ["Order " + o.number + " cancelled", "Hi " + first + ",\n\nAs requested, we've cancelled order " + o.number + ". Nothing more will be printed or charged. If you change your mind, just reply and we'll pick it back up." + sig],
+        refund: ["Your refund for order " + o.number, "Hi " + first + ",\n\nWe've sent your refund of " + gbp(value(o)) + " for order " + o.number + ". It can take up to 5 working days to show in your account.\n\nSorry it didn't work out this time." + sig],
+        review: ["How's your stand getting on?", "Hi " + first + ",\n\nYour stand should have arrived by now. How's it going? If anything isn't working, just reply and we'll fix it.\n\nIf you're happy with it, a short reply we could use as a quote on our site would mean a lot (only if you're happy for us to)." + sig],
         blank: ["Re: order " + o.number, "Hi " + first + ",\n\n" + sig.trim()] };
     }
-    function setTemplate() { var o = current, t = templates(o)[$("dtpl").value], to = D(o).email || ""; var su = encodeURIComponent(t[0]), bd = encodeURIComponent(t[1]); $("dmail").href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) + "&su=" + su + "&body=" + bd; $("dmail2").href = "mailto:" + to + "?subject=" + su + "&body=" + bd; }
+    var tplDirty = false, tplKey = "";
+    function mailLinks() {
+      var o = current, to = D(o).email || "", su = encodeURIComponent($("dsubj").value), bd = encodeURIComponent($("dbody").value);
+      $("dmail").href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) + "&su=" + su + "&body=" + bd; $("dmail2").href = "mailto:" + to + "?subject=" + su + "&body=" + bd;
+    }
+    function setTemplate(keep) {
+      var o = current, key = o.id + "|" + $("dtpl").value;
+      if (!(keep === true && tplDirty && tplKey === key)) { var t = templates(o)[$("dtpl").value]; $("dsubj").value = t[0]; $("dbody").value = t[1]; tplDirty = false; tplKey = key; }
+      mailLinks();
+    }
 
     var dtab = "ov", lastOpenId = null;
     function dtabShow(t) {
@@ -979,10 +1000,12 @@
         .then(function () { b.disabled = false; });
     }
     function sendNow() {
-      var o = current, t = templates(o)[$("dtpl").value], to = D(o).email || "";
-      if (!window.confirm("Email \"" + t[0] + "\" to " + to + " now?")) return;
+      var o = current, subj = $("dsubj").value.trim(), body = $("dbody").value.trim(), to = D(o).email || "";
+      if (!subj || !body) { say("dmsg", "Add a subject and a message first.", "err"); return; }
+      if (/\[[^\]]+\]/.test(body) && !window.confirm("The message still has a [bracket] to fill in. Send it anyway?")) return;
+      if (!window.confirm("Email \"" + subj + "\" to " + to + " now?")) return;
       var b = $("dsendnow"); b.disabled = true; say("dmsg", "Sending…");
-      callMail({ action: "send", number: o.number, kind: $("dtpl").value, subject: t[0], body: t[1] })
+      callMail({ action: "send", number: o.number, kind: $("dtpl").value, subject: subj, body: body })
         .then(function () { say("dmsg", ""); toast("Email sent", "ok"); loadHistory(o); })
         .catch(function (e) { if (e.message !== "expired") say("dmsg", e.message, "err"); })
         .then(function () { b.disabled = false; });
@@ -1209,7 +1232,7 @@
       pendingLinkOrder = { number: current.number, status: current.status }; go("links"); $("rp").value = slug; $("rn").value = d.shop || d.name || ""; $("rm").value = d.email || ""; $("rpl").checked = !!d.plan; $("rd").value = /^https?:\/\//i.test(d.link || "") ? d.link : ""; previewLink();
       toast("Check the details and press Save. It switches on by itself when you mark this order shipped.", "ok"); $("rd").focus();
     });
-    $("dsave").addEventListener("click", saveNote); Array.prototype.forEach.call(document.querySelectorAll("#dtabs button"), function (b) { b.addEventListener("click", function () { dtabShow(b.getAttribute("data-dt")); }); }); $("pfile").addEventListener("change", previewProof); $("psend").addEventListener("click", sendProof); $("dsendnow").addEventListener("click", sendNow); $("dtpl").addEventListener("change", setTemplate);
+    $("dsave").addEventListener("click", saveNote); Array.prototype.forEach.call(document.querySelectorAll("#dtabs button"), function (b) { b.addEventListener("click", function () { dtabShow(b.getAttribute("data-dt")); }); }); $("pfile").addEventListener("change", previewProof); $("psend").addEventListener("click", sendProof); $("dsendnow").addEventListener("click", sendNow); $("dtpl").addEventListener("change", function () { setTemplate(); }); ["dsubj", "dbody"].forEach(function (i) { $(i).addEventListener("input", function () { tplDirty = true; mailLinks(); }); });
     $("dcopyaddr").addEventListener("click", function () { copy((D(current).name ? D(current).name + "\n" : "") + addr(current), "Address copied"); });
     $("dcopyall").addEventListener("click", function () { var d = D(current); copy([current.number, d.name, d.shop, d.email, d.phone, addr(current), itemText(current) + " · " + gbp(value(current))].filter(Boolean).join("\n"), "Details copied"); });
     $("d3mf").addEventListener("click", function () { if (window.Stand3D) Stand3D.ready().then(do3mf); else do3mf(); });
