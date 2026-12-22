@@ -303,7 +303,7 @@
             <div class="card"><h3>Customer</h3><dl class="kv" id="dcust"></dl>
               <p style="margin-top:0.8rem"><button class="small" id="dcopyaddr">Copy delivery address</button> <button class="small" id="dcopyall">Copy all details</button></p>
               <label for="dtpl">Email the customer</label>
-              <div class="grid2"><select id="dtpl"><option value="hello">We've got your order</option><option value="proof">Your proof is ready</option><option value="shipped">It's on its way</option><option value="blank">Blank</option></select><a class="btn" id="dmail" style="text-align:center;text-decoration:none">Open email</a></div>
+              <div class="grid2"><select id="dtpl"><option value="hello">We've got your order</option><option value="proof">Your proof is ready</option><option value="shipped">It's on its way</option><option value="blank">Blank</option></select><a class="btn" id="dmail" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Open in Gmail</a></div><p class="hint" style="margin:6px 0 0"><a id="dmail2" style="color:inherit">Use my default email app instead</a></p>
             </div>
             <div class="card"><h3>Order</h3><dl class="kv" id="dorder"></dl></div>
           </div>
@@ -701,7 +701,7 @@
         shipped: ["Your order " + o.number + " is on its way", "Hi " + first + ",\n\nYour stand is on its way to " + (d.postcode || "you").toUpperCase() + ". Tap it with your phone once it arrives to check it opens the right page." + sig],
         blank: ["Re: order " + o.number, "Hi " + first + ",\n\n" + sig.trim()] };
     }
-    function setTemplate() { var o = current, t = templates(o)[$("dtpl").value], to = D(o).email || ""; $("dmail").href = "mailto:" + to + "?subject=" + encodeURIComponent(t[0]) + "&body=" + encodeURIComponent(t[1]); }
+    function setTemplate() { var o = current, t = templates(o)[$("dtpl").value], to = D(o).email || ""; var su = encodeURIComponent(t[0]), bd = encodeURIComponent(t[1]); $("dmail").href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) + "&su=" + su + "&body=" + bd; $("dmail2").href = "mailto:" + to + "?subject=" + su + "&body=" + bd; }
 
     /* ---------- tap links ---------- */
     function loadLinks(quiet) {
