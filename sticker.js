@@ -71,15 +71,19 @@
   function render(design) {
     var d = clean(design), F = FONTS[d.font], svg = mk("svg", { viewBox: "0 0 300 360", role: "img", "aria-label": "Stand preview" });
     var hasIcon = d.icon !== "none", r = d.corners === "round" ? 22 : 0;
-    svg.appendChild(mk("rect", { "data-part": "bg", x: 0, y: 0, width: 300, height: 360, rx: r, fill: d.bg }));
+    /* A plate with rounded top corners and a square bottom, like the printed stand. */
+    function plateD(x, y, w, h, rt) { rt = Math.max(0, Math.min(rt, w / 2, h / 2)); return "M" + x + " " + (y + h) + " L" + x + " " + (y + rt) + (rt ? " Q" + x + " " + y + " " + (x + rt) + " " + y : "") + " L" + (x + w - rt) + " " + y + (rt ? " Q" + (x + w) + " " + y + " " + (x + w) + " " + (y + rt) : "") + " L" + (x + w) + " " + (y + h) + " Z"; }
+    function frame(x, y, w, h, rt, sw) { return mk("path", { d: plateD(x, y, w, h, rt), fill: "none", stroke: d.accent, "stroke-width": sw, "stroke-linejoin": "round" }); }
+    r = d.corners === "round" ? 34 : 0;
+    svg.appendChild(mk("path", { "data-part": "bg", d: plateD(0, 0, 300, 360, r), fill: d.bg }));
     var defs = mk("defs"), pat = mk("pattern", { id: "tg-layers", width: 4, height: 3, patternUnits: "userSpaceOnUse" });   // faint 3D print layer lines
     pat.appendChild(mk("rect", { width: 4, height: 1, fill: "#000", opacity: 0.08 })); defs.appendChild(pat); svg.appendChild(defs);
-    if (d.border === "thin") svg.appendChild(mk("rect", { x: 10, y: 10, width: 280, height: 340, rx: Math.max(0, r - 8), fill: "none", stroke: d.accent, "stroke-width": 1.6 }));
+    if (d.border === "thin") svg.appendChild(frame(10, 10, 280, 340, Math.max(0, r - 8), 1.6));
     if (d.border === "double") {
-      svg.appendChild(mk("rect", { x: 9, y: 9, width: 282, height: 342, rx: Math.max(0, r - 7), fill: "none", stroke: d.accent, "stroke-width": 2.4 }));
-      svg.appendChild(mk("rect", { x: 16, y: 16, width: 268, height: 328, rx: Math.max(0, r - 13), fill: "none", stroke: d.accent, "stroke-width": 0.9 }));
+      svg.appendChild(frame(9, 9, 282, 342, Math.max(0, r - 7), 2.4));
+      svg.appendChild(frame(16, 16, 268, 328, Math.max(0, r - 13), 0.9));
     }
-    if (d.border === "bold") svg.appendChild(mk("rect", { x: 12, y: 12, width: 276, height: 336, rx: Math.max(0, r - 9), fill: "none", stroke: d.accent, "stroke-width": 6 }));
+    if (d.border === "bold") svg.appendChild(frame(12, 12, 276, 336, Math.max(0, r - 9), 6));
 
     var shift = hasIcon ? 0 : -34;
     if (d.icon === "phone") {

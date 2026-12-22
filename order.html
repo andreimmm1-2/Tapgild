@@ -546,11 +546,12 @@
       s.appendChild(defs);
       s.appendChild(sv("rect", { x: 0, y: 0, width: 640, height: 320, fill: "url(#wall)", rx: 18 })); s.appendChild(sv("rect", { x: 0, y: 320, width: 640, height: 120, fill: "url(#top)" })); s.appendChild(sv("line", { x1: 0, y1: 320, x2: 640, y2: 320, stroke: "rgba(255,255,255,.12)" }));
       s.appendChild(sv("ellipse", { cx: 320, cy: 372, rx: 170, ry: 16, fill: "rgba(0,0,0,.65)" }));
-      s.appendChild(sv("path", { d: "M196 340 L444 340 L474 366 L166 366 Z", fill: "url(#glass)", stroke: "rgba(255,255,255,.4)" }));
-      s.appendChild(sv("rect", { x: 214, y: 70, width: 212, height: 272, rx: 12, fill: "rgba(255,255,255,.05)", stroke: "rgba(255,255,255,.42)" }));
-      var st = A.render(D); st.setAttribute("x", 228); st.setAttribute("y", 82); st.setAttribute("width", 184); st.setAttribute("height", 220); st.removeAttribute("role"); s.appendChild(st);
-      s.appendChild(sv("rect", { x: 214, y: 304, width: 212, height: 38, rx: 6, fill: "rgba(255,255,255,.12)", stroke: "rgba(255,255,255,.3)" }));
-      s.appendChild(sv("path", { d: "M214 70 L426 70 L426 120 L214 250 Z", fill: "url(#glass)" }));
+      /* a solid printed stand: the face, a thin edge on the right, and the foot behind it */
+      var fc = D.bg;
+      s.appendChild(sv("path", { d: "M226 322 L414 322 L436 348 L204 348 Z", fill: fc, stroke: "rgba(255,255,255,.28)", "stroke-width": 1 }));
+      s.appendChild(sv("path", { d: "M414 90 L421 95 L421 326 L414 322 Z", fill: fc, stroke: "rgba(255,255,255,.2)", "stroke-width": 1 }));
+      var st = A.render(D); st.setAttribute("x", 226); st.setAttribute("y", 90); st.setAttribute("width", 188); st.setAttribute("height", 232); st.removeAttribute("role"); s.appendChild(st);
+      s.appendChild(sv("path", { d: "M226 90 L414 90 L414 150 L226 250 Z", fill: "url(#glass)", opacity: .6 }));
       s.appendChild(sv("text", { x: 320, y: 416, "text-anchor": "middle", fill: "#A3A097", "font-size": 13 }, "tap here → " + (S.domain || "yourdomain") + "/" + slug()));
       return s;
     }

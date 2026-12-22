@@ -164,7 +164,10 @@
     var model = '<?xml version="1.0" encoding="UTF-8"?><model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Title">Tapgild stand</metadata><resources><basematerials id="10">' + base + "</basematerials>" + objs + asm + "</resources><build>" + items + "</build></model>";
     var ct = '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>';
     var rel = '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>';
-    return { blob: zip([{ name: "[Content_Types].xml", data: ct }, { name: "_rels/.rels", data: rel }, { name: "3D/3dmodel.model", data: model }]), warn: B.warn, onFile: n, perPlate: pl.per, mesh: B, model: model };
+    /* Slicer settings (Bambu / Orca style, which Elegoo Slicer reads): each colour part goes on its own filament, 1 = stand, 2 = detail, 3 = text. */
+    var cfg = '<?xml version="1.0" encoding="UTF-8"?><config><object id="4"><metadata key="name" value="Tapgild stand"/><metadata key="extruder" value="1"/>' +
+      labels.map(function (l, i) { return '<part id="' + (i + 1) + '" subtype="normal_part"><metadata key="name" value="' + esc(l) + '"/><metadata key="extruder" value="' + (i + 1) + '"/></part>'; }).join("") + "</object></config>";
+    return { blob: zip([{ name: "[Content_Types].xml", data: ct }, { name: "_rels/.rels", data: rel }, { name: "3D/3dmodel.model", data: model }, { name: "Metadata/model_settings.config", data: cfg }]), warn: B.warn, onFile: n, perPlate: pl.per, mesh: B, model: model };
   }
   var api = { make3mf: make3mf, build: build, params: P, plan: plan, ready: ready };
   if (typeof window !== "undefined") window.Stand3D = api; if (typeof module !== "undefined") module.exports = api;
