@@ -401,7 +401,7 @@
             </div>
             <div class="card"><h3>Other emails</h3>
               <label for="dtpl">Email the customer</label>
-              <div class="grid2"><select id="dtpl"><option value="hello">We've got your order</option><option value="proof">Your proof is ready</option><option value="pay">Payment details</option><option value="shipped">It's on its way</option><option value="blank">Blank</option></select><a class="btn" id="dmail" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Open in Gmail</a></div><p style="margin:8px 0 0"><button class="small" id="dsendnow">Send this email from the site now</button></p><p class="hint" style="margin:6px 0 0"><a id="dmail2" style="color:inherit">Use my default email app instead</a></p>
+              <div class="grid2"><select id="dtpl"><option value="hello">We've got your order</option><option value="proof">Your proof is ready</option><option value="pay">Payment details</option><option value="shipped">It's on its way</option><option value="mystand">Their My stand page</option><option value="blank">Blank</option></select><a class="btn" id="dmail" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Open in Gmail</a></div><p style="margin:8px 0 0"><button class="small" id="dsendnow">Send this email from the site now</button></p><p class="hint" style="margin:6px 0 0"><a id="dmail2" style="color:inherit">Use my default email app instead</a></p>
             </div>
           </div>
           <div class="dpanel" data-p="hist" hidden>
@@ -414,6 +414,28 @@
       <section id="v-links" hidden>
         <div class="pagehead"><h2>Tap links</h2><span class="note" id="lcount"></span></div>
         <div class="kpis" id="lstats"></div>
+        <div class="card" id="reqCard" hidden><h3>Link requests from shops</h3><div id="reqList"></div></div>
+        <div class="card" id="schedCard" hidden style="margin-bottom:1rem">
+          <h3 id="schedTitle">Timed links</h3>
+          <p class="note" style="margin:.2rem 0 0">When a timed link applies, tapping opens it instead of the main link. If two apply, the newest one wins. UK time.</p>
+          <ul id="schedList" style="list-style:none;padding:0;margin:.8rem 0 0"></ul>
+          <form id="sf" novalidate>
+            <div class="grid2">
+              <div><label for="sl">Name (for you and the shop)</label><input id="sl" maxlength="60" placeholder="Lunch menu"></div>
+              <div><label for="sd">Opens this link</label><input id="sd" placeholder="https://" autocapitalize="none" spellcheck="false"></div>
+            </div>
+            <label>Days (none ticked = every day)</label>
+            <p style="margin:.3rem 0 0;display:flex;flex-wrap:wrap;gap:.9rem" id="sdays"></p>
+            <div class="grid2">
+              <div><label for="sfrom">From time (optional)</label><input id="sfrom" type="time"></div>
+              <div><label for="sto">Until time (optional)</label><input id="sto" type="time"></div>
+              <div><label for="sstart">Starts on (optional)</label><input id="sstart" type="date"></div>
+              <div><label for="send">Ends on (optional)</label><input id="send" type="date"></div>
+            </div>
+            <p><button class="primary" type="submit">Add timed link</button> <button type="button" id="sclose">Close</button></p>
+            <p class="note" id="smsg" role="status"></p>
+          </form>
+        </div>
         <div class="card">
           <h3>Add or change a link</h3>
           <form id="rf">
@@ -423,6 +445,10 @@
             </div>
             <label for="rd">Opens this link</label>
             <input id="rd" placeholder="https://instagram.com/cornerbarbers" autocapitalize="none" spellcheck="false">
+            <div class="grid2">
+              <div><label for="rm">Customer's email (for their monthly report)</label><input id="rm" type="email" maxlength="120" placeholder="owner@shop.co.uk" autocapitalize="none" spellcheck="false"></div>
+              <div><label class="keep"><input type="checkbox" id="rpl"> <span>On the Change-it plan. This switches on their My stand page.</span></label></div>
+            </div>
             <p class="note" id="rprev" style="margin:.5rem 0 0"></p>
             <p><button class="primary" type="submit">Save link</button> <button type="button" id="rclear">Clear</button></p>
             <p class="note">Saving a path that already exists changes where it points. Lowercase letters, numbers and dashes only.</p>
@@ -489,6 +515,7 @@
             <div class="card"><h3>Automatic emails</h3>
               <label class="keep" style="margin-top:0"><input type="checkbox" id="setSummary"> <span>Send me a summary every morning (about 7:30) of orders that need something</span></label>
               <label class="keep"><input type="checkbox" id="setRemind"> <span>Remind customers who haven't approved their proof (after 2 days) or paid (after 3 days). At most two reminders each.</span></label>
+              <label class="keep"><input type="checkbox" id="setReports"> <span>Email shops on the Change-it plan their tap report on the 1st of each month (needs their email on the tap link)</span></label>
               <p class="note" id="setMsg" style="margin:.6rem 0 0" role="status"></p>
               <p class="note" style="margin:.3rem 0 0">Reminders use fixed wording and only go to the customer's own email. They are off until you switch them on.</p>
             </div>
@@ -748,6 +775,7 @@
       K(c["new"] || 0, "New orders", C[3], go2("new"), [w1.n + " this week \u00B7 " + tr(w1.n, w0.n, String)[0], tr(w1.n, w0.n, String)[1]]); K(gbp(rev), "Order value", C[1], null, tr(w1.r, w0.r, gbp)); K(live.length ? gbp(Math.round(rev / live.length)) : "£0", "Average order", C[2]);
       K((c["approved"] || 0) + (c["paid"] || 0), "To print", C[4], function () { go("queue"); }); K(shipped, "Shipped", C[5], go2("shipped")); K(taps, "Taps so far", C[0], function () { go("links"); }, links.length + " links");
       K(live.length ? Math.round(planN / live.length * 100) + "%" : "0%", "Took the monthly plan", C[3]);
+      if (reqs.length) K(reqs.length, "Link requests", C[0], function () { go("links"); }, "from shops");
       kpiAnimated = true;
       /* range */
       var now = new Date(), keys = [], labels = [], byDay = {}; for (var i = days - 1; i >= 0; i--) { var d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i); keys.push(dayKey(d0)); labels.push(days > 7 ? d0.getDate() + "/" + (d0.getMonth() + 1) : d0.toLocaleDateString("en-GB", { weekday: "short" })); byDay[dayKey(d0)] = { stand: 0, bundle: 0, rev: 0 }; }
@@ -861,6 +889,7 @@
         proof: ["Your proof for order " + o.number, "Hi " + first + ",\n\nYour sticker proof is ready, the picture is below. Use the buttons below to approve it or ask for a change. We only print once you've said yes." + sig],
         pay: ["Payment for order " + o.number, "Hi " + first + ",\n\nThanks for approving your proof. The total is " + gbp(value(o)) + ".\n\n" + (/^https:\/\//i.test(S.paymentLink || "") ? "You can pay securely here: " + S.paymentLink : "We'll send you a secure payment link in a moment.") + "\n\nWe print and post your stand as soon as the payment arrives." + sig],
         shipped: ["Your order " + o.number + " is on its way", "Hi " + first + ",\n\nYour stand is on its way to " + (d.postcode || "you").toUpperCase() + ". " + (o.tracking ? "Tracking number: " + o.tracking + ".\n\n" : "") + "Tap it with your phone once it arrives to check it opens the right page. You can also see where your order is here: " + (location.origin + location.pathname.replace(/[^\/]*$/, "")) + "track.html?n=" + o.number + sig],
+        mystand: ["Your " + (S.brand || "Tapgild") + " My stand page", (function () { var l = links.filter(function (x) { return x.order_number === o.number; })[0]; return "Hi " + first + ",\n\nHere's your private page for your stand. It shows how many people tap it, when they tap, and lets you ask us to change your link or set a timed one (like a lunch menu):\n\n" + (l && l.stand_token ? standUrl(l) : "[Create the tap link for this order first, then come back]") + "\n\nKeep this email, the link is just for you." + sig; })()],
         blank: ["Re: order " + o.number, "Hi " + first + ",\n\n" + sig.trim()] };
     }
     function setTemplate() { var o = current, t = templates(o)[$("dtpl").value], to = D(o).email || ""; var su = encodeURIComponent(t[0]), bd = encodeURIComponent(t[1]); $("dmail").href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) + "&su=" + su + "&body=" + bd; $("dmail2").href = "mailto:" + to + "?subject=" + su + "&body=" + bd; }
@@ -925,7 +954,8 @@
     /* ---------- tap links ---------- */
     function loadLinks(quiet) {
       if (!quiet) say("rmsg", "Loading…");
-      return api("redirects?select=path,destination,client_name,taps,active,created_at&order=created_at.desc&limit=1000").then(function (rows) { links = rows || []; say("rmsg", ""); renderLinks(); renderHome(); })
+      var soft = function (p) { return api(p).then(function (r) { return r || []; }, function () { return []; }); };
+      return Promise.all([api("redirects?select=path,destination,client_name,taps,active,created_at,order_number,stand_token,contact_email,plan&order=created_at.desc&limit=1000"), soft("link_requests?select=*&status=eq.open&order=created_at.asc&limit=200"), soft("link_schedule?select=*&order=created_at.desc&limit=1000")]).then(function (res) { links = res[0] || []; reqs = res[1]; scheds = res[2]; say("rmsg", ""); renderLinks(); renderReqs(); renderSched(); renderHome(); })
         .catch(function (e) { if (e.message !== "expired") say("rmsg", "Couldn't load links: " + e.message, "err"); });
     }
     function linkUrl(r) { return (S.domain || "yourdomain") + "/" + r.path; }
@@ -941,7 +971,7 @@
         var o = el("td", null, "hide-sm"); o.style.overflowWrap = "anywhere"; o.style.maxWidth = "18rem"; if (/^https?:\/\//i.test(r.destination)) { var a = el("a", r.destination); a.href = r.destination; a.target = "_blank"; a.rel = "noopener noreferrer"; o.appendChild(a); } else o.textContent = r.destination; tr.appendChild(o);
         var tp = el("td"); tp.appendChild(el("b", String(r.taps || 0))); var bar = el("div", null, "bar"), i = document.createElement("i"); i.style.width = Math.round(((r.taps || 0) / mx) * 100) + "%"; bar.appendChild(i); bar.style.flex = "none"; bar.style.width = "5rem"; bar.style.marginTop = "0.3rem"; tp.appendChild(bar); tr.appendChild(tp);
         var act = el("td"); act.style.whiteSpace = "nowrap";
-        [["Copy", function () { copy("https://" + linkUrl(r), "Link copied"); }], ["Edit", function () { $("rp").value = r.path; $("rn").value = r.client_name || ""; $("rd").value = r.destination; previewLink(); window.scrollTo(0, 0); $("rd").focus(); }],
+        [["Copy", function () { copy("https://" + linkUrl(r), "Link copied"); }], ["My stand", function () { copy(standUrl(r), "My stand link copied. Send it to the shop."); }], ["Timed" + (function () { var n = scheds.filter(function (x) { return x.path === r.path; }).length; return n ? " (" + n + ")" : ""; })(), function () { openSched(r.path); }], ["Edit", function () { $("rp").value = r.path; $("rn").value = r.client_name || ""; $("rm").value = r.contact_email || ""; $("rpl").checked = !!r.plan; $("rd").value = r.destination; previewLink(); window.scrollTo(0, 0); $("rd").focus(); }],
          [r.active ? "Turn off" : "Turn on", function () { setActive(r, !r.active); }], ["Delete", function () { removeLink(r); }, "danger"]].forEach(function (x) { var b = el("button", x[0], "small" + (x[2] ? " " + x[2] : "")); b.type = "button"; b.addEventListener("click", x[1]); act.appendChild(b); act.appendChild(document.createTextNode(" ")); });
         tr.appendChild(act); tb.appendChild(tr);
       });
@@ -961,11 +991,83 @@
       e.preventDefault(); var path = $("rp").value.trim().toLowerCase(), dest = $("rd").value.trim();
       if (!/^[a-z0-9-]{1,60}$/.test(path)) return say("rmsg", "The path can only use lowercase letters, numbers and dashes.", "err");
       if (!/^https?:\/\//i.test(dest)) return say("rmsg", "The link must start with http:// or https://", "err");
+      var em = $("rm").value.trim(); if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return say("rmsg", "That email doesn't look right.", "err");
       say("rmsg", "Saving…");
-      api("redirects?on_conflict=path", { method: "POST", prefer: "resolution=merge-duplicates,return=representation", body: (function () { var b = { path: path, destination: dest, client_name: $("rn").value.trim() || null }; if (pendingLinkOrder) { b.order_number = pendingLinkOrder.number; b.active = pendingLinkOrder.status === "shipped"; } return b; })() }).then(function () {
+      api("redirects?on_conflict=path", { method: "POST", prefer: "resolution=merge-duplicates,return=representation", body: (function () { var b = { path: path, destination: dest, client_name: $("rn").value.trim() || null, contact_email: em || null, plan: $("rpl").checked }; if (pendingLinkOrder) { b.order_number = pendingLinkOrder.number; b.active = pendingLinkOrder.status === "shipped"; } return b; })() }).then(function () {
         pendingLinkOrder = null; $("rf").reset(); previewLink(); say("rmsg", ""); toast("Saved /" + path, "ok"); return loadLinks(true);
       }).catch(function (er) { if (er.message !== "expired") say("rmsg", "Couldn't save: " + er.message, "err"); });
     }
+
+    /* ---------- link requests and timed links ---------- */
+    var reqs = [], scheds = [], schedPath = null, DAYN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    function standUrl(r) { return location.origin + location.pathname.replace(/[^\/]*$/, "") + "stand.html?p=" + encodeURIComponent(r.path) + "&t=" + r.stand_token; }
+    function renderReqs() {
+      var box = clear($("reqList")); show("reqCard", reqs.length > 0);
+      reqs.forEach(function (q) {
+        var l = links.filter(function (x) { return x.path === q.path; })[0] || {}, row = el("div"); row.style.cssText = "padding:.7rem 0;border-top:1px solid var(--line)";
+        var kind = q.kind === "change" ? "wants a new link" : q.kind === "schedule" ? "wants a timed link" : "has a request";
+        var h = el("div"); h.appendChild(el("b", (l.client_name || "/" + q.path) + " ")); h.appendChild(el("span", kind + " \u00B7 " + ago(q.created_at), "note")); row.appendChild(h);
+        if (q.new_destination) { var a = el("a", q.new_destination); a.href = q.new_destination; a.target = "_blank"; a.rel = "noopener noreferrer"; a.style.overflowWrap = "anywhere"; var w = el("div"); w.appendChild(a); row.appendChild(w); }
+        if (q.message) { var m = el("div", "\u201C" + q.message + "\u201D", "note"); m.style.whiteSpace = "pre-wrap"; row.appendChild(m); }
+        var bt = el("p"); bt.style.margin = ".5rem 0 0";
+        if (q.kind === "change" && q.new_destination) { var ap = el("button", "Apply new link", "small primary"); ap.type = "button"; ap.addEventListener("click", function () { applyReq(q, l); }); bt.appendChild(ap); bt.appendChild(document.createTextNode(" ")); }
+        if (q.kind === "schedule") { var ts = el("button", "Set the timed link", "small"); ts.type = "button"; ts.addEventListener("click", function () { openSched(q.path); }); bt.appendChild(ts); bt.appendChild(document.createTextNode(" ")); }
+        var dn = el("button", "Mark done", "small"); dn.type = "button"; dn.addEventListener("click", function () { doneReq(q, "Marked done"); }); bt.appendChild(dn);
+        row.appendChild(bt); box.appendChild(row);
+      });
+    }
+    function doneReq(q, msg) {
+      return api("link_requests?id=eq." + encodeURIComponent(q.id), { method: "PATCH", body: { status: "done", done_at: new Date().toISOString() } }).then(function (rows) {
+        if (!rows || !rows.length) throw new Error("Nothing changed."); reqs = reqs.filter(function (x) { return x.id !== q.id; }); renderReqs(); renderHome(); toast(msg, "ok");
+      }).catch(function (e) { if (e.message !== "expired") toast("Couldn't update it: " + e.message, "err"); });
+    }
+    function applyReq(q, l) {
+      if (!window.confirm("Point /" + q.path + " at " + q.new_destination + "?")) return;
+      api("redirects?path=eq." + encodeURIComponent(q.path), { method: "PATCH", body: { destination: q.new_destination } }).then(function (rows) {
+        if (!rows || !rows.length) throw new Error("Nothing changed."); l.destination = rows[0].destination; renderLinks(); return doneReq(q, "Link changed. Let the shop know it's done.");
+      }).catch(function (e) { if (e.message !== "expired") toast("Couldn't change it: " + e.message, "err"); });
+    }
+    function schedWhen(s) {
+      var p = [], d = s.days; if (d && d.length) { var a = d.slice().sort(function (x, y) { return x - y; }); p.push(a.length === 7 ? "every day" : a.map(function (n) { return DAYN[n - 1]; }).join(", ")); }
+      if (s.from_time && s.to_time) p.push(String(s.from_time).slice(0, 5) + " to " + String(s.to_time).slice(0, 5));
+      if (s.starts_on || s.ends_on) p.push((s.starts_on || "…") + " to " + (s.ends_on || "…")); return p.length ? p.join(" \u00B7 ") : "all the time";
+    }
+    function openSched(path) { schedPath = path; renderSched(); show("schedCard", true); $("schedTitle").textContent = "Timed links for /" + path; $("schedCard").scrollIntoView({ behavior: "smooth", block: "start" }); }
+    function renderSched() {
+      if (!schedPath) return show("schedCard", false);
+      var ul = clear($("schedList")), mine = scheds.filter(function (x) { return x.path === schedPath; });
+      if (!mine.length) { var e0 = el("li", "No timed links yet.", "note"); ul.appendChild(e0); }
+      mine.forEach(function (s) {
+        var li = el("li"); li.style.cssText = "padding:.55rem 0;border-top:1px solid var(--line);overflow-wrap:anywhere" + (s.active ? "" : ";opacity:.55");
+        li.appendChild(el("b", (s.label || "Timed link") + " ")); li.appendChild(el("span", schedWhen(s), "note")); li.appendChild(document.createElement("br")); li.appendChild(el("span", s.destination, "note")); li.appendChild(document.createElement("br"));
+        var t = el("button", s.active ? "Turn off" : "Turn on", "small"); t.type = "button"; t.addEventListener("click", function () { patchSched(s, { active: !s.active }); });
+        var d = el("button", "Delete", "small danger"); d.type = "button"; d.addEventListener("click", function () { delSched(s); });
+        li.appendChild(t); li.appendChild(document.createTextNode(" ")); li.appendChild(d); ul.appendChild(li);
+      });
+      var dw = $("sdays"); if (!dw.firstChild) DAYN.forEach(function (n, i) { var lb = el("label", null, "keep"); lb.style.margin = "0"; var cb = document.createElement("input"); cb.type = "checkbox"; cb.value = String(i + 1); cb.className = "sday"; lb.appendChild(cb); lb.appendChild(el("span", n)); dw.appendChild(lb); });
+    }
+    function patchSched(s, body) {
+      api("link_schedule?id=eq." + encodeURIComponent(s.id), { method: "PATCH", body: body }).then(function (rows) { if (!rows || !rows.length) throw new Error("Nothing changed."); Object.keys(body).forEach(function (k) { s[k] = rows[0][k]; }); renderSched(); renderLinks(); toast("Saved", "ok"); })
+        .catch(function (e) { if (e.message !== "expired") toast("Couldn't save: " + e.message, "err"); });
+    }
+    function delSched(s) {
+      if (!window.confirm("Delete this timed link?")) return;
+      api("link_schedule?id=eq." + encodeURIComponent(s.id), { method: "DELETE" }).then(function () { scheds = scheds.filter(function (x) { return x.id !== s.id; }); renderSched(); renderLinks(); toast("Deleted", "ok"); })
+        .catch(function (e) { if (e.message !== "expired") toast("Couldn't delete: " + e.message, "err"); });
+    }
+    function addSched(e) {
+      e.preventDefault(); var dest = $("sd").value.trim(), f = $("sfrom").value, t = $("sto").value, st = $("sstart").value, en = $("send").value;
+      var days = Array.prototype.filter.call(document.querySelectorAll(".sday"), function (c) { return c.checked; }).map(function (c) { return Number(c.value); });
+      if (!/^https?:\/\/\S+$/i.test(dest)) return say("smsg", "The link must start with http:// or https://", "err");
+      if ((f && !t) || (!f && t)) return say("smsg", "Set both the from and until times, or leave both empty.", "err");
+      if (f && f === t) return say("smsg", "The from and until times can't be the same.", "err");
+      if (st && en && st > en) return say("smsg", "The end date is before the start date.", "err");
+      say("smsg", "Saving…");
+      api("link_schedule", { method: "POST", prefer: "return=representation", body: { path: schedPath, label: $("sl").value.trim() || null, destination: dest, days: days.length && days.length < 7 ? days : null, from_time: f || null, to_time: t || null, starts_on: st || null, ends_on: en || null } }).then(function (rows) {
+        if (!rows || !rows.length) throw new Error("Nothing was saved."); scheds.unshift(rows[0]); $("sf").reset(); say("smsg", ""); renderSched(); renderLinks(); toast("Timed link added", "ok");
+      }).catch(function (er) { if (er.message !== "expired") say("smsg", "Couldn't save: " + er.message, "err"); });
+    }
+    $("sf").addEventListener("submit", addSched); $("sclose").addEventListener("click", function () { schedPath = null; renderSched(); });
 
     /* ---------- activity ---------- */
     function loadLog() {
@@ -1067,7 +1169,7 @@
     });
     $("dmklink").addEventListener("click", function () {
       var d = D(current), slug = String(d.shop || d.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
-      pendingLinkOrder = { number: current.number, status: current.status }; go("links"); $("rp").value = slug; $("rn").value = d.shop || d.name || ""; $("rd").value = /^https?:\/\//i.test(d.link || "") ? d.link : ""; previewLink();
+      pendingLinkOrder = { number: current.number, status: current.status }; go("links"); $("rp").value = slug; $("rn").value = d.shop || d.name || ""; $("rm").value = d.email || ""; $("rpl").checked = !!d.plan; $("rd").value = /^https?:\/\//i.test(d.link || "") ? d.link : ""; previewLink();
       toast("Check the details and press Save. It switches on by itself when you mark this order shipped.", "ok"); $("rd").focus();
     });
     $("dsave").addEventListener("click", saveNote); Array.prototype.forEach.call(document.querySelectorAll("#dtabs button"), function (b) { b.addEventListener("click", function () { dtabShow(b.getAttribute("data-dt")); }); }); $("pfile").addEventListener("change", previewProof); $("psend").addEventListener("click", sendProof); $("dsendnow").addEventListener("click", sendNow); $("dtpl").addEventListener("change", setTemplate);
@@ -1095,7 +1197,7 @@
     function loadSettings() {
       api("app_settings?select=key,value").then(function (rows) {
         var m = {}; (rows || []).forEach(function (r) { m[r.key] = r.value; });
-        $("setSummary").checked = m.daily_summary === "on"; $("setRemind").checked = m.customer_reminders === "on"; say("setMsg", "");
+        $("setSummary").checked = m.daily_summary === "on"; $("setRemind").checked = m.customer_reminders === "on"; $("setReports").checked = m.monthly_reports === "on"; say("setMsg", "");
       }).catch(function (e) { if (e.message !== "expired") say("setMsg", "Couldn't load these settings.", "err"); });
     }
     function saveSetting(key, box) {
@@ -1105,6 +1207,7 @@
       }).catch(function (e) { box.checked = !on; if (e.message !== "expired") say("setMsg", "Couldn't save: " + e.message, "err"); });
     }
     $("setSummary").addEventListener("change", function () { saveSetting("daily_summary", this); });
+    $("setReports").addEventListener("change", function () { if (this.checked && !window.confirm("Switch on the monthly tap report emails to shops?")) { this.checked = false; return; } saveSetting("monthly_reports", this); });
     $("setRemind").addEventListener("change", function () { if (this.checked && !window.confirm("Switch on automatic reminders to customers?")) { this.checked = false; return; } saveSetting("customer_reminders", this); });
     $("vList").addEventListener("click", function () { boardMode = false; try { localStorage.setItem("tapgild_board", "0"); } catch (e) {} applyViewMode(); renderOrders(); });
     $("vBoard").addEventListener("click", function () { boardMode = true; try { localStorage.setItem("tapgild_board", "1"); } catch (e) {} applyViewMode(); renderOrders(); });

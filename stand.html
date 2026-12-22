@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My stand — Tapgild</title>
+  <meta name="theme-color" content="#0b0b0b">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20x=%221%22%20y=%221%22%20width=%2262%22%20height=%2262%22%20rx=%2215%22%20fill=%22%23111%22%20stroke=%22%23E8B94A%22%20stroke-width=%222%22/%3E%3Cpath%20d=%22M18%2030H46M32%2030V52%22%20stroke=%22%23E8B94A%22%20stroke-width=%227%22%20stroke-linecap=%22round%22%20fill=%22none%22/%3E%3Cpath%20d=%22M24.21%2021.5%20A9%209%200%200%201%2039.79%2021.5%22%20stroke=%22%23E8B94A%22%20stroke-width=%223%22%20stroke-linecap=%22round%22%20fill=%22none%22/%3E%3Cpath%20d=%22M18.14%2018.0%20A16%2016%200%200%201%2045.86%2018.0%22%20stroke=%22%23E8B94A%22%20stroke-width=%222.4%22%20stroke-linecap=%22round%22%20fill=%22none%22%20opacity=%220.6%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif; --serif: "Instrument Serif", Georgia, serif; --mono: "JetBrains Mono", Consolas, monospace; --black: #0b0b0b; --ink: #F4F1EA; --muted: #A3A097; --accent: #E8B94A; --line: rgba(244, 241, 234, 0.14); --pad: clamp(1.25rem, 4.5vw, 4rem); }
+    html { color-scheme: dark; background: var(--black); }
+    body { font-family: var(--serif); font-size: 1.25rem; line-height: 1.5; background: radial-gradient(60rem 30rem at 50% -8rem, rgba(232, 185, 74, 0.12), transparent), var(--black); color: var(--ink); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-underline-offset: 3px; } :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .bar { display: flex; align-items: center; gap: 1.5rem; height: 3.75rem; padding: 0 var(--pad); border-bottom: 1px solid var(--line); }
+    .wm { font-family: var(--display); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.03em; text-decoration: none; color: var(--ink); margin-right: auto; }
+    .tgmark { width: 1.55em; height: 1.55em; vertical-align: -.36em; margin-right: .45em; flex: none; display: inline-block; }
+    .bar a:not(.wm) { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); text-decoration: none; } .bar a:not(.wm):hover { color: var(--ink); }
+    main { max-width: none; margin: 0; padding: clamp(2rem, 6vw, 4.5rem) var(--pad) 6rem; }
+    
+    h1 { font-family: var(--display); font-weight: 800; letter-spacing: -0.05em; line-height: 0.95; font-size: clamp(2.4rem, 6vw, 4rem); }
+    .lead { color: #d6d2c8; margin-top: 1rem; max-width: 44rem; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; margin-top: 2.2rem; }
+    .card { padding: clamp(1.2rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 1.2rem; background: rgba(20, 20, 20, 0.7); }
+    .card h2 { font-family: var(--display); font-weight: 800; font-size: 1.5rem; letter-spacing: -0.03em; }
+    .card p { color: #d6d2c8; margin-top: 0.6rem; }
+    textarea { font: inherit; font-family: var(--mono); font-size: 0.95rem; color: var(--ink); background: #141414; border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.8rem 0.9rem; width: 100%; min-height: 8rem; margin-top: 0.8rem; resize: vertical; }
+    textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(232, 185, 74, 0.25); }
+    button { font-family: var(--display); font-weight: 700; font-size: 1.05rem; background: var(--accent); color: #0b0b0b; border: 0; border-radius: 999px; padding: 0.9rem 1.7rem; cursor: pointer; margin-top: 1rem; }
+    button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    #msg { margin-top: 1rem; min-height: 1.5em; font-size: 1.05rem; color: #f0a79a; }
+    .done { text-align: left; }
+    .done h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+    [hidden] { display: none !important; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    main { padding-top: clamp(1.6rem, 4vw, 3rem); }
+    .live { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--mono); font-size: .85rem; color: var(--muted); margin-top: 1rem; overflow-wrap: anywhere; }
+    .dot { width: .6rem; height: .6rem; border-radius: 50%; background: #6fcf8f; flex: none; } .dot.off { background: #f0a79a; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin-top: 2rem; }
+    .stat { padding: 1.2rem 1.4rem; border: 1px solid var(--line); border-radius: 1.2rem; background: rgba(20, 20, 20, 0.7); }
+    .stat b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(2.2rem, 5vw, 3.2rem); letter-spacing: -0.05em; line-height: 1; }
+    .stat span { display: block; margin-top: .45rem; color: var(--muted); font-size: 1rem; }
+    .stat em { display: block; margin-top: .2rem; font-style: normal; font-family: var(--mono); font-size: .8rem; color: var(--accent); }
+    .stat em.down { color: #f0a79a; }
+    .cols { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1rem; margin-top: 1rem; align-items: start; }
+    .cols > div { display: grid; gap: 1rem; }
+    .card h3 { font-family: var(--display); font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .card .sub { color: var(--muted); font-size: 1rem; margin-top: .2rem; }
+    .chart { display: flex; align-items: flex-end; gap: 3px; height: 9rem; margin-top: 1rem; }
+    .chart i { flex: 1; min-width: 2px; background: rgba(232, 185, 74, .55); border-radius: 3px 3px 0 0; min-height: 2px; }
+    .chart i.hi { background: var(--accent); } .chart i.zero { background: rgba(244, 241, 234, .14); }
+    .axis { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .72rem; color: var(--muted); margin-top: .45rem; }
+    .chart.sm { height: 6rem; }
+    .insight { margin-top: .9rem; color: #d6d2c8; }
+    .list { list-style: none; margin-top: .8rem; display: grid; gap: .6rem; }
+    .list li { padding: .75rem .9rem; border: 1px solid var(--line); border-radius: .8rem; font-size: 1rem; color: #d6d2c8; overflow-wrap: anywhere; }
+    .list li small { display: block; font-family: var(--mono); font-size: .75rem; color: var(--muted); margin-top: .2rem; }
+    .tag { font-family: var(--mono); font-size: .72rem; padding: .1rem .5rem; border-radius: 999px; border: 1px solid var(--line); margin-left: .4rem; color: var(--muted); }
+    .tag.open { color: var(--accent); border-color: rgba(232, 185, 74, .5); } .tag.done { color: #6fcf8f; border-color: rgba(111, 207, 143, .4); }
+    label { display: block; margin-top: .9rem; font-size: 1rem; color: #d6d2c8; }
+    select, input[type=url], input[type=text] { font: inherit; font-family: var(--mono); font-size: .95rem; color: var(--ink); background: #141414; border: 1px solid var(--line); border-radius: .6rem; padding: .7rem .9rem; width: 100%; margin-top: .4rem; }
+    select:focus, input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(232, 185, 74, .25); }
+    .card textarea { min-height: 5.5rem; }
+    .fine { color: var(--muted); font-size: .95rem; margin-top: 1.4rem; max-width: 52rem; }
+    #msg.ok { color: #6fcf8f; }
+    @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="bar"><a class="wm" href="index.html"><svg class="tgmark" aria-hidden="true" viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="15" fill="#111" stroke="#E8B94A" stroke-width="2"/><path d="M18 30H46M32 30V52" stroke="#E8B94A" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M24.21 21.5 A9 9 0 0 1 39.79 21.5" stroke="#E8B94A" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M19.01 18.5 A15 15 0 0 1 44.99 18.5" stroke="#E8B94A" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.6"/><path d="M13.81 15.5 A21 21 0 0 1 50.19 15.5" stroke="#E8B94A" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.3"/></svg>Tapgild</a><a href="order.html">Order</a><a href="index.html">Back to site</a></header>
+  <main>
+    <h1 id="h">My stand</h1>
+    <p class="lead" id="lead"></p>
+    <p id="msg" role="status"></p>
+    <div id="live" class="live" hidden><span class="dot" id="dot"></span><span id="livet"></span></div>
+    <div id="nop" class="card" hidden style="margin-top:2rem;max-width:46rem">
+      <h2>Your stand is working</h2>
+      <p>Tapping it opens your link, as normal. This page is part of the Change-it plan: monthly tap counts, the busiest days and hours, timed links, and changes to your link made for you. It's &pound;5 a month with the first 30 days free, and you can stop whenever you like.</p>
+      <p>To start, just reply to any email from us and say so.</p>
+    </div>
+    <div id="pro" hidden>
+      <div class="stats" id="stats"></div>
+      <div class="cols">
+        <div>
+          <div class="card"><h3>Taps in the last 30 days</h3><p class="sub" id="dsub"></p><div class="chart" id="cd" role="img" aria-label="Taps per day for the last 30 days"></div><div class="axis"><span>30 days ago</span><span>Today</span></div></div>
+          <div class="card"><h3>When people tap</h3><p class="insight" id="ins"></p>
+            <p class="sub" style="margin-top:1rem">By day of the week</p><div class="chart sm" id="cw" role="img" aria-label="Taps by day of the week"></div><div class="axis" id="aw"></div>
+            <p class="sub" style="margin-top:1.2rem">By hour of the day (UK time)</p><div class="chart sm" id="ch" role="img" aria-label="Taps by hour of the day"></div><div class="axis"><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span><span>11pm</span></div>
+            <p class="sub" style="margin-top:1rem">Based on the last 90 days.</p></div>
+        </div>
+        <div>
+          <div class="card"><h3>What your stand opens</h3><p class="sub">Right now, unless a timed link below applies:</p><ul class="list"><li id="cur"></li></ul>
+            <div id="schedw" hidden><p class="sub" style="margin-top:1.2rem">Timed links</p><ul class="list" id="sched"></ul></div></div>
+          <div class="card"><h3>Ask us for a change</h3><p class="sub">Tell us what you want and we'll do it for you, then email you.</p>
+            <form id="rf" novalidate>
+              <label for="kind">What do you need?</label>
+              <select id="kind"><option value="change">Change my link</option><option value="schedule">Set a timed link (for example a lunch menu)</option><option value="other">Something else</option></select>
+              <div id="lw"><label for="dest">New link</label><input id="dest" type="url" inputmode="url" maxlength="500" placeholder="https://" autocapitalize="none" spellcheck="false"></div>
+              <label for="note" id="nl">Anything we should know? (optional)</label>
+              <textarea id="note" maxlength="1000"></textarea>
+              <button id="send" type="submit">Send request</button>
+            </form>
+            <ul class="list" id="reqs" style="margin-top:1.2rem"></ul></div>
+        </div>
+      </div>
+      <p class="fine">We count each tap and note the day and time. We don't record who tapped, and we keep these counts for 24 months. Times are UK time.</p>
+    </div>
+  </main>
+  <script src="config.js"></script>
+  <script>
+  (function () {
+    var S = window.SITE || {}, $ = function (id) { return document.getElementById(id); };
+    var q = new URLSearchParams(location.search), P = (q.get("p") || "").toLowerCase(), T = q.get("t") || "";
+    var DN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], DL = ["Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays", "Sundays"];
+    var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    function say(m, ok) { var e = $("msg"); e.textContent = m || ""; e.className = ok ? "ok" : ""; }
+    function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+    function hourName(h) { return h === 0 ? "12am" : h < 12 ? h + "am" : h === 12 ? "12pm" : (h - 12) + "pm"; }
+    function rpc(name, body) {
+      return fetch(S.supabaseUrl + "/rest/v1/rpc/" + name, { method: "POST", headers: { "Content-Type": "application/json", apikey: S.supabaseAnonKey, Authorization: "Bearer " + S.supabaseAnonKey }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); });
+    }
+    function fmtDate(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? (+m[3]) + " " + MONTHS[+m[2] - 1] : ""; }
+    function when(s) {
+      var parts = [], d = s.days;
+      if (d && d.length) {
+        var a = d.slice().sort(function (x, y) { return x - y; });
+        if (a.length === 7) parts.push("every day"); else if (a.join() === "1,2,3,4,5") parts.push("Monday to Friday"); else if (a.join() === "6,7") parts.push("weekends"); else parts.push(a.map(function (n) { return DL[n - 1]; }).join(", "));
+      }
+      if (s.from_time && s.to_time) parts.push("from " + s.from_time + " to " + s.to_time);
+      if (s.starts_on && s.ends_on) parts.push(fmtDate(s.starts_on) + " to " + fmtDate(s.ends_on)); else if (s.starts_on) parts.push("from " + fmtDate(s.starts_on)); else if (s.ends_on) parts.push("until " + fmtDate(s.ends_on));
+      return parts.length ? parts.join(", ") : "all the time";
+    }
+    function bars(box, vals, hiIdx, tip) {
+      while (box.firstChild) box.removeChild(box.firstChild);
+      var mx = Math.max(1, Math.max.apply(null, vals));
+      vals.forEach(function (v, i) { var b = document.createElement("i"); b.style.height = Math.max(2, Math.round((v / mx) * 100)) + "%"; if (!v) b.className = "zero"; else if (i === hiIdx) b.className = "hi"; b.title = tip(i, v); box.appendChild(b); });
+    }
+    function stat(n, label, extra, down) { var s = el("div", null, "stat"); s.appendChild(el("b", String(n))); s.appendChild(el("span", label)); if (extra) s.appendChild(el("em", extra, down ? "down" : "")); return s; }
+    function pct(a, b) { if (!b) return ""; var p = Math.round(Math.abs(a - b) / b * 100); return (a >= b ? "\u25B2 " : "\u25BC ") + p + "% on the " + "week before"; }
+    function render(v) {
+      var st = v.stats || {}, shop = v.shop || "Your stand";
+      $("h").textContent = shop; $("lead").textContent = "Your tap stand, at a glance.";
+      $("live").hidden = false; $("dot").className = "dot" + (v.active ? "" : " off"); $("livet").textContent = (v.active ? "Live. " : "Switched off. ") + "tapping opens " + (v.destination || "");
+      var sb = $("stats"); while (sb.firstChild) sb.removeChild(sb.firstChild);
+      var pm = Number(st.prev_month) || 0, lm = Number(st.last_month) || 0;
+      sb.appendChild(stat(st.month || 0, "Taps in " + (st.month_name || "this month")));
+      var w = Number(st.week) || 0, pw = Number(st.prev_week) || 0; sb.appendChild(stat(w, "Taps in the last 7 days", pw ? pct(w, pw) : "", pw && w < pw));
+      sb.appendChild(stat(lm, "Taps in " + (st.last_month_name || "last month"), pm ? (lm >= pm ? "\u25B2 " : "\u25BC ") + Math.round(Math.abs(lm - pm) / pm * 100) + "% on the month before" : "", pm && lm < pm));
+      sb.appendChild(stat(st.total || 0, "Taps in total"));
+      var daily = st.daily || [], mxd = Math.max.apply(null, daily.concat([0]));
+      bars($("cd"), daily, daily.indexOf(mxd), function (i, n) { var d = new Date(Date.now() - (29 - i) * 864e5); return d.getDate() + " " + MONTHS[d.getMonth()] + ": " + n + " tap" + (n === 1 ? "" : "s"); });
+      $("dsub").textContent = daily.reduce(function (a, b) { return a + b; }, 0) + " taps. One bar per day.";
+      var wd = st.weekdays || [], hr = st.hours || [], tot = wd.reduce(function (a, b) { return a + b; }, 0), bd = wd.indexOf(Math.max.apply(null, wd)), bh = hr.indexOf(Math.max.apply(null, hr));
+      bars($("cw"), wd, tot >= 10 ? bd : -1, function (i, n) { return DL[i] + ": " + n; });
+      var aw = $("aw"); while (aw.firstChild) aw.removeChild(aw.firstChild); DN.forEach(function (d) { aw.appendChild(el("span", d)); });
+      bars($("ch"), hr, tot >= 10 ? bh : -1, function (i, n) { return hourName(i) + ": " + n; });
+      $("ins").textContent = tot >= 10 ? "Your busiest day is " + DL[bd] + ", and your busiest hour is around " + hourName(bh) + "." : "Not enough taps yet to spot a pattern. It shows up after about 10 taps.";
+      $("cur").textContent = v.destination || "";
+      var sc = (v.schedules || []).filter(function (s) { return s.active; }), sl = $("sched"); while (sl.firstChild) sl.removeChild(sl.firstChild);
+      sc.forEach(function (s) { var li = el("li", s.destination); li.appendChild(el("small", (s.label ? s.label + ": " : "") + when(s))); sl.appendChild(li); });
+      $("schedw").hidden = !sc.length;
+      var rl = $("reqs"); while (rl.firstChild) rl.removeChild(rl.firstChild);
+      (v.requests || []).forEach(function (r) {
+        var t = r.kind === "change" ? "Change link" : r.kind === "schedule" ? "Timed link" : "Request", li = el("li", t);
+        li.appendChild(el("span", r.status === "done" ? "Done" : "Waiting", "tag " + (r.status === "done" ? "done" : "open")));
+        var d = new Date(r.created_at); li.appendChild(el("small", (r.new_destination ? r.new_destination + " \u00B7 " : "") + d.getDate() + " " + MONTHS[d.getMonth()]));
+        rl.appendChild(li);
+      });
+    }
+    function load(keep) {
+      return rpc("stand_view", { p_path: P, p_token: T }).then(function (r) {
+        if (!r.ok) { say(/too many/i.test(JSON.stringify(r.j)) ? "Too many tries. Please wait ten minutes and try again." : "Something went wrong. Please try again in a minute."); return null; }
+        var v = r.j;
+        if (!v || !v.ok) { say("This link isn't valid. Please use the link in the latest email we sent you."); return null; }
+        if (!keep) say("");
+        if (!v.plan) { $("h").textContent = v.shop || "My stand"; $("lead").textContent = ""; $("nop").hidden = false; $("pro").hidden = true; return v; }
+        $("nop").hidden = true; $("pro").hidden = false; render(v); return v;
+      });
+    }
+    function sync() {
+      var k = $("kind").value; $("lw").hidden = k === "other";
+      $("dest").placeholder = k === "change" ? "https://" : "https://  (optional, if you know it)";
+      $("nl").textContent = k === "schedule" ? "When should it switch? For example: lunch menu 12 to 3 every day, evening menu after" : k === "other" ? "What do you need?" : "Anything we should know? (optional)";
+    }
+    if (!P || T.length < 20 || !S.supabaseUrl || !S.supabaseAnonKey) { say("This link isn't complete. Please use the link in the email we sent you."); return; }
+    $("kind").addEventListener("change", sync); sync();
+    $("rf").addEventListener("submit", function (e) {
+      e.preventDefault(); var k = $("kind").value, d = $("dest").value.trim(), n = $("note").value.trim(), b = $("send");
+      if (k === "change" && !/^https?:\/\/\S+$/i.test(d)) return say("Please add the new link. It should start with https://");
+      if (k !== "change" && d && !/^https?:\/\/\S+$/i.test(d)) return say("A link should start with https://");
+      if (k !== "change" && n.length < 3) return say("Please tell us what you'd like.");
+      b.disabled = true; b.textContent = "Sending\u2026"; say("");
+      rpc("stand_request", { p_path: P, p_token: T, p_kind: k, p_destination: d || null, p_note: n || null }).then(function (r) {
+        b.disabled = false; b.textContent = "Send request";
+        if (!r.ok) return say(/too many/i.test(JSON.stringify(r.j)) ? "Too many tries. Please wait ten minutes and try again." : "Something went wrong. Please try again in a minute.");
+        if (r.j === "ok") {
+          try { fetch(S.supabaseUrl + "/functions/v1/mail", { method: "POST", headers: { "Content-Type": "application/json", apikey: S.supabaseAnonKey, Authorization: "Bearer " + S.supabaseAnonKey }, body: JSON.stringify({ action: "stand_notify", path: P, token: T }) }).catch(function () {}); } catch (x) {}
+          $("rf").reset(); sync(); say("Thanks. We've got your request and we'll make the change for you.", true); return load(true);
+        }
+        say(r.j === "full" ? "You already have five requests waiting. We'll get through them, then you can send more." : r.j === "badlink" ? "Please check the link. It should start with https://" : r.j === "plan" ? "Your plan isn't active right now. Reply to our email and we'll sort it." : "This link isn't valid. Please use the link in the latest email we sent you.");
+      }).catch(function () { b.disabled = false; b.textContent = "Send request"; say("Couldn't connect. Please check your internet and try again."); });
+    });
+    load().catch(function () { say("Couldn't connect. Please check your internet and try again."); });
+  })();
+  </script>
+</body>
+</html>
