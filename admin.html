@@ -486,7 +486,13 @@
           <div class="stack">
             <div class="card"><h3>This sign-in</h3><dl class="kv" id="mekv"></dl>
               <p style="margin-top:.8rem"><button id="outAll">Sign out on every device</button></p><p class="note">Use this if a phone or laptop is lost. Other devices are signed out within about an hour, when their current login runs out.</p></div>
-            <div class="card"><h3>Shortcuts</h3><dl class="kv"><dt><code>/</code></dt><dd>Search orders</dd><dt><code>Esc</code></dt><dd>Back to the list</dd></dl></div>
+            <div class="card"><h3>Automatic emails</h3>
+              <label class="keep" style="margin-top:0"><input type="checkbox" id="setSummary"> <span>Send me a summary every morning (about 7:30) of orders that need something</span></label>
+              <label class="keep"><input type="checkbox" id="setRemind"> <span>Remind customers who haven't approved their proof (after 2 days) or paid (after 3 days). At most two reminders each.</span></label>
+              <p class="note" id="setMsg" style="margin:.6rem 0 0" role="status"></p>
+              <p class="note" style="margin:.3rem 0 0">Reminders use fixed wording and only go to the customer's own email. They are off until you switch them on.</p>
+            </div>
+            <div class="card"><h3>Shortcuts</h3><dl class="kv"><dt><code>Ctrl K</code></dt><dd>Search everything</dd><dt><code>/</code></dt><dd>Search orders</dd><dt><code>Esc</code></dt><dd>Back to the list</dd></dl></div>
           </div>
         </div>
       </section>
@@ -569,6 +575,7 @@
       var tabName = name === "detail" ? "orders" : name;
       Array.prototype.forEach.call(document.querySelectorAll("nav.tabs button"), function (b) { b.setAttribute("aria-selected", b.getAttribute("data-tab") === tabName); });
       window.scrollTo(0, 0);
+      if (name === "me") loadSettings();
       if (name === "home" || name === "orders") loadOrders(true); if (name === "home" || name === "links") loadLinks(true);
       if (name === "log") loadLog(); if (name === "me") renderMe(); if (name === "cust") { loadOrders(true); } if (name === "queue") { loadOrders(true); }
     }
@@ -580,7 +587,7 @@
         var prevO = orders; orders = rows || []; detectNew(prevO); updatedAt = new Date(); say("omsg", ""); say("hmsg", ""); renderOrders(); renderHome(); renderCust(); renderQueue();
       }).catch(function (e) { if (e.message !== "expired") { say("omsg", "Couldn't load orders: " + e.message, "err"); say("hmsg", "Couldn't load orders: " + e.message, "err"); } });
     }
-    var loadedOnce = false, muted = false; try { muted = localStorage.getItem("tapgild_mute") === "1"; } catch (e) {}
+    var pendingLinkOrder = null, loadedOnce = false, muted = false; try { muted = localStorage.getItem("tapgild_mute") === "1"; } catch (e) {}
     function beep() {
       if (muted) return; try { var A = window.AudioContext || window.webkitAudioContext; if (!A) return; var c = new A(), t = c.currentTime;
         [660, 880].forEach(function (fq, i) { var o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.value = fq; g.gain.setValueAtTime(0.0001, t + i * .16); g.gain.exponentialRampToValueAtTime(0.12, t + i * .16 + .02); g.gain.exponentialRampToValueAtTime(0.0001, t + i * .16 + .14); o.connect(g); g.connect(c.destination); o.start(t + i * .16); o.stop(t + i * .16 + .16); });
@@ -955,8 +962,8 @@
       if (!/^[a-z0-9-]{1,60}$/.test(path)) return say("rmsg", "The path can only use lowercase letters, numbers and dashes.", "err");
       if (!/^https?:\/\//i.test(dest)) return say("rmsg", "The link must start with http:// or https://", "err");
       say("rmsg", "Saving…");
-      api("redirects?on_conflict=path", { method: "POST", prefer: "resolution=merge-duplicates,return=representation", body: { path: path, destination: dest, client_name: $("rn").value.trim() || null } }).then(function () {
-        $("rf").reset(); previewLink(); say("rmsg", ""); toast("Saved /" + path, "ok"); return loadLinks(true);
+      api("redirects?on_conflict=path", { method: "POST", prefer: "resolution=merge-duplicates,return=representation", body: (function () { var b = { path: path, destination: dest, client_name: $("rn").value.trim() || null }; if (pendingLinkOrder) { b.order_number = pendingLinkOrder.number; b.active = pendingLinkOrder.status === "shipped"; } return b; })() }).then(function () {
+        pendingLinkOrder = null; $("rf").reset(); previewLink(); say("rmsg", ""); toast("Saved /" + path, "ok"); return loadLinks(true);
       }).catch(function (er) { if (er.message !== "expired") say("rmsg", "Couldn't save: " + er.message, "err"); });
     }
 
@@ -1060,8 +1067,8 @@
     });
     $("dmklink").addEventListener("click", function () {
       var d = D(current), slug = String(d.shop || d.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
-      go("links"); $("rp").value = slug; $("rn").value = d.shop || d.name || ""; $("rd").value = /^https?:\/\//i.test(d.link || "") ? d.link : ""; previewLink();
-      toast("Check the details and press Save to create the link.", "ok"); $("rd").focus();
+      pendingLinkOrder = { number: current.number, status: current.status }; go("links"); $("rp").value = slug; $("rn").value = d.shop || d.name || ""; $("rd").value = /^https?:\/\//i.test(d.link || "") ? d.link : ""; previewLink();
+      toast("Check the details and press Save. It switches on by itself when you mark this order shipped.", "ok"); $("rd").focus();
     });
     $("dsave").addEventListener("click", saveNote); Array.prototype.forEach.call(document.querySelectorAll("#dtabs button"), function (b) { b.addEventListener("click", function () { dtabShow(b.getAttribute("data-dt")); }); }); $("pfile").addEventListener("change", previewProof); $("psend").addEventListener("click", sendProof); $("dsendnow").addEventListener("click", sendNow); $("dtpl").addEventListener("change", setTemplate);
     $("dcopyaddr").addEventListener("click", function () { copy((D(current).name ? D(current).name + "\n" : "") + addr(current), "Address copied"); });
@@ -1077,7 +1084,7 @@
       var url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)], { type: "image/svg+xml" })), a = document.createElement("a");
       a.href = url; a.download = (current.number || "sticker") + ".svg"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
     });
-    $("rf").addEventListener("submit", saveLink); $("rclear").addEventListener("click", function () { $("rf").reset(); previewLink(); }); $("rp").addEventListener("input", previewLink); $("rd").addEventListener("input", previewLink); $("lsearch").addEventListener("input", renderLinks);
+    $("rf").addEventListener("submit", saveLink); $("rclear").addEventListener("click", function () { pendingLinkOrder = null; $("rf").reset(); previewLink(); }); $("rp").addEventListener("input", previewLink); $("rd").addEventListener("input", previewLink); $("lsearch").addEventListener("input", renderLinks);
     $("pf").addEventListener("submit", changePw);
     $("csearch").addEventListener("input", renderCust); $("qw").addEventListener("input", function () { qsum(queueRows); }); $("qprint").addEventListener("click", printQueue); $("qdone").addEventListener("click", queueDone);
     Array.prototype.forEach.call(document.querySelectorAll("#range button"), function (b) { b.addEventListener("click", function () { days = +b.getAttribute("data-d"); Array.prototype.forEach.call(document.querySelectorAll("#range button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); renderHome(); }); });
@@ -1085,6 +1092,20 @@
     function applyTheme() { document.documentElement.classList.toggle("light", light); $("theme").textContent = light ? "Dark" : "Light"; var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#ffffff" : "#0b0b0b"; }
     var ICONS = { home: "M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10", orders: "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6", links: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1", cust: "M16 20v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM20 20v-2a3.5 3.5 0 0 0-2.5-3.3M15.5 3.3a3.5 3.5 0 0 1 0 6.7", queue: "M7 8V3h10v5M5 8h14a2 2 0 0 1 2 2v6h-4v4H7v-4H3v-6a2 2 0 0 1 2-2zM7 14h10", log: "M3 12h4l3-8 4 16 3-8h4", me: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.3.9a7 7 0 0 0-1.7-1L14.5 3h-5l-.4 3a7 7 0 0 0-1.7 1l-2.3-.9-2 3.4 2 1.5a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 1.7 1l.4 3h5l.4-3a7 7 0 0 0 1.7-1l2.3.9 2-3.4-2-1.5c.1-.3.1-.7.1-1z" };
     Array.prototype.forEach.call(document.querySelectorAll("nav.tabs button"), function (b) { var d = ICONS[b.getAttribute("data-tab")]; if (!d) return; var ns = "http://www.w3.org/2000/svg", sv = document.createElementNS(ns, "svg"), p = document.createElementNS(ns, "path"); sv.setAttribute("viewBox", "0 0 24 24"); sv.setAttribute("class", "ic"); sv.setAttribute("aria-hidden", "true"); sv.setAttribute("fill", "none"); sv.setAttribute("stroke", "currentColor"); sv.setAttribute("stroke-width", "1.8"); sv.setAttribute("stroke-linecap", "round"); sv.setAttribute("stroke-linejoin", "round"); p.setAttribute("d", d); sv.appendChild(p); b.insertBefore(sv, b.firstChild); });
+    function loadSettings() {
+      api("app_settings?select=key,value").then(function (rows) {
+        var m = {}; (rows || []).forEach(function (r) { m[r.key] = r.value; });
+        $("setSummary").checked = m.daily_summary === "on"; $("setRemind").checked = m.customer_reminders === "on"; say("setMsg", "");
+      }).catch(function (e) { if (e.message !== "expired") say("setMsg", "Couldn't load these settings.", "err"); });
+    }
+    function saveSetting(key, box) {
+      var on = box.checked; say("setMsg", "Saving…");
+      api("app_settings?key=eq." + key, { method: "PATCH", body: { value: on ? "on" : "off" } }).then(function (rows) {
+        if (!rows || !rows.length) throw new Error("Nothing was saved."); say("setMsg", ""); toast(on ? "Switched on" : "Switched off", "ok");
+      }).catch(function (e) { box.checked = !on; if (e.message !== "expired") say("setMsg", "Couldn't save: " + e.message, "err"); });
+    }
+    $("setSummary").addEventListener("change", function () { saveSetting("daily_summary", this); });
+    $("setRemind").addEventListener("change", function () { if (this.checked && !window.confirm("Switch on automatic reminders to customers?")) { this.checked = false; return; } saveSetting("customer_reminders", this); });
     $("vList").addEventListener("click", function () { boardMode = false; try { localStorage.setItem("tapgild_board", "0"); } catch (e) {} applyViewMode(); renderOrders(); });
     $("vBoard").addEventListener("click", function () { boardMode = true; try { localStorage.setItem("tapgild_board", "1"); } catch (e) {} applyViewMode(); renderOrders(); });
     applyViewMode();
