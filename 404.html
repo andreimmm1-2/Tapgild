@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0b0b">
+  <title>Tapgild</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #0b0b0b; color: #F4F1EA;
+           font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center; padding: 1.5rem; }
+    h1 { font-size: 1.4rem; margin: 0 0 0.6rem; }
+    p { color: #A3A097; line-height: 1.6; margin: 0.4rem 0; }
+    a { color: #E8B94A; }
+  .lg { width: 1.55em; height: 1.55em; vertical-align: -.36em; margin-right: .45em; flex: none; }
+</style>
+</head>
+<body>
+  <main id="msg"><p>Connecting you&hellip;</p></main>
+  <!-- Absolute path on purpose: this page is served for any address that doesn't exist, e.g. /cornerbarbers -->
+  <script src="/config.js"></script>
+  <script>
+    (function () {
+      var cfg = window.SITE || {}, msg = document.getElementById("msg");
+
+      function fail() {
+        msg.textContent = "";
+        var h = document.createElement("h1"), p = document.createElement("p");
+        h.textContent = "This link isn't active"; p.textContent = "Sorry about that.";
+        msg.appendChild(h); msg.appendChild(p);
+        if (cfg.orderEmail) {
+          var q = document.createElement("p"), a = document.createElement("a");
+          a.href = "mailto:" + cfg.orderEmail; a.textContent = cfg.orderEmail;
+          q.appendChild(document.createTextNode("Contact ")); q.appendChild(a); msg.appendChild(q);
+        }
+      }
+
+      /* first path segment only, lower case, letters/numbers/hyphens */
+      var path = location.pathname.replace(/^\/+|\/+$/g, "").split("/")[0].toLowerCase();
+      if (!path || !/^[a-z0-9-]{1,60}$/.test(path) || !cfg.supabaseUrl || !cfg.supabaseAnonKey) return fail();
+
+      var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 6000);
+      fetch(cfg.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/rpc/resolve_redirect", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "apikey": cfg.supabaseAnonKey, "Authorization": "Bearer " + cfg.supabaseAnonKey },
+        body: JSON.stringify({ p_path: path }),
+        signal: ctl.signal
+      })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (dest) {
+          clearTimeout(timer);
+          /* only ever send people to http(s) addresses */
+          if (typeof dest === "string" && /^https?:\/\//i.test(dest)) location.replace(dest); else fail();
+        })
+        .catch(function () { clearTimeout(timer); fail(); });
+    })();
+  </script>
+</body>
+</html>

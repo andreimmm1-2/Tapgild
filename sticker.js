@@ -1,0 +1,106 @@
+/* Draws the sticker as an SVG from a small "design" object.
+   Used by the order page (live preview + confirmation) and the admin page (what to print).
+   Text is only ever set with textContent and colours are checked, so a design can't inject anything. */
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var HEX = /^#[0-9a-fA-F]{6}$/;
+
+  var PRESETS = {
+    "Black and gold": { bg: "#0b0b0b", accent: "#E8B94A", text: "#F4F1EA" },
+    "Marble":         { bg: "#f3f0ea", accent: "#b8913a", text: "#1b1a17" },
+    "Red":            { bg: "#b81818", accent: "#f2b134", text: "#fff6e8" },
+    "Navy":           { bg: "#0f1d33", accent: "#c3cad3", text: "#f4f7fb" }
+  };
+  var FONTS = {
+    bold:    { label: "Bold",    family: "'Bricolage Grotesque','Arial Black',system-ui,sans-serif", weight: 800, w: 0.58, k: 1 },
+    classic: { label: "Classic", family: "'Instrument Serif',Georgia,'Times New Roman',serif",        weight: 400, w: 0.46, k: 1.18 },
+    mono:    { label: "Mono",    family: "'JetBrains Mono',Consolas,'Courier New',monospace",         weight: 500, w: 0.62, k: 0.9 }
+  };
+  var BORDERS = ["none", "thin", "double", "bold"];
+  var ICONS = ["phone", "ripple", "none"];
+  var CORNERS = ["round", "square"];
+
+  function defaults() {
+    var p = PRESETS["Black and gold"];
+    return { preset: "Black and gold", bg: p.bg, accent: p.accent, text: p.text, font: "bold", border: "thin", corners: "round",
+             icon: "phone", headline: "", sub: "Follow · Menu · Reviews", cta: "Tap your phone here" };
+  }
+  function clean(d) {
+    var o = defaults(); d = d || {};
+    ["bg", "accent", "text"].forEach(function (k) { if (HEX.test(d[k] || "")) o[k] = d[k]; });
+    if (FONTS[d.font]) o.font = d.font;
+    if (BORDERS.indexOf(d.border) > -1) o.border = d.border;
+    if (ICONS.indexOf(d.icon) > -1) o.icon = d.icon;
+    if (CORNERS.indexOf(d.corners) > -1) o.corners = d.corners;
+    if (PRESETS[d.preset]) o.preset = d.preset;
+    o.headline = String(d.headline == null ? "" : d.headline).slice(0, 28);
+    o.sub = String(d.sub == null ? o.sub : d.sub).slice(0, 40);
+    o.cta = String(d.cta == null ? o.cta : d.cta).slice(0, 28);
+    return o;
+  }
+
+  function mk(tag, attrs, text) {
+    var e = document.createElementNS(NS, tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function split(s, max) {               // one line, or two lines split near the middle
+    if (s.length <= max) return [s];
+    var mid = Math.round(s.length / 2), best = -1, i;
+    for (i = 0; i < s.length; i++) if (s[i] === " " && (best < 0 || Math.abs(i - mid) < Math.abs(best - mid))) best = i;
+    return best < 0 ? [s] : [s.slice(0, best), s.slice(best + 1)];
+  }
+
+  function render(design) {
+    var d = clean(design), F = FONTS[d.font], svg = mk("svg", { viewBox: "0 0 300 360", role: "img", "aria-label": "Sticker preview" });
+    var hasIcon = d.icon !== "none", r = d.corners === "round" ? 22 : 0;
+    svg.appendChild(mk("rect", { "data-part": "bg", x: 0, y: 0, width: 300, height: 360, rx: r, fill: d.bg }));
+    if (d.border === "thin") svg.appendChild(mk("rect", { x: 10, y: 10, width: 280, height: 340, rx: Math.max(0, r - 8), fill: "none", stroke: d.accent, "stroke-width": 1.6 }));
+    if (d.border === "double") {
+      svg.appendChild(mk("rect", { x: 9, y: 9, width: 282, height: 342, rx: Math.max(0, r - 7), fill: "none", stroke: d.accent, "stroke-width": 2.4 }));
+      svg.appendChild(mk("rect", { x: 16, y: 16, width: 268, height: 328, rx: Math.max(0, r - 13), fill: "none", stroke: d.accent, "stroke-width": 0.9 }));
+    }
+    if (d.border === "bold") svg.appendChild(mk("rect", { x: 12, y: 12, width: 276, height: 336, rx: Math.max(0, r - 9), fill: "none", stroke: d.accent, "stroke-width": 6 }));
+
+    var shift = hasIcon ? 0 : -34;
+    if (d.icon === "phone") {
+      var g = mk("g", { "data-part": "icon" });
+      g.appendChild(mk("rect", { x: 128, y: 40, width: 44, height: 74, rx: 9, fill: "none", stroke: d.accent, "stroke-width": 3 }));
+      g.appendChild(mk("line", { x1: 142, y1: 49, x2: 158, y2: 49, stroke: d.accent, "stroke-width": 2.5, "stroke-linecap": "round" }));
+      g.appendChild(mk("circle", { cx: 150, cy: 84, r: 4.5, fill: d.accent }));
+      g.appendChild(mk("circle", { cx: 150, cy: 84, r: 12, fill: "none", stroke: d.accent, "stroke-width": 1.6, opacity: 0.7 }));
+      g.appendChild(mk("circle", { cx: 150, cy: 84, r: 19, fill: "none", stroke: d.accent, "stroke-width": 1.2, opacity: 0.4 }));
+      svg.appendChild(g);
+    } else if (d.icon === "ripple") {
+      var g2 = mk("g", { "data-part": "icon" });
+      g2.appendChild(mk("circle", { cx: 150, cy: 78, r: 7, fill: d.accent }));
+      [16, 26, 36].forEach(function (rr, i) { g2.appendChild(mk("circle", { cx: 150, cy: 78, r: rr, fill: "none", stroke: d.accent, "stroke-width": 2 - i * 0.4, opacity: 0.85 - i * 0.25 })); });
+      svg.appendChild(g2);
+    }
+
+    var text = d.headline || "Your shop name", lines = split(text, 14), longest = Math.max.apply(null, lines.map(function (l) { return l.length; }));
+    var size = Math.max(16, Math.min(50 * F.k, 236 / (longest * F.w)));
+    var cy = 196 + shift - (lines.length - 1) * size * 0.5;
+    var h = mk("text", { "data-part": "headline", x: 150, "text-anchor": "middle", fill: d.text, "font-family": F.family, "font-weight": F.weight, "font-size": size.toFixed(1) });
+    lines.forEach(function (l, i) { var t = mk("tspan", { x: 150, y: (cy + i * size * 1.05).toFixed(1) }, l); h.appendChild(t); });
+    svg.appendChild(h);
+    var ruleY = cy + (lines.length - 1) * size * 1.05 + 22;
+    svg.appendChild(mk("line", { x1: 126, y1: ruleY, x2: 174, y2: ruleY, stroke: d.accent, "stroke-width": 2, "stroke-linecap": "round" }));
+    if (d.sub) svg.appendChild(mk("text", { "data-part": "sub", x: 150, y: (ruleY + 28).toFixed(1), "text-anchor": "middle", fill: d.text, opacity: 0.85, "font-family": FONTS.mono.family, "font-size": Math.min(13, 250 / (d.sub.length * 0.62)).toFixed(1) }, d.sub));
+    if (d.cta) {
+      var s = Math.min(13, 200 / (d.cta.length * 0.6)), w = Math.min(250, d.cta.length * s * 0.64 + 34);
+      svg.appendChild(mk("rect", { "data-part": "cta", x: (150 - w / 2).toFixed(1), y: 296, width: w.toFixed(1), height: 32, rx: 16, fill: d.accent }));
+      svg.appendChild(mk("text", { "data-part": "cta", x: 150, y: 316, "text-anchor": "middle", fill: d.bg, "font-family": FONTS.bold.family, "font-weight": 800, "font-size": s.toFixed(1) }, d.cta));
+    }
+    return svg;
+  }
+
+  function lum(hex) {
+    var c = [1, 3, 5].map(function (i) { var v = parseInt(hex.substr(i, 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function contrast(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+
+  window.StickerArt = { render: render, clean: clean, defaults: defaults, presets: PRESETS, fonts: FONTS, borders: BORDERS, icons: ICONS, corners: CORNERS, contrast: contrast, HEX: HEX };
+})();

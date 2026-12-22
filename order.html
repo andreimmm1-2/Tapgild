@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order yours — Tapgild</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect x=%221%22 y=%221%22 width=%2262%22 height=%2262%22 rx=%2215%22 fill=%22%23111%22 stroke=%22%23E8B94A%22 stroke-width=%222%22/%3E%3Cpath d=%22M19 21h26M32 21v26%22 stroke=%22%23E8B94A%22 stroke-width=%226.5%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3Cpath d=%22M22 13.5a14 14 0 0 1 20 0%22 stroke=%22%23E8B94A%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 fill=%22none%22 opacity=%22.8%22/%3E%3C/svg%3E">
+  <meta name="description" content="Order your custom Tapgild tap stand in three steps: choose your pack, design your sticker, then confirm.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --display: "Bricolage Grotesque", "Arial Black", "Segoe UI Variable Display", system-ui, sans-serif;
+      --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+      --mono: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+      --black: #0b0b0b; --ink: #F4F1EA; --muted: #A3A097; --accent: #E8B94A;
+      --line: rgba(244, 241, 234, 0.14); --pad: clamp(1.25rem, 4.5vw, 4rem); --hdr: 3.9rem;
+    }
+    html { color-scheme: dark; background: var(--black); }
+    body { min-height: 100vh; font-family: var(--serif); font-size: 1.15rem; line-height: 1.4; color: var(--ink); -webkit-font-smoothing: antialiased;
+      background: radial-gradient(60rem 34rem at 90% -5%, rgba(232,185,74,.14), transparent 70%), radial-gradient(44rem 30rem at -10% 40%, rgba(120,150,255,.06), transparent 70%), var(--black); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    a { color: inherit; } [hidden] { display: none !important; }
+    .skip { position: absolute; left: 1rem; top: -4rem; z-index: 60; background: var(--accent); color: #0b0b0b; padding: .6rem 1rem; border-radius: .5rem; font-family: var(--display); font-weight: 700; text-decoration: none; } .skip:focus { top: .75rem; }
+
+    /* ---------- header with progress ---------- */
+    .bar { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; height: var(--hdr); padding: 0 var(--pad); background: rgba(11,11,11,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .wm { font-family: var(--display); font-weight: 800; font-size: 1.3rem; letter-spacing: -.03em; text-decoration: none; justify-self: start; }
+    .back { justify-self: end; font-family: var(--mono); font-size: .82rem; color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: .4rem .9rem; } .back:hover { color: var(--ink); border-color: var(--accent); }
+    .prog { display: flex; align-items: center; gap: .35rem; list-style: none; }
+    .prog li { display: flex; align-items: center; gap: .35rem; }
+    .prog li + li::before { content: ""; width: clamp(1rem, 3vw, 2.6rem); height: 2px; background: var(--line); transition: background .4s; }
+    .prog li.ok + li::before, .prog li.on + li::before { background: var(--accent); }
+    .prog button { font-family: var(--display); font-weight: 700; font-size: .86rem; display: inline-flex; align-items: center; gap: .5rem; color: var(--muted); background: transparent; border: 1.5px solid var(--line); border-radius: 999px; padding: .3rem .85rem .3rem .35rem; cursor: default; transition: all .3s; }
+    .prog button i { font-style: normal; display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: rgba(255,255,255,.08); font-family: var(--mono); font-size: .75rem; }
+    .prog .on button { color: var(--black); background: var(--ink); border-color: var(--ink); } .prog .on button i { background: var(--accent); }
+    .prog .ok button { color: var(--ink); border-color: var(--accent); cursor: pointer; } .prog .ok button i { background: var(--accent); color: #0b0b0b; }
+    @media (max-width: 760px) { .bar { grid-template-columns: auto 1fr auto; gap: .5rem; } .prog button span { display: none; } .prog button { padding: .25rem; } .prog .on button span { display: inline; padding-right: .5rem; } .back { padding: .35rem .7rem; } }
+    @media (max-width: 430px) { .prog .on button span { display: none; } .prog .on button { padding: .25rem; } .wm { font-size: 1.1rem; } }
+
+    .pg { display: none; } body[data-step="1"] #p1, body[data-step="2"] #p2, body[data-step="3"] #p3, body[data-step="4"] #done { display: block; }
+    h1 { font-family: var(--display); font-weight: 800; letter-spacing: -.05em; line-height: .95; font-size: clamp(2.4rem, 5vw, 4.4rem); }
+    .lead { margin-top: .8rem; color: var(--muted); font-size: 1.3rem; max-width: 38rem; }
+
+    /* ---------- shared form bits ---------- */
+    .wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr); gap: clamp(1.5rem, 4vw, 4rem); padding: clamp(2rem, 5vw, 3.5rem) var(--pad) 5rem; max-width: 84rem; margin: 0 auto; align-items: start; }
+    fieldset { border: 0; margin-top: 2.25rem; display: grid; gap: 1rem; }
+    legend { font-family: var(--display); font-weight: 800; letter-spacing: -.03em; font-size: 1.5rem; margin-bottom: .9rem; width: 100%; border-bottom: 1px solid var(--line); padding-bottom: .6rem; }
+    legend small { font-family: var(--mono); font-weight: 400; font-size: .72rem; color: var(--muted); letter-spacing: 0; margin-left: .6rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .fld { display: grid; gap: .4rem; align-content: start; }
+    .fld > span { font-family: var(--mono); font-size: .78rem; color: var(--muted); } .fld > span i { color: #ff9aa6; font-style: normal; }
+    input[type=text], input[type=email], input[type=tel], select, textarea { font: inherit; font-size: 1.05rem; color: var(--ink); background: #121212; border: 1.5px solid var(--line); border-radius: 12px; padding: .75rem .9rem; width: 100%; transition: border-color .2s, box-shadow .2s; }
+    textarea { resize: vertical; min-height: 5rem; }
+    select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 1.2rem) 55%, calc(100% - .85rem) 55%; background-size: .4rem .4rem; background-repeat: no-repeat; padding-right: 2.4rem; }
+    input:focus, select:focus, textarea:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(232,185,74,.12); }
+    .fld.bad input, .fld.bad select, .fld.bad textarea, .chk.bad span, .paychoice.bad { border-color: #ff7a8a; }
+    .err { display: none; font-family: var(--mono); font-size: .74rem; color: #ff9aa6; } .fld.bad .err, .bad > .err { display: block; }
+    .chk { display: flex; gap: .7rem; align-items: flex-start; cursor: pointer; } .chk input { margin-top: .35rem; width: 1.1rem; height: 1.1rem; accent-color: var(--accent); flex: none; } .chk span { line-height: 1.3; border-radius: 6px; }
+    .lk { background: none; border: 0; font: inherit; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .go { display: inline-flex; align-items: center; gap: .6rem; margin-top: 2rem; border: 0; cursor: pointer; font-family: var(--display); font-weight: 700; font-size: 1.05rem; background: var(--accent); color: #0b0b0b; padding: 1rem 1.8rem; border-radius: 999px; text-decoration: none; transition: transform .2s, background .2s, box-shadow .2s; box-shadow: 0 10px 30px -12px rgba(232,185,74,.7); }
+    .go:hover { transform: translateY(-2px); background: #f5cb66; } .go[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
+    .ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); } .ghost:hover { background: rgba(255,255,255,.06); }
+    .formerr { margin-top: 1rem; font-family: var(--mono); font-size: .82rem; color: #ff9aa6; min-height: 1.2rem; }
+
+    /* ---------- step 1: pack cards ---------- */
+    .packs { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+    .packs label { cursor: pointer; position: relative; display: block; } .packs input { position: absolute; opacity: 0; }
+    .pack { position: relative; display: grid; gap: .4rem; height: 100%; border: 1.5px solid var(--line); border-radius: 22px; padding: 1.2rem 1.3rem 1.3rem; background: rgba(255,255,255,.02); font-family: var(--display); transition: border-color .25s, background .25s, transform .25s, box-shadow .25s; overflow: hidden; }
+    .pack:hover { transform: translateY(-3px); border-color: rgba(244,241,234,.35); }
+    .packs input:checked + .pack { border-color: var(--accent); background: linear-gradient(180deg, rgba(232,185,74,.16), rgba(232,185,74,.04)); box-shadow: 0 20px 50px -25px rgba(232,185,74,.6); }
+    .packs input:focus-visible + .pack { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .pack svg { width: 100%; height: 6.2rem; display: block; margin-bottom: .3rem; }
+    .pack b { font-size: 1.25rem; letter-spacing: -.03em; } .pack .pr { font-size: 2rem; font-weight: 800; letter-spacing: -.05em; line-height: 1; } .pack .pr small { font-family: var(--mono); font-size: .72rem; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+    .pack p { font-family: var(--serif); font-size: 1rem; color: var(--muted); line-height: 1.3; }
+    .tag { position: absolute; top: .9rem; right: .9rem; font-family: var(--mono); font-size: .68rem; color: #0b0b0b; background: var(--accent); border-radius: 999px; padding: .15rem .6rem; }
+    .qty { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; } .qty button { width: 2.8rem; height: 2.8rem; background: transparent; border: 0; color: var(--ink); font-size: 1.4rem; cursor: pointer; } .qty button:hover { background: rgba(255,255,255,.08); } .qty output { min-width: 2.6rem; text-align: center; font-family: var(--mono); font-size: 1.1rem; }
+    .toggle { display: flex; gap: 1rem; align-items: center; border: 1.5px solid var(--line); border-radius: 18px; padding: 1rem 1.2rem; cursor: pointer; transition: border-color .25s, background .25s; } .toggle:has(input:checked) { border-color: var(--accent); background: rgba(232,185,74,.1); }
+    .toggle input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); flex: none; } .toggle b { font-family: var(--display); } .toggle small { display: block; font-family: var(--mono); font-size: .74rem; color: var(--muted); }
+
+    .sum { position: sticky; top: calc(var(--hdr) + 1.3rem); border: 1px solid var(--line); border-radius: 26px; padding: 1.5rem; background: linear-gradient(180deg, rgba(232,185,74,.11), rgba(255,255,255,.02) 60%); }
+    .sum h2, .card h2 { font-family: var(--display); font-weight: 800; letter-spacing: -.04em; font-size: 1.5rem; }
+    .sum dl { margin-top: 1rem; display: grid; gap: .6rem; } .sum dl div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: .6rem; }
+    .sum dt { color: var(--muted); } .sum dd { text-align: right; font-family: var(--mono); font-size: .9rem; }
+    .tot { display: flex; justify-content: space-between; align-items: baseline; margin-top: 1.1rem; font-family: var(--display); font-weight: 800; letter-spacing: -.04em; } .tot b { font-size: 2.6rem; line-height: 1; }
+    .sum p { margin-top: .8rem; color: var(--muted); font-size: 1.05rem; }
+    .sumstk { max-width: 8rem; margin: 1rem auto 0; } .sumstk svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 10px 14px rgba(0,0,0,.5)); }
+
+    /* ---------- step 2: the studio (full page) ---------- */
+    body[data-step="2"] { overflow: hidden; }
+    .dz { height: calc(100vh - var(--hdr)); height: calc(100dvh - var(--hdr)); display: grid; grid-template-columns: minmax(19rem, 26rem) minmax(0, 1fr); }
+    .panel { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); background: rgba(14,14,14,.9); }
+    .ptabs { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+    .ptabs button { font-family: var(--display); font-weight: 700; font-size: .9rem; color: var(--muted); background: transparent; border: 0; border-bottom: 3px solid transparent; padding: .95rem .3rem .8rem; cursor: pointer; transition: color .2s, border-color .2s; }
+    .ptabs button:hover { color: var(--ink); } .ptabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+    .pbody { flex: 1; overflow-y: auto; padding: 1.2rem 1.3rem 2rem; display: grid; gap: 1.15rem; align-content: start; scrollbar-width: thin; }
+    .pbody h3 { font-family: var(--display); font-size: 1.15rem; letter-spacing: -.03em; }
+    .pbody .fld > span, .lbl { font-family: var(--mono); font-size: .76rem; color: var(--muted); display: block; }
+    .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr)); gap: .7rem; }
+    .thumb { border: 1.5px solid var(--line); border-radius: 14px; padding: .45rem; background: #111; cursor: pointer; transition: transform .2s, border-color .2s; text-align: center; font-family: var(--mono); font-size: .66rem; color: var(--muted); }
+    .thumb:hover { transform: translateY(-3px) rotate(-1deg); border-color: rgba(244,241,234,.4); } .thumb[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); }
+    .thumb svg { display: block; width: 100%; height: auto; margin-bottom: .3rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .chips button { font-family: var(--display); font-weight: 700; font-size: .88rem; color: var(--ink); background: transparent; border: 1.5px solid var(--line); border-radius: 999px; padding: .45rem .85rem; cursor: pointer; transition: border-color .2s, background .2s, transform .15s; }
+    .chips button:hover { border-color: rgba(244,241,234,.4); transform: translateY(-1px); } .chips button[aria-pressed="true"] { border-color: var(--accent); background: rgba(232,185,74,.13); }
+    .pal { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; } .pal .sw { display: contents; }
+    .pal button { width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 2px solid rgba(255,255,255,.22); cursor: pointer; padding: 0; transition: transform .15s; } .pal button:hover { transform: scale(1.15); }
+    .pal button[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 2px; border-color: #0b0b0b; }
+    .pal input[type=color] { width: 2.6rem; height: 2.1rem; padding: 0; border: 1.5px solid var(--line); border-radius: 8px; background: none; cursor: pointer; } .pal small { font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+    .meter { height: .5rem; border-radius: 999px; background: #1c1c1c; overflow: hidden; } .meter i { display: block; height: 100%; width: 0; background: #ff7a8a; transition: width .4s, background .4s; }
+    .hint { font-family: var(--mono); font-size: .74rem; color: var(--muted); line-height: 1.45; } .hint.warn { color: #ffcf7a; }
+    .cnt { float: right; font-family: var(--mono); }
+    .mini { font-family: var(--mono); font-size: .8rem; color: var(--ink); background: transparent; border: 1.5px solid var(--line); border-radius: 999px; padding: .45rem .9rem; cursor: pointer; transition: border-color .2s, opacity .2s; } .mini:hover:not(:disabled) { border-color: var(--accent); } .mini:disabled { opacity: .35; cursor: default; }
+
+    .stagewrap { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-width: 0; min-height: 0; }
+    .stbar { display: flex; align-items: center; gap: 1rem; padding: .9rem 1.3rem; z-index: 2; flex-wrap: wrap; }
+    .views { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; padding: .2rem; background: rgba(0,0,0,.35); backdrop-filter: blur(8px); }
+    .views button { font-family: var(--display); font-weight: 700; font-size: .86rem; color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: .4rem 1rem; cursor: pointer; transition: all .2s; } .views button[aria-pressed="true"] { background: var(--accent); color: #0b0b0b; }
+    .urlpill { margin-left: auto; font-family: var(--mono); font-size: .8rem; border: 1px solid var(--line); border-radius: 999px; padding: .4rem .9rem; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .urlpill b { color: var(--accent); font-weight: 500; }
+    .stage { position: relative; min-height: 0; display: grid; place-items: center; overflow: hidden; perspective: 1200px; cursor: grab;
+      background: radial-gradient(38rem 30rem at 50% 42%, rgba(232,185,74,.2), transparent 70%), radial-gradient(60rem 20rem at 50% 108%, rgba(255,255,255,.08), transparent 70%), linear-gradient(180deg, #131313, #090909); }
+    .stage::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 3rem 3rem; -webkit-mask-image: radial-gradient(closest-side at 50% 50%, #000, transparent); mask-image: radial-gradient(closest-side at 50% 50%, #000, transparent); pointer-events: none; }
+    .stage.drag { cursor: grabbing; }
+    #scene { position: relative; display: grid; place-items: center; width: 100%; height: 100%; padding: 1rem; }
+    .tilt { position: relative; height: min(100%, 38rem); aspect-ratio: 5 / 6; max-width: 90%; transform-style: preserve-3d; transition: transform .25s ease-out; will-change: transform; }
+    .tilt.live { transition: none; }
+    .tilt svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 40px 50px rgba(0,0,0,.75)); }
+    .tilt svg text, .tilt svg rect[data-part="cta"], .tilt svg g[data-part] { cursor: pointer; }
+    .glare { position: absolute; inset: 0; border-radius: 22px; pointer-events: none; mix-blend-mode: soft-light; opacity: 0; transition: opacity .3s; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgba(255,255,255,.95), transparent 55%); }
+    .tilt.live .glare { opacity: .55; }
+    .floor { position: absolute; left: 50%; bottom: 7%; width: min(26rem, 60%); height: 2.2rem; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(0,0,0,.7), transparent); filter: blur(4px); pointer-events: none; }
+    .standsvg { width: min(100%, 44rem); height: auto; max-height: 100%; } .standsvg text { font-family: var(--mono); }
+    .tapdemo { position: relative; height: min(88%, 34rem); aspect-ratio: 5 / 6; max-width: 80%; }
+    .tapdemo .tstk svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 30px 40px rgba(0,0,0,.7)); }
+    .phone { position: absolute; right: -34%; bottom: -10%; width: 44%; aspect-ratio: 9 / 18; border-radius: 2rem; border: 4px solid #2a2a2a; background: #050505; box-shadow: 0 30px 50px -10px rgba(0,0,0,.8), inset 0 0 0 1px #444; transform: rotate(10deg); overflow: hidden; z-index: 3; }
+    .phone::before { content: ""; position: absolute; top: .55rem; left: 50%; width: 28%; height: .45rem; background: #111; border-radius: 99px; transform: translateX(-50%); z-index: 2; }
+    .scr { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: .3rem; padding: 1rem .6rem; text-align: center; background: linear-gradient(160deg, #191919, #0a0a0a); font-family: var(--mono); font-size: .62rem; color: var(--muted); opacity: .35; transition: opacity .4s .9s; }
+    .scr b { font-family: var(--display); font-size: 1rem; color: var(--ink); letter-spacing: -.03em; overflow-wrap: anywhere; } .scr em { font-style: normal; color: var(--accent); overflow-wrap: anywhere; }
+    .scr .bt { margin-top: .5rem; background: var(--accent); color: #0b0b0b; border-radius: 99px; padding: .25rem .8rem; font-family: var(--display); font-weight: 800; font-size: .66rem; }
+    .rip { position: absolute; left: 50%; top: 23%; width: 4rem; height: 4rem; margin: -2rem 0 0 -2rem; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; pointer-events: none; }
+    .tapdemo.run .phone { animation: approach 2.8s cubic-bezier(.5,0,.2,1) both; }
+    .tapdemo.run .rip { animation: ripple 1s 1.05s ease-out 3 both; }
+    .tapdemo.run .scr { opacity: 1; }
+    @keyframes approach { 0% { transform: translate(0,0) rotate(10deg); } 40% { transform: translate(-96%,-110%) rotate(-4deg); } 62% { transform: translate(-96%,-110%) rotate(-4deg); } 100% { transform: translate(-30%,-8%) rotate(4deg) scale(1.08); } }
+    @keyframes ripple { 0% { transform: scale(.3); opacity: .9; } 100% { transform: scale(3.6); opacity: 0; } }
+    .tapbtn { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 4; }
+    .dock { display: flex; align-items: center; gap: .5rem; padding: .85rem 1.3rem; border-top: 1px solid var(--line); background: rgba(12,12,12,.92); flex-wrap: nowrap; white-space: nowrap; }
+    .dock .mini { padding: .45rem .75rem; } @media (max-width: 1500px) { .dock .size { display: none; } }
+    .dock .sp { flex: 1; } .dock .go { margin: 0; padding: .75rem 1.2rem; font-size: .95rem; } .dock .size { font-family: var(--mono); font-size: .74rem; color: var(--muted); }
+    .hintfloat { position: absolute; left: 1.3rem; bottom: .8rem; font-family: var(--mono); font-size: .72rem; color: var(--muted); z-index: 2; pointer-events: none; }
+    @media (max-width: 900px) {
+      body[data-step="2"] { overflow: auto; }
+      .dz { height: auto; grid-template-columns: 1fr; grid-template-rows: auto auto; }
+      .stagewrap { order: -1; position: sticky; top: var(--hdr); z-index: 8; height: 46vh; background: var(--black); border-bottom: 1px solid var(--line); } .urlpill, .hintfloat, .stbar .views button:nth-child(n+4) { display: none; }
+      .stbar { padding: .5rem .8rem; } .dock .size { display: none; } .panel { border-right: 0; padding-bottom: 5.5rem; }
+      .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; }
+      .phone { right: -22%; } .tapdemo { max-width: 60%; }
+      .wrap { grid-template-columns: 1fr; } .sum { position: static; order: -1; }
+    }
+    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+
+    /* ---------- step 3: review + payment ---------- */
+    .rev { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr); gap: clamp(1.5rem, 4vw, 4rem); padding: clamp(2rem, 5vw, 3.5rem) var(--pad) 5rem; max-width: 84rem; margin: 0 auto; align-items: start; }
+    .card { border: 1px solid var(--line); border-radius: 22px; padding: 1.3rem 1.5rem; background: rgba(255,255,255,.025); }
+    .card + .card { margin-top: 1rem; }
+    .card h2 { font-size: 1.3rem; margin-bottom: .8rem; display: flex; align-items: baseline; gap: .8rem; } .card h2 .lk { margin-left: auto; font-family: var(--mono); font-size: .78rem; color: var(--muted); }
+    .card dl { display: grid; gap: .5rem; } .card dl div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: .5rem; font-size: 1.05rem; } .card dl div:last-child { border-bottom: 0; padding-bottom: 0; } .card dt { color: var(--muted); } .card dd { overflow-wrap: anywhere; }
+    .paychoice { display: grid; gap: .7rem; border: 1.5px solid transparent; border-radius: 18px; }
+    .po { display: flex; gap: .9rem; align-items: flex-start; border: 1.5px solid var(--line); border-radius: 16px; padding: 1rem 1.1rem; cursor: pointer; transition: border-color .2s, background .2s; } .po:has(input:checked) { border-color: var(--accent); background: rgba(232,185,74,.1); } .po:has(input:disabled) { opacity: .5; cursor: not-allowed; }
+    .po input { margin-top: .3rem; accent-color: var(--accent); width: 1.1rem; height: 1.1rem; flex: none; } .po b { font-family: var(--display); } .po small { display: block; font-family: var(--serif); font-size: 1rem; color: var(--muted); line-height: 1.3; margin-top: .15rem; }
+    .stk3 { max-width: 11rem; margin: 0 auto 1rem; } .stk3 svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 18px 24px rgba(0,0,0,.6)); }
+    .secure { display: flex; gap: .6rem; align-items: center; margin-top: 1rem; font-family: var(--mono); font-size: .74rem; color: var(--muted); }
+
+    /* ---------- confirmation ---------- */
+    .done { padding: clamp(2rem, 6vw, 5rem) var(--pad) 5rem; max-width: 70rem; margin: 0 auto; }
+    .done h1 { max-width: 14ch; }
+    .num { margin-top: 2rem; display: inline-flex; flex-direction: column; gap: .4rem; border: 1.5px solid var(--accent); border-radius: 22px; padding: 1.25rem 1.75rem; background: rgba(232,185,74,.1); box-shadow: 0 0 60px -10px rgba(232,185,74,.42); }
+    .num small { font-family: var(--mono); font-size: .78rem; color: var(--muted); } .num b { font-family: var(--mono); font-weight: 500; font-size: clamp(1.8rem, 5vw, 3.4rem); letter-spacing: .02em; }
+    .chip { display: inline-block; margin-top: 1rem; font-family: var(--mono); font-size: .8rem; padding: .4rem .8rem; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); } .chip.ok { color: #B7F5CF; border-color: rgba(183,245,207,.4); }
+    .dgrid { margin-top: 2.5rem; display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(1.5rem, 4vw, 4rem); }
+    .next ol { list-style: none; display: grid; gap: 1rem; } .next li { display: grid; grid-template-columns: 2.2rem 1fr; gap: .8rem; } .next li b { font-family: var(--mono); font-weight: 500; color: var(--accent); }
+    .acts { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; align-items: center; } .acts .go { margin-top: 0; }
+    @media (max-width: 900px) { .rev, .dgrid { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .card dl div { grid-template-columns: 1fr; gap: .1rem; } }
+    @media (max-width: 560px) { .back .hd { display: none; } .dock { padding: .6rem .8rem; gap: .4rem; } .dock #bUndo, .dock #bRedo, .dock #bReset { display: none; } .dock .sp { display: none; } .dock .go { padding: .65rem 1rem; font-size: .9rem; } .back { white-space: nowrap; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  .lg { width: 1.55em; height: 1.55em; vertical-align: -.36em; margin-right: .45em; flex: none; }
+.tgmark { width: 1.55em; height: 1.55em; vertical-align: -.36em; margin-right: .45em; flex: none; display: inline-block; }
+</style>
+</head>
+<body data-step="1">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="wm" href="index.html" aria-label="Tapgild home"><svg class="tgmark" aria-hidden="true" viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="15" fill="#111" stroke="#E8B94A" stroke-width="2"/><path d="M19 21h26M32 21v26" stroke="#E8B94A" stroke-width="6.5" stroke-linecap="round" fill="none"/><path d="M22 13.5a14 14 0 0 1 20 0" stroke="#E8B94A" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".8"/></svg>Tapgild</a>
+    <ol class="prog" aria-label="Order steps">
+      <li id="pr1" class="on"><button type="button" aria-current="step"><i>1</i><span>Plan and details</span></button></li>
+      <li id="pr2"><button type="button" disabled><i>2</i><span>Design</span></button></li>
+      <li id="pr3"><button type="button" disabled><i>3</i><span>Payment</span></button></li>
+    </ol>
+    <a class="back" href="index.html">← <span class="hd">Back to </span>site</a>
+  </header>
+
+  <main id="main">
+    <form id="f" novalidate>
+      <!-- ============ STEP 1 ============ -->
+      <div class="pg" id="p1">
+        <div class="wrap">
+          <div>
+            <h1 id="h1">Order yours.</h1>
+            <p class="lead">Three quick steps: pick your pack and tell us about your shop, design your sticker, then confirm. We send you a proof to approve before anything is printed.</p>
+
+            <fieldset>
+              <legend>Pick your pack</legend>
+              <div class="packs" id="packCards">
+                <label><input type="radio" name="pack" value="stand" checked><span class="pack">
+                  <svg viewBox="0 0 220 100" aria-hidden="true"><ellipse cx="110" cy="90" rx="62" ry="6" fill="rgba(0,0,0,.5)"/><path d="M80 82h60l10 8H70z" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.35)"/><rect x="86" y="12" width="48" height="70" rx="7" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.4)"/><rect x="92" y="18" width="36" height="44" rx="4" fill="#0b0b0b" stroke="#E8B94A"/><circle cx="110" cy="34" r="4" fill="#E8B94A"/><path d="M99 50h22" stroke="#F4F1EA" stroke-width="2" stroke-linecap="round"/></svg>
+                  <b>Stand</b><span class="pr">£20 <small>each</small></span><p>One stand with your custom sticker. Perfect for a till or counter.</p></span></label>
+                <label><input type="radio" name="pack" value="bundle"><span class="pack"><span class="tag">Best value</span>
+                  <svg viewBox="0 0 220 100" aria-hidden="true"><ellipse cx="70" cy="90" rx="46" ry="5" fill="rgba(0,0,0,.5)"/><path d="M48 82h44l8 7H40z" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.35)"/><rect x="52" y="14" width="36" height="68" rx="6" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.4)"/><rect x="57" y="19" width="26" height="40" rx="3" fill="#0b0b0b" stroke="#E8B94A"/><circle cx="70" cy="33" r="3" fill="#E8B94A"/><ellipse cx="150" cy="90" rx="46" ry="5" fill="rgba(0,0,0,.5)"/><path d="M128 82h44l8 7h-60z" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.35)"/><rect x="132" y="14" width="36" height="68" rx="6" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.4)"/><rect x="137" y="19" width="26" height="40" rx="3" fill="#0b0b0b" stroke="#E8B94A"/><circle cx="150" cy="33" r="3" fill="#E8B94A"/><rect x="186" y="10" width="24" height="30" rx="3" fill="#0b0b0b" stroke="#E8B94A"/><circle cx="198" cy="20" r="2.5" fill="#E8B94A"/></svg>
+                  <b>Shop bundle</b><span class="pr">£35 <small>each</small></span><p>2 stands and 2 window stickers, so every counter and door is covered.</p></span></label>
+              </div>
+              <div class="row">
+                <div class="fld"><span>How many?</span>
+                  <div class="qty"><button type="button" id="qm" aria-label="One fewer">−</button><output id="qv" aria-live="polite">1</output><button type="button" id="qp" aria-label="One more">+</button></div>
+                  <input type="hidden" name="qty" value="1"></div>
+                <label class="toggle"><input type="checkbox" name="plan"><span><b>Change-it plan</b><small>£5 a month, first 30 days free. Change where your tap goes any time.</small></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>About you</legend>
+              <div class="row">
+                <label class="fld"><span>Your name <i>*</i></span><input type="text" name="name" autocomplete="name"><em class="err">Please enter your name.</em></label>
+                <label class="fld"><span>Shop or business name <i>*</i></span><input type="text" name="shop" autocomplete="organization"><em class="err">Please enter your shop name.</em></label>
+              </div>
+              <div class="row">
+                <label class="fld"><span>Email <i>*</i></span><input type="email" name="email" autocomplete="email"><em class="err">Please enter a valid email.</em></label>
+                <label class="fld"><span>Phone number <i>*</i></span><input type="tel" name="phone" autocomplete="tel"><em class="err">Please enter a UK phone number.</em></label>
+              </div>
+              <label class="fld"><span>What kind of business? <i>*</i></span>
+                <select name="trade"><option value="">Choose one</option><option>Barber</option><option>Hair or beauty salon</option><option>Café or restaurant</option><option>Takeaway</option><option>Garage or trades</option><option>Gym or fitness</option><option>Shop or retail</option><option>Other</option></select><em class="err">Please choose one.</em></label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Delivery address</legend>
+              <label class="fld"><span>Address line 1 <i>*</i></span><input type="text" name="addr1" autocomplete="address-line1"><em class="err">Please enter your address.</em></label>
+              <label class="fld"><span>Address line 2</span><input type="text" name="addr2" autocomplete="address-line2"></label>
+              <div class="row">
+                <label class="fld"><span>Town or city <i>*</i></span><input type="text" name="city" autocomplete="address-level2"><em class="err">Please enter your town or city.</em></label>
+                <label class="fld"><span>Postcode <i>*</i></span><input type="text" name="postcode" autocomplete="postal-code"><em class="err">Please enter a UK postcode.</em></label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Your tap</legend>
+              <label class="fld"><span>Where should the first tap go? <i>*</i></span><input type="text" name="link" placeholder="e.g. https://instagram.com/cornerbarbers" autocomplete="url"><em class="err">Please paste the full link, such as your Instagram or menu page.</em></label>
+              <label class="fld"><span>How will we get your logo? <i>*</i></span>
+                <select name="logo"><option value="">Choose one</option><option>I'll email my logo after ordering</option><option>My logo is on my website or Instagram</option><option>I don't have a logo, please use my shop name as text</option></select><em class="err">Please choose one.</em></label>
+              <label class="fld"><span>Anything else we should know?</span><textarea name="note" placeholder="Opening hours, questions, special requests"></textarea></label>
+            </fieldset>
+
+            <p class="formerr" id="e1" role="alert"></p>
+            <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+            <button class="go" type="submit">Next: design your sticker <span aria-hidden="true">→</span></button>
+          </div>
+
+          <aside class="sum" aria-label="Your order summary">
+            <h2>Your order</h2>
+            <dl>
+              <div><dt>Item</dt><dd id="sItem">Stand</dd></div>
+              <div><dt>Quantity</dt><dd id="sQty">1</dd></div>
+              <div><dt>Monthly plan</dt><dd id="sPlan">No</dd></div>
+            </dl>
+            <div class="tot"><span>Items total</span><b id="sTot">£20</b></div>
+            <p>Delivery cost and timing are confirmed with you before anything is made. Nothing is charged on this page.</p>
+          </aside>
+        </div>
+      </div>
+
+      <!-- ============ STEP 2: studio ============ -->
+      <div class="pg" id="p2">
+        <div class="dz">
+          <aside class="panel" aria-label="Sticker controls">
+            <div class="ptabs" role="tablist" aria-label="Design sections">
+              <button type="button" role="tab" data-tab="look" aria-selected="true">Look</button>
+              <button type="button" role="tab" data-tab="colour" aria-selected="false">Colours</button>
+              <button type="button" role="tab" data-tab="text" aria-selected="false">Words</button>
+              <button type="button" role="tab" data-tab="finish" aria-selected="false">Finish</button>
+            </div>
+            <div class="pbody" id="tab-look">
+              <h3>Start from a look</h3>
+              <div class="thumbs" id="gPreset"></div>
+              <h3>Ideas <button type="button" class="mini" id="bIdeas" style="margin-left:.6rem">More ideas</button></h3>
+              <div class="thumbs" id="gIdeas"></div>
+            </div>
+            <div class="pbody" id="tab-colour" hidden>
+              <div class="fld"><span>Background</span><div class="pal" id="gBg"></div></div>
+              <div class="fld"><span>Accent (border, button, symbol)</span><div class="pal" id="gAccent"></div></div>
+              <div class="fld"><span>Text</span><div class="pal" id="gText"></div></div>
+              <div><span class="lbl">Readability</span><div class="meter" aria-hidden="true"><i id="mBar"></i></div></div>
+              <p class="hint" id="hContrast" role="status"></p>
+              <p class="hint">Printed colours can look a little different from your screen, and we can't print true white or metallic gold. You approve a proof before anything is printed.</p>
+            </div>
+            <div class="pbody" id="tab-text" hidden>
+              <label class="fld"><span>Main name <i style="color:#ff9aa6;font-style:normal">*</i> <b class="cnt" id="cHead">0/28</b></span><input type="text" name="headline" id="iHead" maxlength="28" placeholder="Corner Barbers" autocomplete="off"><em class="err">Please enter the name for your sticker.</em></label>
+              <label class="fld"><span>Small line <b class="cnt" id="cSub">0/40</b></span><input type="text" id="iSub" maxlength="40" autocomplete="off"></label>
+              <div class="chips" id="qSub" aria-label="Small line ideas"></div>
+              <label class="fld"><span>Button line <b class="cnt" id="cCta">0/28</b></span><input type="text" id="iCta" maxlength="28" autocomplete="off"></label>
+              <div class="chips" id="qCta" aria-label="Button line ideas"></div>
+              <p class="hint">Tip: click any text on the sticker to jump to it.</p>
+            </div>
+            <div class="pbody" id="tab-finish" hidden>
+              <div class="fld"><span>Lettering</span><div class="chips" id="gFont"></div></div>
+              <div class="fld"><span>Border</span><div class="chips" id="gBorder"></div></div>
+              <div class="fld"><span>Corners</span><div class="chips" id="gCorners"></div></div>
+              <div class="fld"><span>Tap symbol</span><div class="chips" id="gIcon"></div></div>
+            </div>
+          </aside>
+
+          <div class="stagewrap">
+            <div class="stbar">
+              <div class="views" role="group" aria-label="Preview">
+                <button type="button" data-view="sticker" aria-pressed="true">Sticker</button>
+                <button type="button" data-view="stand" aria-pressed="false">On the stand</button>
+                <button type="button" data-view="tap" aria-pressed="false">Tap test</button>
+              </div>
+              <span class="urlpill" id="urlpill"></span>
+            </div>
+            <div class="stage" id="stage"><div id="scene" aria-live="polite"></div><p class="hintfloat" id="hintfloat">Move your mouse over the sticker to tilt it.</p></div>
+            <div class="dock">
+              <button type="button" class="mini" id="bUndo" disabled>Undo</button>
+              <button type="button" class="mini" id="bRedo" disabled>Redo</button>
+              <button type="button" class="mini" id="bShuffle">Surprise me</button>
+              <button type="button" class="mini" id="bReset">Reset</button>
+              <span class="sp"></span>
+              <span class="size">Prints about 10 × 12 cm</span>
+              <button type="button" class="go ghost" id="b2back">← Details</button>
+              <button type="submit" class="go">Next: payment <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ STEP 3 ============ -->
+      <div class="pg" id="p3">
+        <div class="rev">
+          <div>
+            <h1>Check it, then confirm.</h1>
+            <p class="lead">Read it over. You can change anything before you place the order, and you'll see a proof before any printing.</p>
+            <div style="margin-top:2rem">
+              <div class="card"><h2>Your order <button type="button" class="lk" data-goto="1">Change</button></h2><dl id="rOrder"></dl></div>
+              <div class="card"><h2>You and delivery <button type="button" class="lk" data-goto="1">Change</button></h2><dl id="rYou"></dl></div>
+              <div class="card"><h2>Your sticker <button type="button" class="lk" data-goto="2">Change</button></h2><dl id="rStk"></dl></div>
+              <div class="card"><h2>How you'd like to pay</h2>
+                <div class="paychoice" id="payBox">
+                  <label class="po"><input type="radio" name="pay" value="later" checked><span><b>Pay after I approve my proof</b><small>Nothing is charged now. Once you're happy with the proof, we email you a payment link.</small></span></label>
+                  <label class="po" id="payNowL"><input type="radio" name="pay" value="now"><span><b>Pay by card now</b><small id="payNowS">Not switched on yet.</small></span></label>
+                </div>
+                <label class="chk" id="consentF" style="margin-top:1.2rem"><input type="checkbox" name="consent"><span>I've read the <a class="lk" href="privacy.html" target="_blank" rel="noopener">privacy notice</a> and <a class="lk" href="terms.html" target="_blank" rel="noopener">terms of sale</a>, and I'm happy for you to contact me about this order. <i style="color:#ff9aa6;font-style:normal">*</i></span></label>
+                <em class="err" id="consentE" style="display:none">Please tick this to continue.</em>
+              </div>
+            </div>
+          </div>
+          <aside class="sum" aria-label="Order total">
+            <div class="stk3" id="r3stk" aria-label="Your sticker design"></div>
+            <h2>Total</h2>
+            <dl id="r3dl"></dl>
+            <div class="tot"><span>Items total</span><b id="r3tot">£20</b></div>
+            <p id="r3note">Delivery is confirmed with you before anything is made.</p>
+            <p class="formerr" id="e3" role="alert"></p>
+            <button class="go" type="submit" id="place" style="width:100%;justify-content:center;margin-top:1rem">Place my order</button>
+            <button class="go ghost" type="button" id="b3back" style="width:100%;justify-content:center;margin-top:.6rem">← Back to design</button>
+            <p class="secure">Your details are used only for this order.</p>
+          </aside>
+        </div>
+      </div>
+    </form>
+
+    <!-- ============ DONE ============ -->
+    <section class="pg done" id="done" aria-live="polite">
+      <h1 id="dh">Your order is ready to send.</h1>
+      <div class="num"><small>Your order number</small><b id="oNum">TH-000000-XXXX</b></div>
+      <div><span class="chip" id="oChip">Not sent yet</span></div>
+      <div class="dgrid">
+        <div class="card"><h2>Order details</h2><div class="stk3" id="oSticker" aria-label="Your sticker design" style="margin:0 0 1rem"></div><dl id="oDl"></dl></div>
+        <div class="card next"><h2>What happens next</h2>
+          <ol>
+            <li><b>1</b><span id="n1">Send this order to us with the button below.</span></li>
+            <li><b>2</b><span>We check your details and design your sticker, then send you a proof.</span></li>
+            <li><b>3</b><span id="n3">You approve the proof. Only then do we print it and send your stand.</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="acts">
+        <a class="go" id="oSend" href="#">Send my order by email</a>
+        <a class="go" id="oPay" href="#" hidden target="_blank" rel="noopener">Pay now</a>
+        <button class="go ghost" id="oCopy" type="button">Copy order number</button>
+        <button class="go ghost" id="oEdit" type="button">Edit my order</button>
+        <a class="back" href="index.html" style="justify-self:auto">← Back to site</a>
+      </div>
+      <p class="formerr" id="oMsg" role="status"></p>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="sticker.js"></script>
+  <script>
+  (function () {
+    var S = window.SITE || {}, A = window.StickerArt, f = document.getElementById("f");
+    var PRICE = { stand: 20, bundle: 35 }, NAMES = { stand: "Stand with your sticker", bundle: "Shop bundle (2 stands + 2 window stickers)" };
+    function $(id) { return document.getElementById(id); }
+    function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+    function clear(n) { n.textContent = ""; return n; }
+    function val(n) { var e = f.elements[n]; return e.type === "checkbox" ? e.checked : (e.value || "").trim(); }
+    function gbp(n) { return "£" + n; }
+    function packNow() { return f.elements.pack.value; }
+    function qtyNow() { return Math.max(1, Math.min(10, +f.elements.qty.value || 1)); }
+    var qs = new URLSearchParams(location.search), qp = qs.get("pack"); if (qp && PRICE[qp]) f.elements.pack.value = qp;
+    var step = 1, reached = 1, cur = null, live = !!(S.supabaseUrl && S.supabaseAnonKey);
+    var payOK = /^https:\/\//i.test(S.paymentLink || "");
+
+    /* ---------- steps ---------- */
+    function goStep(n) {
+      step = n; reached = Math.max(reached, Math.min(n, 3)); document.body.dataset.step = String(n);
+      [1, 2, 3].forEach(function (i) {
+        var li = $("pr" + i), b = li.querySelector("button"); li.className = n > 3 ? "ok" : i < n ? "ok" : i === n ? "on" : "";
+        b.disabled = !(i < n || (n > 3 && i <= 3)) && i !== n; if (i === n) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+        b.style.cursor = (i < n && n <= 3) ? "pointer" : "default";
+      });
+      window.scrollTo(0, 0);
+      if (n === 2) { enterStudio(); } if (n === 3) { buildReview(); }
+      var h = n === 1 ? $("h1") : null; if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+    }
+    [1, 2, 3].forEach(function (i) { $("pr" + i).querySelector("button").addEventListener("click", function () { if (i < step && step <= 3) goStep(i); }); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"), function (b) { b.addEventListener("click", function () { goStep(+b.getAttribute("data-goto")); }); });
+    $("b2back").addEventListener("click", function () { goStep(1); }); $("b3back").addEventListener("click", function () { goStep(2); });
+
+    /* ---------- step 1: summary, qty, validation ---------- */
+    function summary() {
+      var pk = packNow(), qty = qtyNow();
+      $("sItem").textContent = pk === "bundle" ? "Shop bundle" : "Stand"; $("sQty").textContent = qty;
+      $("sPlan").textContent = val("plan") ? "£5 a month after 30 free days" : "No"; $("sTot").textContent = gbp(PRICE[pk] * qty);
+      $("qv").textContent = qty;
+    }
+    $("qm").addEventListener("click", function () { f.elements.qty.value = Math.max(1, qtyNow() - 1); summary(); });
+    $("qp").addEventListener("click", function () { f.elements.qty.value = Math.min(10, qtyNow() + 1); summary(); });
+    f.addEventListener("input", summary); f.addEventListener("change", summary); summary();
+
+    function setBad(e, bad) { var p = e.closest(".fld") || e; p.classList.toggle("bad", bad); }
+    var rules = {
+      name: function (v) { return v.length > 1; }, shop: function (v) { return v.length > 1; },
+      email: function (v) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v); },
+      phone: function (v) { return v.replace(/[^\d]/g, "").length >= 10; },
+      trade: function (v) { return !!v; }, addr1: function (v) { return v.length > 3; }, city: function (v) { return v.length > 1; },
+      postcode: function (v) { return /^[A-Za-z]{1,2}\d[A-Za-z\d]?\s*\d[A-Za-z]{2}$/.test(v); },
+      logo: function (v) { return !!v; }, link: function (v) { return v.length > 3; }, headline: function (v) { return v.length > 1; }
+    };
+    var STEP1 = ["name", "shop", "email", "phone", "trade", "addr1", "city", "postcode", "link", "logo"];
+    function check(names) { var first = null; names.forEach(function (n) { var e = f.elements[n], ok = rules[n](val(n)); setBad(e, !ok); if (!ok && !first) first = e; }); return first; }
+    Array.prototype.forEach.call(f.elements, function (e) { e.addEventListener("input", function () { if (rules[e.name] && rules[e.name](val(e.name))) setBad(e, false); }); });
+
+    /* ---------- step 2: the studio ---------- */
+    var D = A.defaults(), headTouched = false, modified = false, view = "sticker", hist = [], hi = -1, tabNow = "look";
+    var PAL = { bg: ["#0b0b0b", "#23252a", "#0f1d33", "#12301f", "#4a1220", "#b81818", "#f3f0ea", "#ffffff"],
+                accent: ["#E8B94A", "#c3cad3", "#c77b4a", "#e58aa5", "#3fc1b0", "#6bb7ff", "#b6e04a", "#ffffff"],
+                text: ["#F4F1EA", "#ffffff", "#0b0b0b", "#1b1a17", "#E8B94A", "#c3cad3", "#fff6e8", "#f4f7fb"] };
+    var NAMEOF = { bg: "Background", accent: "Accent", text: "Text" };
+    var SUBS = ["Follow · Menu · Reviews", "Book your next visit", "Menu · Offers · Find us", "Leave us a review", "Follow us on Instagram"], CTAS = ["Tap your phone here", "Tap to follow", "Tap to book", "Tap for the menu", "Tap to review us"];
+    var ideas = [];
+
+    function snap() { return JSON.stringify(D); }
+    function commit() { var s = snap(); if (hist[hi] === s) return; hist = hist.slice(0, hi + 1); hist.push(s); if (hist.length > 60) hist.shift(); hi = hist.length - 1; undoState(); }
+    function undoState() { $("bUndo").disabled = hi <= 0; $("bRedo").disabled = hi >= hist.length - 1; }
+    function restore(i) { hi = i; D = A.clean(JSON.parse(hist[hi])); D.preset = JSON.parse(hist[hi]).preset || D.preset; syncInputs(); paintAll(true); undoState(); }
+    $("bUndo").addEventListener("click", function () { if (hi > 0) restore(hi - 1); }); $("bRedo").addEventListener("click", function () { if (hi < hist.length - 1) restore(hi + 1); });
+    function syncInputs() { $("iHead").value = D.headline; $("iSub").value = D.sub; $("iCta").value = D.cta; counts(); }
+    function counts() { $("cHead").textContent = D.headline.length + "/28"; $("cSub").textContent = D.sub.length + "/40"; $("cCta").textContent = D.cta.length + "/28"; }
+    function slug() { return (val("shop") || D.headline || "yourshop").toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 30) || "yourshop"; }
+    function host(u) { try { return new URL(/^https?:\/\//i.test(u) ? u : "https://" + u).hostname.replace(/^www\./, ""); } catch (e) { return u || "your link"; } }
+
+    function chipRow(parent, items, cur, set) {
+      clear(parent);
+      items.forEach(function (it) { var b = el("button", it[1]); b.type = "button"; b.setAttribute("aria-pressed", cur === it[0] ? "true" : "false"); b.addEventListener("click", function () { set(it[0]); }); parent.appendChild(b); });
+    }
+    function thumb(parent, d, caption, pressed, fn) {
+      var b = el("button", null, "thumb"); b.type = "button"; b.setAttribute("aria-pressed", pressed ? "true" : "false"); b.setAttribute("aria-label", caption);
+      b.appendChild(A.render(Object.assign({}, D, d, { headline: D.headline || "Your shop name" }))); b.appendChild(document.createTextNode(caption)); b.addEventListener("click", fn); parent.appendChild(b);
+    }
+    function applyColours(p, name) { D.bg = p.bg; D.accent = p.accent; D.text = p.text; if (name) D.preset = name; modified = !name; changed(); }
+    function makeIdeas() {
+      function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+      ideas = []; var tries = 0;
+      while (ideas.length < 6 && tries++ < 200) { var c = { bg: pick(PAL.bg), accent: pick(PAL.accent), text: pick(PAL.text) }; if (A.contrast(c.bg, c.text) >= 4.5 && A.contrast(c.bg, c.accent) >= 3 && c.accent !== c.bg) ideas.push(c); }
+    }
+    function paintLook() {
+      var g = clear($("gPreset")); Object.keys(A.presets).forEach(function (k) { var p = A.presets[k]; thumb(g, p, k, D.preset === k && !modified, function () { applyColours(p, k); }); });
+      var gi = clear($("gIdeas")); ideas.forEach(function (c, i) { thumb(gi, c, "Idea " + (i + 1), false, function () { applyColours(c, null); }); });
+    }
+    function paintPal(key) {
+      var g = $({ bg: "gBg", accent: "gAccent", text: "gText" }[key]), sw = g.querySelector(".sw"), pick = g.querySelector("input"), sm = g.querySelector("small");
+      if (!sw) { sw = el("span", null, "sw"); g.appendChild(sw); pick = document.createElement("input"); pick.type = "color"; pick.setAttribute("aria-label", "Pick your own " + NAMEOF[key].toLowerCase() + " colour");
+        pick.addEventListener("input", function () { D[key] = pick.value; modified = true; paintStage(); paintPanels(key); fields(); }); pick.addEventListener("change", commit); g.appendChild(pick); sm = el("small"); g.appendChild(sm); }
+      clear(sw); PAL[key].forEach(function (c) { var b = document.createElement("button"); b.type = "button"; b.style.background = c; b.setAttribute("aria-label", NAMEOF[key] + " " + c); b.setAttribute("aria-pressed", D[key].toLowerCase() === c.toLowerCase() ? "true" : "false");
+        b.addEventListener("click", function () { D[key] = c; modified = true; changed(); }); sw.appendChild(b); });
+      if (pick !== document.activeElement) pick.value = D[key]; sm.textContent = D[key];
+    }
+    function paintPanels(skipKey) {
+      ["bg", "accent", "text"].forEach(function (k) { if (k !== skipKey) paintPal(k); else g2(k); });
+      function g2(k) { var g = $({ bg: "gBg", accent: "gAccent", text: "gText" }[k]); g.querySelector("small").textContent = D[k]; Array.prototype.forEach.call(g.querySelectorAll("button"), function (b, i) { b.setAttribute("aria-pressed", PAL[k][i].toLowerCase() === D[k].toLowerCase() ? "true" : "false"); }); }
+      chipRow($("gFont"), Object.keys(A.fonts).map(function (k) { return [k, A.fonts[k].label]; }), D.font, function (k) { D.font = k; changed(); });
+      chipRow($("gBorder"), A.borders.map(function (k) { return [k, k.charAt(0).toUpperCase() + k.slice(1)]; }), D.border, function (k) { D.border = k; changed(); });
+      chipRow($("gCorners"), A.corners.map(function (k) { return [k, k.charAt(0).toUpperCase() + k.slice(1)]; }), D.corners, function (k) { D.corners = k; changed(); });
+      chipRow($("gIcon"), [["phone", "Phone"], ["ripple", "Ripple"], ["none", "None"]], D.icon, function (k) { D.icon = k; changed(); });
+      chipRow($("qSub"), SUBS.map(function (s) { return [s, s]; }), D.sub, function (s) { D.sub = s; syncInputs(); changed(); });
+      chipRow($("qCta"), CTAS.map(function (s) { return [s, s]; }), D.cta, function (s) { D.cta = s; syncInputs(); changed(); });
+      var c1 = A.contrast(D.bg, D.text), c2 = A.contrast(D.bg, D.accent), h = $("hContrast"), m = $("mBar"), score = Math.max(0, Math.min(1, (Math.min(c1, 7) - 1) / 6));
+      m.style.width = Math.round(score * 100) + "%"; m.style.background = c1 < 3 ? "#ff7a8a" : c1 < 4.5 ? "#ffcf7a" : "#8fcf8f";
+      h.className = "hint" + (c1 < 3 || c2 < 2 ? " warn" : "");
+      h.textContent = c1 < 3 ? "The text is hard to read on this background. Try a lighter or darker text colour." : c2 < 2 ? "The accent colour is close to the background, so it may fade out when printed." : "Easy to read.";
+    }
+    function fields() { counts(); $("urlpill").textContent = ""; var b = el("b", S.domain || "yourdomain"); $("urlpill").appendChild(b); $("urlpill").appendChild(document.createTextNode("/" + slug())); }
+
+    /* stage scenes */
+    var tiltEl = null;
+    function stickerSvg() { var s = A.render(D); return s; }
+    function paintStage() {
+      var sc = clear($("scene")); fields();
+      if (view === "sticker") {
+        var t = el("div", null, "tilt"); t.appendChild(stickerSvg()); t.appendChild(el("div", null, "glare")); sc.appendChild(t); sc.appendChild(el("div", null, "floor")); tiltEl = t;
+        t.firstChild.addEventListener("click", function (e) { var part = e.target.getAttribute && e.target.getAttribute("data-part"); if (part === "bg") return; var tab = "text", id = part === "sub" ? "iSub" : part === "cta" ? "iCta" : "iHead"; if (part === "icon") { setTab("finish"); return; } setTab(tab); $(id).focus(); $(id).select(); });
+        $("hintfloat").textContent = "Move over the sticker to tilt it. Click its text to edit.";
+      } else if (view === "stand") {
+        tiltEl = null; sc.appendChild(standScene()); $("hintfloat").textContent = "An illustration. Your real stand may look a little different.";
+      } else {
+        tiltEl = null; sc.appendChild(tapScene()); $("hintfloat").textContent = "";
+      }
+    }
+    var NS = "http://www.w3.org/2000/svg";
+    function sv(tag, attrs, text) { var e = document.createElementNS(NS, tag); Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); }); if (text != null) e.textContent = text; return e; }
+    function standScene() {
+      var s = sv("svg", { viewBox: "0 0 640 440", "class": "standsvg", role: "img", "aria-label": "Your sticker on a stand" }), defs = sv("defs");
+      var g1 = sv("linearGradient", { id: "wall", x1: 0, y1: 0, x2: 0, y2: 1 }); g1.appendChild(sv("stop", { offset: 0, "stop-color": "#1b1b1b" })); g1.appendChild(sv("stop", { offset: 1, "stop-color": "#0e0e0e" })); defs.appendChild(g1);
+      var g2 = sv("linearGradient", { id: "top", x1: 0, y1: 0, x2: 0, y2: 1 }); g2.appendChild(sv("stop", { offset: 0, "stop-color": "#2a2620" })); g2.appendChild(sv("stop", { offset: 1, "stop-color": "#15130f" })); defs.appendChild(g2);
+      var g3 = sv("linearGradient", { id: "glass", x1: 0, y1: 0, x2: 1, y2: 1 }); g3.appendChild(sv("stop", { offset: 0, "stop-color": "#fff", "stop-opacity": .22 })); g3.appendChild(sv("stop", { offset: .45, "stop-color": "#fff", "stop-opacity": .04 })); g3.appendChild(sv("stop", { offset: 1, "stop-color": "#fff", "stop-opacity": .14 })); defs.appendChild(g3);
+      s.appendChild(defs);
+      s.appendChild(sv("rect", { x: 0, y: 0, width: 640, height: 320, fill: "url(#wall)", rx: 18 })); s.appendChild(sv("rect", { x: 0, y: 320, width: 640, height: 120, fill: "url(#top)" })); s.appendChild(sv("line", { x1: 0, y1: 320, x2: 640, y2: 320, stroke: "rgba(255,255,255,.12)" }));
+      s.appendChild(sv("ellipse", { cx: 320, cy: 372, rx: 170, ry: 16, fill: "rgba(0,0,0,.65)" }));
+      s.appendChild(sv("path", { d: "M196 340 L444 340 L474 366 L166 366 Z", fill: "url(#glass)", stroke: "rgba(255,255,255,.4)" }));
+      s.appendChild(sv("rect", { x: 214, y: 70, width: 212, height: 272, rx: 12, fill: "rgba(255,255,255,.05)", stroke: "rgba(255,255,255,.42)" }));
+      var st = A.render(D); st.setAttribute("x", 228); st.setAttribute("y", 82); st.setAttribute("width", 184); st.setAttribute("height", 220); st.removeAttribute("role"); s.appendChild(st);
+      s.appendChild(sv("rect", { x: 214, y: 304, width: 212, height: 38, rx: 6, fill: "rgba(255,255,255,.12)", stroke: "rgba(255,255,255,.3)" }));
+      s.appendChild(sv("path", { d: "M214 70 L426 70 L426 120 L214 250 Z", fill: "url(#glass)" }));
+      s.appendChild(sv("text", { x: 320, y: 416, "text-anchor": "middle", fill: "#A3A097", "font-size": 13 }, "tap here → " + (S.domain || "yourdomain") + "/" + slug()));
+      return s;
+    }
+    function tapScene() {
+      var w = el("div", null, "tapdemo"), st = el("div", null, "tstk"); st.appendChild(A.render(D)); w.appendChild(st); w.appendChild(el("div", null, "rip"));
+      var ph = el("div", null, "phone"), sc = el("div", null, "scr"); sc.appendChild(el("span", (S.domain || "yourdomain") + "/" + slug())); sc.appendChild(el("b", D.headline || "Your shop")); sc.appendChild(el("em", host(val("link")))); sc.appendChild(el("span", "Opens instantly", "bt")); ph.appendChild(sc); w.appendChild(ph);
+      var b = el("button", "Tap it", "go tapbtn"); b.type = "button"; b.style.margin = "0"; b.style.padding = ".6rem 1.4rem";
+      function run() { w.classList.remove("run"); void w.offsetWidth; w.classList.add("run"); } b.addEventListener("click", run);
+      var box = el("div", null, "tapwrap"); box.style.cssText = "position:relative;width:100%;height:100%;display:grid;place-items:center"; box.appendChild(w); box.appendChild(b);
+      setTimeout(run, 250); return box;
+    }
+    /* tilt */
+    var stage = $("stage");
+    stage.addEventListener("pointermove", function (e) {
+      if (!tiltEl || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      tiltEl.classList.add("live"); tiltEl.style.transform = "rotateY(" + (x * 26).toFixed(1) + "deg) rotateX(" + (-y * 22).toFixed(1) + "deg) scale(1.02)";
+      tiltEl.style.setProperty("--gx", ((x + .5) * 100).toFixed(0) + "%"); tiltEl.style.setProperty("--gy", ((y + .5) * 100).toFixed(0) + "%");
+    });
+    stage.addEventListener("pointerleave", function () { if (tiltEl) { tiltEl.classList.remove("live"); tiltEl.style.transform = ""; } });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-view]"), function (b) { b.addEventListener("click", function () { view = b.getAttribute("data-view"); Array.prototype.forEach.call(document.querySelectorAll("[data-view]"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); paintStage(); }); });
+
+    function setTab(t) { tabNow = t; Array.prototype.forEach.call(document.querySelectorAll(".ptabs button"), function (b) { b.setAttribute("aria-selected", b.getAttribute("data-tab") === t ? "true" : "false"); });
+      ["look", "colour", "text", "finish"].forEach(function (k) { $("tab-" + k).hidden = k !== t; }); }
+    Array.prototype.forEach.call(document.querySelectorAll(".ptabs button"), function (b) { b.addEventListener("click", function () { setTab(b.getAttribute("data-tab")); }); });
+
+    function paintAll(skipHist) { paintStage(); paintPanels(); paintLook(); fields(); }
+    function changed() { paintAll(); commit(); }
+    var typeT;
+    ["iHead", "iSub", "iCta"].forEach(function (id) {
+      $(id).addEventListener("input", function () { if (id === "iHead") headTouched = true; D.headline = $("iHead").value; D.sub = $("iSub").value; D.cta = $("iCta").value; modified = true; counts(); paintStage(); clearTimeout(typeT); typeT = setTimeout(function () { paintPanels(); commit(); }, 500); });
+      $(id).addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); } });
+    });
+    f.elements.shop.addEventListener("input", function () { if (!headTouched) { D.headline = f.elements.shop.value.slice(0, 28); $("iHead").value = D.headline; } });
+    $("bReset").addEventListener("click", function () { var t = { headline: D.headline, sub: D.sub, cta: D.cta }; D = A.defaults(); D.headline = t.headline; D.sub = t.sub; D.cta = t.cta; modified = false; syncInputs(); changed(); });
+    $("bShuffle").addEventListener("click", function () {
+      function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+      for (var i = 0; i < 30; i++) { D.bg = pick(PAL.bg); D.accent = pick(PAL.accent); D.text = pick(PAL.text); if (A.contrast(D.bg, D.text) >= 4.5 && A.contrast(D.bg, D.accent) >= 3) break; }
+      D.font = pick(Object.keys(A.fonts)); D.border = pick(A.borders); D.corners = pick(A.corners); modified = true; changed();
+    });
+    $("bIdeas").addEventListener("click", function () { makeIdeas(); paintLook(); });
+    document.addEventListener("keydown", function (e) { if (step !== 2) return; if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); if (e.shiftKey) { if (hi < hist.length - 1) restore(hi + 1); } else if (hi > 0) restore(hi - 1); } });
+    function enterStudio() {
+      if (!headTouched && !D.headline) { D.headline = val("shop").slice(0, 28); }
+      if (!ideas.length) makeIdeas(); syncInputs(); paintAll(); if (hi < 0) commit(); setTab(tabNow);
+    }
+    D.headline = ""; syncInputs();
+    (function () { var g = function (k) { return qs.get(k) || ""; }, d = A.clean({ preset: g("p"), bg: g("bg"), accent: g("ac"), text: g("tx"), font: g("f"), border: g("b"), icon: g("i"), headline: g("h") });
+      if (g("bg") || g("h") || g("f")) { D = d; if (d.headline) headTouched = true; var pr = A.presets[d.preset]; modified = !(pr && pr.bg === d.bg && pr.accent === d.accent && pr.text === d.text); syncInputs(); if (d.headline) f.elements.shop.value = d.headline; } })();
+
+    /* ---------- step 3: review ---------- */
+    function dlRows(dl, rows) { clear(dl); rows.forEach(function (r) { if (r[1] == null || r[1] === "") return; var d = el("div"); d.appendChild(el("dt", r[0])); d.appendChild(el("dd", String(r[1]))); dl.appendChild(d); }); }
+    function addrText(o) { return [o.addr1, o.addr2, o.city, (o.postcode || "").toUpperCase()].filter(Boolean).join(", "); }
+    function snapshot() { var o = {}; Array.prototype.forEach.call(f.elements, function (e) { if (e.name && e.type !== "radio") o[e.name] = e.type === "checkbox" ? e.checked : (e.value || "").trim(); }); o.pack = packNow(); o.qty = qtyNow(); return o; }
+    function buildReview() {
+      var o = snapshot(), d = A.clean(D), total = PRICE[o.pack] * o.qty;
+      dlRows($("rOrder"), [["Item", NAMES[o.pack]], ["Quantity", o.qty], ["Items total", gbp(total)], ["Monthly plan", o.plan ? "Yes, £5 a month after 30 free days" : "No"]]);
+      dlRows($("rYou"), [["Name", o.name], ["Shop", o.shop], ["Business", o.trade], ["Email", o.email], ["Phone", o.phone], ["Deliver to", addrText(o)], ["First link", o.link], ["Logo", o.logo], ["Notes", o.note]]);
+      dlRows($("rStk"), [["Name", d.headline], ["Small line", d.sub], ["Button line", d.cta], ["Colours", "Background " + d.bg + ", accent " + d.accent + ", text " + d.text], ["Style", d.font + ", " + d.border + " border, " + d.corners + " corners, symbol: " + d.icon]]);
+      clear($("r3stk")).appendChild(A.render(d));
+      dlRows($("r3dl"), [["Item", o.pack === "bundle" ? "Shop bundle" : "Stand"], ["Quantity", o.qty], ["Monthly plan", o.plan ? "£5 a month after 30 free days" : "No"]]);
+      $("r3tot").textContent = gbp(total);
+      var nowIn = f.elements.pay[1]; nowIn.disabled = !payOK; $("payNowS").textContent = payOK ? "You'll get a secure card payment page after we receive your order." : "Not switched on yet. For now we email you a payment link after you approve your proof.";
+      if (!payOK && nowIn.checked) f.elements.pay[0].checked = true;
+    }
+
+    /* ---------- placing the order ---------- */
+    function makeNumber() {
+      var d = new Date(), p = function (n) { return ("0" + n).slice(-2); }, abc = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", s = "", a = new Uint8Array(4);
+      (window.crypto || window.msCrypto).getRandomValues(a); for (var i = 0; i < 4; i++) s += abc[a[i] % abc.length];
+      return "TH-" + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + s;
+    }
+    function rowsFor(o) {
+      var rows = [["Item", NAMES[o.pack]], ["Quantity", o.qty], ["Items total", gbp(PRICE[o.pack] * o.qty)], ["Monthly plan", o.plan ? "Yes, £5 a month after 30 free days" : "No"], ["Payment", o.payment === "card" ? "Pay by card now" : "Pay after proof approval"],
+        ["Name", o.name], ["Shop", o.shop], ["Business type", o.trade], ["Email", o.email], ["Phone", o.phone], ["Deliver to", addrText(o)],
+        ["Sticker design", o.style], ["Sticker name", o.design.headline], ["Small line", o.design.sub || "(none)"], ["Button line", o.design.cta || "(none)"],
+        ["Colours", "Background " + o.design.bg + ", accent " + o.design.accent + ", text " + o.design.text],
+        ["Lettering / border", o.design.font + " / " + o.design.border + ", " + o.design.corners + " corners, symbol: " + o.design.icon], ["Logo", o.logo], ["First link", o.link]];
+      if (o.note) rows.push(["Notes", o.note]); return rows;
+    }
+    function setStatus(ok, text, note) { var c = $("oChip"); c.textContent = text; c.classList.toggle("ok", ok); $("oMsg").textContent = note || ""; }
+    function showDone(o) {
+      goStep(4); $("dh").textContent = "Your order is ready to send."; $("oNum").textContent = o.number;
+      $("n1").textContent = live ? "Your order is being sent to us." : "Send this order to us with the button below.";
+      clear($("oSticker")).appendChild(A.render(o.design)); var rows = rowsFor(o); dlRows($("oDl"), rows);
+      var send = $("oSend"), pay = $("oPay"); pay.hidden = true;
+      if (S.orderEmail) { var body = "Order number: " + o.number + "\n\n" + rows.map(function (r) { return r[0] + ": " + r[1]; }).join("\n");
+        send.href = "mailto:" + S.orderEmail + "?subject=" + encodeURIComponent((S.brand || "Tapgild") + " order " + o.number + " - " + o.shop) + "&body=" + encodeURIComponent(body); send.style.display = ""; send.style.opacity = ""; $("oMsg").textContent = "";
+      } else if (live) { send.style.display = "none"; $("oMsg").textContent = ""; }
+      else { send.removeAttribute("href"); send.style.display = ""; send.style.opacity = ".45"; send.style.cursor = "not-allowed"; $("oMsg").textContent = "Ordering isn't switched on yet, so nothing can be sent. This is a preview of your confirmation."; }
+      $("oEdit").hidden = false; setStatus(false, live ? "Sending your order…" : "Not sent yet", $("oMsg").textContent);
+    }
+    function record(o) {
+      if (!live || o.website) return;
+      var payload = {}; Object.keys(o).forEach(function (k) { if (k !== "website" && k !== "recorded") payload[k] = o[k]; });
+      setStatus(false, "Sending your order…", "");
+      var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 12000);
+      fetch(S.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/rpc/submit_order", { method: "POST", signal: ctl.signal,
+        headers: { "Content-Type": "application/json", "apikey": S.supabaseAnonKey, "Authorization": "Bearer " + S.supabaseAnonKey }, body: JSON.stringify({ p_order: payload }) })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+        .then(function (n) {
+          clearTimeout(t); if (n !== o.number) return Promise.reject("mismatch"); o.recorded = true; $("oEdit").hidden = true;
+          $("dh").textContent = "We've got your order."; $("n1").textContent = "We've received it. We'll email you to check your details.";
+          setStatus(true, "Order received", "");
+          if (o.payment === "card" && payOK) { var pay = $("oPay"), sep = S.paymentLink.indexOf("?") > -1 ? "&" : "?"; pay.href = S.paymentLink + sep + "client_reference_id=" + encodeURIComponent(o.number.replace(/-/g, "")); pay.textContent = "Pay " + gbp(PRICE[o.pack] * o.qty) + " now"; pay.hidden = false; $("n3").textContent = "Pay with the button, then approve your proof. Only then do we print it and send your stand."; }
+        })
+        .catch(function () { clearTimeout(t); setStatus(false, "Not sent yet", "We couldn't send your order just now. Please keep your order number" + (S.orderEmail ? " and email it to " + S.orderEmail : "") + ". To try again, press Edit my order, then Place my order."); });
+    }
+
+    /* ---------- one submit handler for all three steps ---------- */
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (step === 1) { var first = check(STEP1); if (first) { $("e1").textContent = "Please fill in the highlighted boxes."; first.focus(); return; } $("e1").textContent = ""; goStep(2); return; }
+      if (step === 2) { if (!rules.headline(D.headline.trim())) { setTab("text"); setBad($("iHead"), true); $("iHead").focus(); return; } goStep(3); return; }
+      if (step === 3) {
+        var ok = f.elements.consent.checked; $("consentF").classList.toggle("bad", !ok); $("consentE").style.display = ok ? "none" : "block";
+        if (!ok) { $("e3").textContent = "Please tick the box to confirm."; f.elements.consent.focus(); return; } $("e3").textContent = "";
+        var o = snapshot(); o.number = (cur && cur.number) || makeNumber(); o.design = A.clean(D); o.style = D.preset + (modified ? " (customised)" : ""); delete o.headline; delete o.pay;
+        o.payment = f.elements.pay.value === "now" && payOK ? "card" : "after proof"; cur = o; showDone(o); record(o);
+      }
+    });
+    $("oSend").addEventListener("click", function (e) { if (!S.orderEmail) { e.preventDefault(); return; } $("oChip").textContent = "Email opened. Press send in your email app"; $("oChip").classList.add("ok"); });
+    $("oCopy").addEventListener("click", function () { var n = $("oNum").textContent, m = $("oMsg"); if (navigator.clipboard) navigator.clipboard.writeText(n).then(function () { m.textContent = "Order number copied."; }, function () { m.textContent = "Couldn't copy. Please select and copy it."; }); else m.textContent = "Please select the number and copy it."; });
+    $("oEdit").addEventListener("click", function () { if (cur && cur.recorded) { cur = null; } reached = 3; goStep(3); });
+    goStep(1);
+  })();
+  </script>
+  <script src="brand.js"></script>
+</body>
+</html>
