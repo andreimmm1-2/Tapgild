@@ -534,9 +534,9 @@
   <div id="pal" hidden role="dialog" aria-modal="true" aria-label="Search"><div class="box"><input id="palq" type="search" placeholder="Search orders, customers, tap links or pages" autocomplete="off" aria-label="Search"><ul id="pall" role="listbox"></ul></div></div>
   <div id="printArea" aria-hidden="true"></div>
 
-  <script src="config.js?v=20261222c"></script>
-  <script src="sticker.js?v=20261222c"></script>
-  <script src="stand3d.js?v=20261222c"></script>
+  <script src="config.js?v=20261222d"></script>
+  <script src="sticker.js?v=20261222d"></script>
+  <script src="stand3d.js?v=20261222d"></script>
   <script>
   (function () {
     var S = window.SITE || {}, BASE = (S.supabaseUrl || "").replace(/\/+$/, ""), KEY = S.supabaseAnonKey || "";
@@ -869,7 +869,8 @@
       var count = printJobs(queueRows.filter(function (o) { return queueSel[o.id]; }).map(function (o) { return { o: o, n: queueCopies[o.id] || 0 }; }));
       if (!count) return say("qmsg", "Tick at least one order with a number of stands above 0.", "err"); say("qmsg", ""); window.print();
     }
-    function queue3mf() {
+    function queue3mf() { if (window.Stand3D) { say("qmsg", "Making the files\u2026"); Stand3D.ready().then(queue3mfNow); } else queue3mfNow(); }
+    function queue3mfNow() {
       var sel = queueRows.filter(function (o) { return queueSel[o.id] && (queueCopies[o.id] || 0) > 0; }); if (!sel.length) return say("qmsg", "Tick at least one order with a number of stands above 0.", "err");
       var total = 0, warn = [], guides = []; sel.forEach(function (o, i) { var r = download3mf(o, queueCopies[o.id], $("qexp").checked); if (r.err) { warn.push(r.err); return; } total += r.files; guides.push(o.number + ": " + r.guide.replace("Load in the slicer: ", "")); r.warn.forEach(function (w) { warn.push(o.number + ": " + w); }); });
       say("qmsg", "Downloading " + total + " print file" + (total === 1 ? "" : "s") + ". Open them in your slicer. " + guides.join(" ") + (warn.length ? " Check: " + warn.join("; ") : ""), warn.length ? "err" : "ok");
@@ -1211,10 +1212,11 @@
     $("dsave").addEventListener("click", saveNote); Array.prototype.forEach.call(document.querySelectorAll("#dtabs button"), function (b) { b.addEventListener("click", function () { dtabShow(b.getAttribute("data-dt")); }); }); $("pfile").addEventListener("change", previewProof); $("psend").addEventListener("click", sendProof); $("dsendnow").addEventListener("click", sendNow); $("dtpl").addEventListener("change", setTemplate);
     $("dcopyaddr").addEventListener("click", function () { copy((D(current).name ? D(current).name + "\n" : "") + addr(current), "Address copied"); });
     $("dcopyall").addEventListener("click", function () { var d = D(current); copy([current.number, d.name, d.shop, d.email, d.phone, addr(current), itemText(current) + " · " + gbp(value(current))].filter(Boolean).join("\n"), "Details copied"); });
-    $("d3mf").addEventListener("click", function () {
+    $("d3mf").addEventListener("click", function () { if (window.Stand3D) Stand3D.ready().then(do3mf); else do3mf(); });
+    function do3mf() {
       if (!current || !D(current).design) return; var r = download3mf(current, Math.max(1, stickersFor(current)), $("dexp").checked);
       $("d3note").textContent = r.err ? r.err : "Downloading " + r.files + " file" + (r.files === 1 ? "" : "s") + ", up to " + r.per + " stands per plate. " + r.guide + (r.warn.length ? " Check: " + r.warn.join("; ") + "." : "");
-    });
+    }
     $("dprint").addEventListener("click", function () {
       if (!current || !D(current).design) return; if (!printJobs([{ o: current, n: Math.max(1, stickersFor(current)) }])) return; window.print();
     });

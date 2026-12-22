@@ -7,10 +7,10 @@
    Browser only (needs a canvas). No libraries. Used by admin.html. */
 (function () {
   "use strict";
-  var P = { W: 76, H: 94, T: 2.4, FOOT: 36, ANG: 75, R: 10, INL: 0.8, RES: 0.2, BED: 250, GAP: 5, MINFONT: 5 };
+  var P = { W: 78, H: 93.6, T: 2.4, FOOT: 36, ANG: 75, R: 10, INL: 0.8, RES: 0.2, BED: 250, GAP: 5, MINFONT: 5 };
   var FAMILY = '"Bricolage Grotesque", "Arial Black", Arial, sans-serif';
 
-  function ready() { try { return Promise.all([document.fonts.load('800 20px "Bricolage Grotesque"'), document.fonts.load('700 20px "Bricolage Grotesque"')]).catch(function () {}); } catch (e) { return Promise.resolve(); } }
+  function ready() { try { return Promise.all([document.fonts.load('800 20px "Bricolage Grotesque"'), document.fonts.load('700 20px "Bricolage Grotesque"'), document.fonts.load('400 20px "Instrument Serif"'), document.fonts.load('500 20px "JetBrains Mono"')]).catch(function () {}); } catch (e) { return Promise.resolve(); } }
   function clean(s) { return String(s || "").replace(/[\u0000-\u001f<>]/g, "").replace(/\s+/g, " ").trim(); }
 
   /* ---- draw the front, top-down, in millimetres ---- */
@@ -74,6 +74,77 @@
     return { L: L, nx: nx, ny: ny, warn: warn };
   }
 
+
+  /* ---- 1:1 with the design: draw the same picture the customer designed, then turn it into cells ---- */
+  function hexRgb(h) { h = String(h).replace("#", ""); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
+  function num(e, k, dflt) { var v = parseFloat(e.getAttribute(k)); return isFinite(v) ? v : dflt; }
+  function drawNode(ctx, el, minSW) {
+    var tag = el.tagName.toLowerCase(), fill = el.getAttribute("fill"), stroke = el.getAttribute("stroke"), i;
+    if (tag === "defs" || tag === "title") return;
+    if (tag === "g") { for (i = 0; i < el.children.length; i++) drawNode(ctx, el.children[i], minSW); return; }
+    if (fill && fill.indexOf("url(") === 0) return;                      /* the faint layer-line overlay: not part of the print */
+    var sw = Math.max(num(el, "stroke-width", 1), minSW);
+    ctx.fillStyle = fill && fill !== "none" ? fill : "transparent"; ctx.strokeStyle = stroke && stroke !== "none" ? stroke : "transparent"; ctx.lineWidth = sw;
+    ctx.lineCap = el.getAttribute("stroke-linecap") || "butt"; ctx.lineJoin = el.getAttribute("stroke-linejoin") || "miter";
+    var doFill = !!fill && fill !== "none", doStroke = !!stroke && stroke !== "none";
+    if (tag === "path") { var p = new Path2D(el.getAttribute("d")); if (doFill) ctx.fill(p); if (doStroke) ctx.stroke(p); }
+    else if (tag === "rect") {
+      var x = num(el, "x", 0), y = num(el, "y", 0), w = num(el, "width", 0), h = num(el, "height", 0), rx = Math.min(num(el, "rx", 0), w / 2, h / 2);
+      ctx.beginPath(); if (rx > 0 && ctx.roundRect) ctx.roundRect(x, y, w, h, rx); else ctx.rect(x, y, w, h);
+      if (doFill) ctx.fill(); if (doStroke) ctx.stroke();
+    } else if (tag === "circle") { ctx.beginPath(); ctx.arc(num(el, "cx", 0), num(el, "cy", 0), num(el, "r", 0), 0, 2 * Math.PI); if (doFill) ctx.fill(); if (doStroke) ctx.stroke(); }
+    else if (tag === "line") { ctx.beginPath(); ctx.moveTo(num(el, "x1", 0), num(el, "y1", 0)); ctx.lineTo(num(el, "x2", 0), num(el, "y2", 0)); if (doStroke) ctx.stroke(); }
+    else if (tag === "text") {
+      ctx.font = (el.getAttribute("font-weight") || 400) + " " + num(el, "font-size", 12) + "px " + (el.getAttribute("font-family") || "sans-serif");
+      ctx.textAlign = el.getAttribute("text-anchor") === "middle" ? "center" : "left"; ctx.textBaseline = "alphabetic";
+      if ("letterSpacing" in ctx) ctx.letterSpacing = el.getAttribute("letter-spacing") ? parseFloat(el.getAttribute("letter-spacing")) + "px" : "0px";
+      ctx.fillStyle = fill || "#000";
+      var spans = el.querySelectorAll("tspan");
+      if (spans.length) { for (i = 0; i < spans.length; i++) ctx.fillText(spans[i].textContent, num(spans[i], "x", num(el, "x", 0)), num(spans[i], "y", num(el, "y", 0))); }
+      else ctx.fillText(el.textContent, num(el, "x", 0), num(el, "y", 0));
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+    }
+  }
+  function box3(m, nx, ny, grow) {   /* 3 x 3 grow (or shrink) of a mask by one cell */
+    var o = new Uint8Array(m.length), i, j, a, b;
+    for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) {
+      var hit = grow ? 0 : 1;
+      for (b = -1; b <= 1; b++) for (a = -1; a <= 1; a++) {
+        var x = i + a, y = j + b, v = x < 0 || y < 0 || x >= nx || y >= ny ? 0 : m[y * nx + x];
+        if (grow) { if (v) hit = 1; } else if (!v) hit = 0;
+      }
+      o[j * nx + i] = hit;
+    }
+    return o;
+  }
+  function thicken(m, nx, ny) {      /* thin lines (under about 0.6 mm) get fatter so the printer can lay them down; thick parts are left alone */
+    var opened = box3(box3(m, nx, ny, false), nx, ny, true), thin = new Uint8Array(m.length), i;
+    for (i = 0; i < m.length; i++) thin[i] = m[i] && !opened[i] ? 1 : 0;
+    var g = box3(thin, nx, ny, true), out = new Uint8Array(m.length);
+    for (i = 0; i < m.length; i++) out[i] = m[i] || g[i] ? 1 : 0;
+    return out;
+  }
+  function paintDesign(d) {
+    var W = P.W, H = P.H, res = P.RES, nx = Math.round(W / res), ny = Math.round(H / res), warn = [];
+    if (!window.StickerArt) throw new Error("sticker.js is missing");
+    var svg = window.StickerArt.render(d), c = document.createElement("canvas"); c.width = nx; c.height = ny;
+    var ctx = c.getContext("2d", { willReadFrequently: true }), sc = nx / 300, minSW = 0.5 / (W / 300);
+    ctx.setTransform(sc, 0, 0, ny / 360, 0, 0);
+    for (var i = 0; i < svg.children.length; i++) drawNode(ctx, svg.children[i], minSW);
+    var px = ctx.getImageData(0, 0, nx, ny).data, cols = [hexRgb(d.bg), hexRgb(d.accent), hexRgb(d.text)], L = new Int8Array(nx * ny), m1 = new Uint8Array(nx * ny), m2 = new Uint8Array(nx * ny), k;
+    for (k = 0; k < nx * ny; k++) {
+      if (px[k * 4 + 3] < 128) { L[k] = -1; continue; }
+      var best = 0, bd = 1e12;
+      [0, 2, 1].forEach(function (ci) { var cc = cols[ci], dd = Math.pow(px[k * 4] - cc[0], 2) + Math.pow(px[k * 4 + 1] - cc[1], 2) + Math.pow(px[k * 4 + 2] - cc[2], 2); if (dd < bd - 1e-6) { bd = dd; best = ci; } });
+      L[k] = best; if (best === 1) m1[k] = 1; else if (best === 2) m2[k] = 1;
+    }
+    var t1 = thicken(m1, nx, ny), t2 = thicken(m2, nx, ny);
+    for (k = 0; k < nx * ny; k++) if (L[k] >= 0) L[k] = t2[k] ? 2 : t1[k] ? 1 : 0;
+    var n1 = 0, n2 = 0; for (k = 0; k < nx * ny; k++) { if (L[k] === 1) n1++; else if (L[k] === 2) n2++; }
+    if (!n1 && !n2) warn.push("The design has no detail or text colour showing: check the colours");
+    return { L: L, nx: nx, ny: ny, warn: warn };
+  }
+
   /* ---- mesh builder ---- */
   function Mesh() { this.v = []; this.t = []; }
   Mesh.prototype.box = function (x0, y0, z0, x1, y1, z1) {
@@ -111,7 +182,7 @@
     }
   }
   function build(d) {
-    var R = paint(d), W = P.W, T = P.T, zi = P.INL, body = new Mesh(), detail = new Mesh(), text = new Mesh();
+    var R = paintDesign(d), W = P.W, T = P.T, zi = P.INL, body = new Mesh(), detail = new Mesh(), text = new Mesh();
     boxes(R, function (v) { return v === 0; }, 0, zi, body);        /* front layer of the stand colour */
     boxes(R, function (v) { return v >= 0; }, zi, T, body);         /* the rest of the plate, same outline */
     boxes(R, function (v) { return v === 1; }, 0, zi, detail);
