@@ -11,6 +11,12 @@
   <meta property="og:title" content="Tapgild — One tap from your counter to your page">
   <meta property="og:description" content="A custom-designed tap stand for your till. Customers tap their phone and whatever you choose opens. Nothing to download.">
   <meta property="og:locale" content="en_GB">
+  <!-- The picture shown when the link is shared on WhatsApp, Instagram or Facebook. Change the address when your own domain is live. -->
+  <meta property="og:url" content="https://andreimmm1-2.github.io/Tapgild/">
+  <meta property="og:image" content="https://andreimmm1-2.github.io/Tapgild/assets/share.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A black and yellow Tapgild stand for Corner Barbers">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -40,7 +46,7 @@
     .cta:hover { transform: translateY(-1px); background: #f5cb66; }
 
     /* ---------- Hero film ---------- */
-    .film { position: relative; height: 560vh; background: var(--black); --pp: 0; --sc: 0.9; --ovo: 0; --r: 0; --b: 0; --c: 0; --l1: 1; --l2: 0; --l3: 0; --u: 0; }
+    .film { position: relative; height: 460vh; background: var(--black); --pp: 0; --sc: 0.9; --ovo: 0; --r: 0; --b: 0; --c: 0; --l1: 1; --l2: 0; --l3: 0; --u: 0; }
     .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
     .glow { position: absolute; left: 70%; top: 54%; width: 100vmin; height: 100vmin; border-radius: 50%; background: radial-gradient(closest-side, rgba(232, 185, 74, 0.225), rgba(232, 185, 74, 0.0) 70%); filter: blur(10px);
       transform: translate(-50%, -50%) scale(calc(0.6 + var(--pp) * 0.8)); opacity: calc(0.3 + var(--pp) * 0.7); }
@@ -58,7 +64,7 @@
       opacity: 0; transform: translateY(14px); filter: blur(6px); transition: opacity 0.45s, transform 0.55s cubic-bezier(.2, .8, .2, 1), filter 0.45s; }
     .film[data-phase="0"] .ch0, .film[data-phase="1"] .ch1, .film[data-phase="2"] .ch2, .film[data-phase="3"] .ch3 { opacity: 1; transform: none; filter: none; }
 
-    .url { display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 0.4rem; padding: 0.55rem 0.95rem; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.04); font-family: var(--mono); font-size: 0.85rem; color: var(--ink); opacity: calc(var(--u) * 6); transform: translateY(calc((1 - min(1, var(--u) * 6)) * 10px)); }
+    .url { display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 1.3rem; padding: 0.55rem 0.95rem; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.04); font-family: var(--mono); font-size: 0.85rem; color: var(--ink); opacity: calc(var(--u) * 6); transform: translateY(calc((1 - min(1, var(--u) * 6)) * 10px)); }
     .url i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
     .url b { font-weight: 400; display: inline-block; clip-path: inset(0 calc((1 - var(--u)) * 100%) 0 0); }
 
@@ -72,38 +78,11 @@
     .film[data-phase="1"] .steps span:nth-child(2)::after, .film[data-phase="2"] .steps span:nth-child(2)::after, .film[data-phase="3"] .steps span:nth-child(2)::after { width: 100%; }
     .film[data-phase="3"] .steps span:nth-child(3) { opacity: 1; color: var(--ink); } .film[data-phase="3"] .steps span:nth-child(3)::after { width: 100%; }
 
-    .cluster { position: absolute; z-index: 2; left: 70%; top: 54%; width: min(94vh, 58vw); aspect-ratio: 1 / 1; will-change: transform; transform: translate(-50%, -50%) scale(var(--sc)); }
-    .shot { position: relative; width: 100%; height: 100%; --s: 0.6; }
-    .shot canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-    .cshadow { position: absolute; left: 20%; top: 79%; width: 56%; height: 6%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.9), transparent); filter: blur(6px); }
-
-    /* live phone screen laid on the rendered phone (1000px design space) */
-    .ov { position: absolute; left: 0; top: 0; width: 1000px; height: 1000px; transform-origin: 0 0; transform: scale(var(--s)); pointer-events: none; opacity: var(--ovo); }
-    .ring { position: absolute; left: 500px; top: 208px; width: 240px; height: 240px; margin: -120px 0 0 -120px; border: 6px solid var(--accent); border-radius: 50%; opacity: calc((1 - var(--r)) * var(--r) * 3.4); }
-    .ring.r1 { transform: scale(calc(0.25 + var(--r) * 2.6)); } .ring.r2 { transform: scale(calc(0.25 + var(--r) * 1.8)); } .ring.r3 { transform: scale(calc(0.25 + var(--r) * 1.0)); }
-    .scr { position: absolute; left: 0; top: 0; width: 300px; height: 629px; transform-origin: 0 0; border-radius: 38px; overflow: hidden; container-type: inline-size; transform: matrix(0.7841, -0.07127, 0.04409, 0.8404, 387.98, 225.27); font-family: var(--display); }
-    .island { position: absolute; z-index: 5; left: 50%; top: 2.2%; width: 27%; height: 3.4%; transform: translateX(-50%); background: #000; border-radius: 99px; }
-    .lock { position: absolute; inset: 0; color: #fff; text-align: center; padding-top: 15cqw; opacity: calc(1 - var(--c)); }
-    .lock small { display: block; font-size: 5cqw; opacity: 0.9; }
-    .lock strong { display: block; font-size: 24cqw; line-height: 1; font-weight: 600; letter-spacing: -0.04em; margin-top: 1cqw; }
-    .banner { position: absolute; z-index: 4; left: 5cqw; right: 5cqw; top: 56cqw; padding: 4.5cqw; border-radius: 7cqw; background: rgba(244, 241, 234, 0.97); color: #161616; display: flex; gap: 4cqw; align-items: center;
-      transform: translateY(calc((1 - var(--b)) * 30cqw)) scale(calc(0.94 + var(--b) * 0.06)); opacity: calc(var(--b) * (1 - var(--c))); }
-    .banner .dot { flex: none; width: 11cqw; height: 11cqw; border-radius: 50%; background: #161616; display: grid; place-items: center; }
-    .banner .dot svg { width: 58%; height: 58%; }
-    .banner div:last-child { min-width: 0; }
-    .banner b { display: block; font-size: 6.2cqw; line-height: 1.15; overflow-wrap: anywhere; }
-    .banner span { display: block; font-size: 5cqw; line-height: 1.2; color: #6b5f45; overflow-wrap: anywhere; }
-    .page { position: absolute; z-index: 3; inset: 0; background: #fff; color: #161616; transform: translateY(calc((1 - var(--c)) * 102%)); }
-    .pg { position: absolute; inset: 14cqw 6cqw 6cqw; }
-    .pg header { display: flex; align-items: center; gap: 3cqw; }
-    .av { width: 11cqw; height: 11cqw; border-radius: 50%; background: var(--deep); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 5cqw; }
-    .pg b { display: block; font-size: 5.4cqw; line-height: 1.15; }
-    .pg small { display: block; font-size: 3.8cqw; color: #7a7468; }
-    .pg p { margin-top: 5cqw; font-size: 4.6cqw; }
-    .chips { margin-top: 3cqw; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5cqw; }
-    .chip { border: 1.5px solid #d8d2c4; border-radius: 3cqw; padding: 2.5cqw; text-align: center; font-size: 4.4cqw; }
-    .chip.sel { background: #161616; color: #fff; border-color: #161616; }
-    .btnx { margin-top: 5cqw; background: var(--deep); color: #fff; border-radius: 99px; padding: 3cqw; text-align: center; font-size: 4.6cqw; font-weight: 700; }
+    .hero3d { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; display: block; }
+    .acts { display: flex; align-items: center; gap: 1.1rem; margin-top: 1.4rem; flex-wrap: wrap; }
+    .acts .cta { padding: 0.95rem 1.7rem; font-size: 1.05rem; }
+    .acts span { font-size: 1.2rem; color: var(--muted); }
+    .flat { position: absolute; z-index: 1; left: 70%; top: 52%; width: min(24rem, 60vw); transform: translate(-50%, -50%); }
 
     /* ---------- Stage 2 ---------- */
     .strip { overflow: hidden; border-block: 1px solid var(--line); padding: 1.4rem 0; background: #0f0f0f; }
@@ -162,7 +141,7 @@
 
     /* ---------- Stage 3: change the link ---------- */
     .change { position: relative; background: #0f0f0f; border-top: 1px solid var(--line); --q: 0; }
-    .change.pinned { height: 360vh; }
+    .change.pinned { height: 280vh; }
     .cstage { padding: clamp(4rem, 8vw, 7rem) var(--pad); }
     .change.pinned .cstage { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; padding-top: 5rem; padding-bottom: 2rem; overflow: hidden; }
     .cgrid { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
@@ -188,17 +167,10 @@
     .cnote { margin-top: 1rem; font-size: 1.1rem; font-style: italic; color: var(--muted); }
     .cvis { position: relative; justify-self: center; width: 100%; max-width: 640px; }
     .cglow { position: absolute; left: 50%; top: 52%; width: 90%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(232, 185, 74, 0.203), transparent 70%); }
-    .cshot { max-height: 74svh; margin-inline: auto; aspect-ratio: 1 / 1; width: min(100%, 74svh); }
-    .cshot img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-    .dm .pg { opacity: 0; transform: translateY(5cqw); transition: opacity 0.45s, transform 0.5s cubic-bezier(.2, .8, .2, 1); }
-    .dm .pg.on { opacity: 1; transform: none; }
-    .dm { background: #fff; color: #161616; font-family: var(--display); }
-    .grid3 { margin-top: 4cqw; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5cqw; }
-    .grid3 i { aspect-ratio: 1; border-radius: 2cqw; background: linear-gradient(135deg, #e8dcc0, #f6f0e2); }
-    .grid3 i:nth-child(2n) { background: linear-gradient(135deg, #dccaa0, #f1e8d2); } .grid3 i:nth-child(3n) { background: linear-gradient(135deg, #efe3c6, #faf6ea); }
-    .starsx { margin-top: 7cqw; font-size: 9cqw; color: #F5B301; letter-spacing: 1cqw; }
+    .cshot { position: relative; display: block; margin-inline: auto; aspect-ratio: 1 / 1; width: min(100%, 74svh); cursor: grab; }
+    .cshot canvas { width: 100%; height: 100%; display: block; }
     @media (max-width: 820px) { .cgrid { grid-template-columns: 1fr; } .cshot { width: min(100%, 90vw); } }
-    @media (prefers-reduced-motion: reduce) { .saved.pulse { animation: none; opacity: 1; } .dm .pg { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .saved.pulse { animation: none; opacity: 1; } }
 
     /* ---------- Sticker styles + Stage 4 ---------- */
     .looks, .how, .pricing { padding: clamp(4rem, 8vw, 7rem) var(--pad); border-top: 1px solid var(--line); background: var(--black); }
@@ -242,7 +214,7 @@
     /* ---------- Features showcase ---------- */
     .feat { position: relative; border-top: 1px solid var(--line); background: radial-gradient(50rem 30rem at 80% 50%, rgba(232, 185, 74, 0.09), transparent 70%), #0f0f0f; --f: 0; }
     .fpin { padding: clamp(4rem, 8vw, 7rem) var(--pad); }
-    .feat.pinned { height: 600vh; }
+    .feat.pinned { height: 420vh; }
     .feat.pinned .fpin { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; padding-top: 5rem; padding-bottom: 2rem; overflow: hidden; }
     .fgrid { width: 100%; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; }
     .fleft h2 { font-family: var(--display); font-weight: 800; letter-spacing: -0.05em; line-height: 0.95; font-size: clamp(2.4rem, 4.8vw, 4.4rem); max-width: 10ch; }
@@ -334,13 +306,15 @@
     .next { padding: 4rem var(--pad); text-align: center; font-family: var(--mono); font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); }
     .next span { display: block; height: 0; }
 
+    @media (max-width: 1000px) { .top nav { display: none; } }
+    .wordmark, .top nav a { white-space: nowrap; }
     @media (max-width: 820px) {
-      .top nav { display: none; }
       .copy { top: 4.9rem; transform: none; width: auto; right: var(--pad); }
       .copy h1 { font-size: clamp(2.6rem, 12.5vw, 4.2rem); }
       .caps { height: 4.2rem; margin-top: 0.9rem; } .ch { font-size: 1.35rem; max-width: none; }
       .url { display: none; } .steps { display: none; }
-      .cluster { left: 50%; top: 64%; width: min(128vw, 78vh); }
+      .acts { position: absolute; margin: 0; top: calc(100svh - 4.9rem - 6.2rem); left: 0; right: 0; justify-content: space-between; flex-wrap: nowrap; gap: 0.8rem; } .acts span { font-size: 1.05rem; line-height: 1.15; }
+      .flat { left: 50%; top: 60%; width: 58vw; }
       .glow { left: 50%; top: 64%; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -350,7 +324,7 @@
 
     /* ---- live sticker maker ---- */
     .mk { padding: clamp(4rem, 8vw, 7rem) var(--pad); border-top: 1px solid var(--line); background: radial-gradient(50rem 30rem at 80% 50%, rgba(232,185,74,.13), transparent 70%), var(--black); }
-    .mk-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; max-width: none; margin: 0; }
+    .mk-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; max-width: none; margin: 0; }
     .mk h2 { font-family: var(--display); font-weight: 800; letter-spacing: -0.05em; line-height: .95; font-size: clamp(2.4rem, 4.8vw, 4.4rem); max-width: 12ch; }
     .mk .llead { margin: 1rem 0 1.6rem; max-width: 30rem; }
     .mk-lab { display: block; font-family: var(--mono); font-size: .78rem; color: var(--muted); margin: 1.3rem 0 .5rem; }
@@ -364,7 +338,7 @@
     .mk-chips button { font: 700 .9rem var(--display); color: var(--ink); background: transparent; border: 1.5px solid var(--line); border-radius: 999px; padding: .45rem 1rem; cursor: pointer; transition: border-color .2s, background .2s; }
     .mk-chips button[aria-pressed="true"] { border-color: var(--accent); background: rgba(232,185,74,.13); }
     .mk-go { display: inline-block; margin-top: 1.8rem; } .mk-note { margin-top: .8rem; font: 400 .78rem var(--mono); color: var(--muted); }
-    .mk-stage { position: relative; display: grid; place-items: center; min-height: clamp(24rem, 46vw, 37rem); perspective: 1200px; border-radius: 28px; border: 1px solid var(--line);
+    .mk-stage { position: sticky; top: 5rem; display: grid; place-items: center; height: min(calc(100svh - 7rem), 44rem); perspective: 1200px; border-radius: 28px; border: 1px solid var(--line);
       background: radial-gradient(30rem 24rem at 50% 40%, rgba(232,185,74,.22), transparent 70%), linear-gradient(180deg, #151515, #0a0a0a); overflow: hidden; }
     .mk-stage::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 2.6rem 2.6rem; -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent); }
     .mk-tilt { position: relative; width: min(62%, 21rem); aspect-ratio: 5 / 6; transform-style: preserve-3d; transition: transform .3s ease-out; will-change: transform; animation: mkfloat 6s ease-in-out infinite; }
@@ -372,7 +346,14 @@
     .mk-floor { position: absolute; left: 50%; bottom: 6%; width: 55%; height: 2rem; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(0,0,0,.7), transparent); filter: blur(4px); }
     .mk-hint { position: absolute; bottom: .9rem; font: 400 .72rem var(--mono); color: var(--muted); }
     @keyframes mkfloat { 50% { transform: translateY(-8px) rotate(.6deg); } }
-    @media (max-width: 860px) { .mk-in { grid-template-columns: 1fr; } .mk-stage { order: -1; min-height: 22rem; } .mk-hint { display: none; } }
+    @media (max-width: 860px) { .mk-in { grid-template-columns: 1fr; } .mk-stage { order: -1; position: relative; top: 0; height: 25rem; } }
+    .mk-acts[hidden], .cvis[hidden] { display: none !important; }
+    .mk3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .mk-acts { position: absolute; z-index: 2; left: 0; right: 0; bottom: 1rem; display: flex; justify-content: center; gap: .5rem; }
+    .mk-acts button, .mk-share { font: 700 .92rem var(--display); color: var(--ink); background: rgba(15,15,15,.8); border: 1.5px solid var(--line); border-radius: 999px; padding: .6rem 1.1rem; cursor: pointer; transition: border-color .2s; }
+    .mk-acts button:hover, .mk-share:hover { border-color: var(--accent); } .mk-acts .main { background: var(--accent); border-color: var(--accent); color: #0b0b0b; }
+    .mk-row { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; margin-top: 1.8rem; } .mk-row .mk-go { margin: 0; }
+    .mk-row .mk-share { background: none; padding: 1rem 1.4rem; font-size: 1rem; }
     @media (prefers-reduced-motion: reduce) { .mk-tilt { animation: none; } }
     /* ---- reading progress + nav polish ---- */
     .rbar { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: var(--accent); z-index: 60; pointer-events: none; }
@@ -398,24 +379,6 @@
     <a class="cta js-order" href="order.html">Order yours</a>
   </header>
 
-  <!-- The live screen shown on the 3D phone -->
-  <template id="screen-tpl">
-    <div class="island"></div>
-    <div class="lock"><small>Monday 21 December</small><strong>9:41</strong></div>
-    <div class="banner">
-      <div class="dot"><svg viewBox="0 0 48 48" fill="none" stroke="#ECE2FF" stroke-width="5" stroke-linecap="round"><path d="M14 14a14 14 0 0 1 0 20"/><path d="M24 8a24 24 0 0 1 0 32"/></svg></div>
-      <div><b class="shop">Corner Barbers</b><span>Book your cut</span></div>
-    </div>
-    <div class="page">
-      <div class="pg">
-        <header><div class="av shop-i">C</div><div><b class="shop">Corner Barbers</b><small>Book online</small></div></header>
-        <p>Pick a time</p>
-        <div class="chips"><div class="chip">10:00</div><div class="chip sel">10:30</div><div class="chip">11:00</div><div class="chip">11:30</div></div>
-        <div class="btnx">Book your cut</div>
-      </div>
-    </div>
-  </template>
-
   <main id="main">
     <div class="film" id="film" data-phase="0">
       <div class="stage">
@@ -433,18 +396,13 @@
             <p class="ch ch2">No app. No battery. Nothing to download.</p>
             <p class="ch ch3">Your page is already open.</p>
           </div>
+          <div class="acts"><a class="cta" href="#looks">Design yours</a><span>£20 one-off.<br>No monthly fee needed.</span></div>
           <div class="url" aria-hidden="true"><i></i><b id="url">tapgild.com/cornerbarbers</b></div>
         </div>
 
         <div class="steps" aria-hidden="true"><span>01 Look</span><span>02 Tap</span><span>03 Open</span></div>
 
-        <div class="cluster" aria-hidden="true">
-          <div class="shot">
-            <div class="cshadow"></div>
-            <canvas id="seq" width="1000" height="1000" role="img" aria-label="A Tapgild stand turning, then a phone tapping it and opening the shop's page"></canvas>
-            <div class="ov"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="scr" id="scr"></div></div>
-          </div>
-        </div>
+        <canvas class="hero3d" id="seq" role="img" aria-label="A Tapgild stand turning, then a phone tapping it and opening the shop's page"></canvas>
       </div>
     </div>
 
@@ -455,6 +413,27 @@
         <span>Instagram</span><span>Reviews</span><span>Menu</span><span>Wi-Fi</span><span>Bookings</span><span>Anything</span>
       </div>
     </div>
+
+    <!-- ===== Live sticker maker ===== -->
+    <section class="mk" id="looks">
+      <div class="mk-in">
+        <div class="mk-copy">
+          <h2>Make yours in ten seconds.</h2>
+          <p class="llead">Type your shop name and pick a look. This is the stand we'd print for you, to scale. Spin it round, then tap it.</p>
+          <label class="mk-lab" for="mkName">Your shop name</label>
+          <input id="mkName" class="mk-in-t" type="text" maxlength="28" placeholder="Corner Barbers" autocomplete="off">
+          <span class="mk-lab">Pick a look</span>
+          <div class="mk-looks" id="mkLooks"></div>
+          <span class="mk-lab">Lettering</span>
+          <div class="mk-chips" id="mkFont"></div>
+          <span class="mk-lab">What a tap opens</span>
+          <div class="mk-chips" id="mkPage"></div>
+          <div class="mk-row"><a class="cta big mk-go" id="mkGo" href="order.html">Order this design</a><button class="mk-share" id="mkShare" type="button">Send it to someone</button></div>
+          <p class="mk-note" id="mkNote" role="status">Free to try. Nothing is charged until you've approved your proof.</p>
+        </div>
+        <div class="mk-stage" id="mkStage"><div class="mk-tilt" id="mkTilt"></div><div class="mk-floor"></div><div class="mk-acts" id="mkActs" hidden><button type="button" class="main" id="mkTap">Tap it</button><button type="button" id="mkBack">See the back</button></div></div>
+      </div>
+    </section>
 
     <section class="band" id="where">
       <p class="statement" id="statement">Following, reviewing, booking, even joining the Wi-Fi all mean typing. Make any of them a single tap.</p>
@@ -509,32 +488,9 @@
 
           <div class="cvis" aria-live="polite">
             <div class="cglow" aria-hidden="true"></div>
-            <div class="shot cshot">
-              <div class="cshadow"></div>
-              <img src="assets/frame_079.webp" alt="A phone held against the Tapgild stand, showing the shop's page" width="1000" height="1000">
-              <div class="ov" style="opacity:1"><div class="scr dm" id="scr2"></div></div>
-            </div>
+            <div class="cshot"><canvas id="cseq" role="img" aria-label="A phone beside the Tapgild stand, showing the page it opens"></canvas></div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ===== Live sticker maker ===== -->
-    <section class="mk" id="looks">
-      <div class="mk-in">
-        <div class="mk-copy">
-          <h2>Make yours in ten seconds.</h2>
-          <p class="llead">Type your shop name and pick a look. This is the stand we'd print for you. You'll fine-tune everything when you order.</p>
-          <label class="mk-lab" for="mkName">Your shop name</label>
-          <input id="mkName" class="mk-in-t" type="text" maxlength="28" placeholder="Corner Barbers" autocomplete="off">
-          <span class="mk-lab">Pick a look</span>
-          <div class="mk-looks" id="mkLooks"></div>
-          <span class="mk-lab">Lettering</span>
-          <div class="mk-chips" id="mkFont"></div>
-          <a class="cta big mk-go" id="mkGo" href="order.html">Order this design</a>
-          <p class="mk-note">Free to try. Nothing is charged until you've approved your proof.</p>
-        </div>
-        <div class="mk-stage" id="mkStage"><div class="mk-tilt" id="mkTilt"></div><div class="mk-floor"></div><p class="mk-hint">Move your mouse over it</p></div>
       </div>
     </section>
 
@@ -567,7 +523,7 @@
           <div class="fright" id="fright">
             <article class="fp on">
               <div class="fv v-phones"><div class="ph"><b>iPhone</b><i>✓</i></div><div class="ph"><b>Android</b><i>✓</i></div></div>
-              <h3>Every phone</h3><p>Hold a modern iPhone or Android to it and the page opens. No app, no sign-up. Older phones can scan the QR code instead.</p>
+              <h3>Every phone</h3><p>Hold a modern iPhone or Android to it and the page opens. No app, no sign-up. It's the same tap people already use to pay.</p>
             </article>
             <article class="fp">
               <div class="fv v-batt"><div class="bt"><span></span></div><em>0</em></div>
@@ -604,33 +560,12 @@
       </div>
     </section>
 
-    <template id="demo-tpl">
-      <div class="island"></div>
-      <div class="pg" data-d="0">
-        <header><div class="av shop-i">C</div><div><b class="shop">Corner Barbers</b><small class="ig-url">instagram.com/cornerbarbers</small></div></header>
-        <div class="btnx">Follow</div>
-        <div class="grid3"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      </div>
-      <div class="pg" data-d="1">
-        <header><div class="av shop-i">C</div><div><b class="shop">Corner Barbers</b><small>Google reviews</small></div></header>
-        <div class="starsx">★★★★★</div>
-        <p>How was your visit?</p>
-        <div class="btnx">Leave a review</div>
-      </div>
-      <div class="pg on" data-d="2">
-        <header><div class="av shop-i">C</div><div><b class="shop">Corner Barbers</b><small>Book online</small></div></header>
-        <p>Pick a time</p>
-        <div class="chips"><div class="chip">10:00</div><div class="chip sel">10:30</div><div class="chip">11:00</div><div class="chip">11:30</div></div>
-        <div class="btnx">Book your cut</div>
-      </div>
-    </template>
-
     <!-- ===== Stage 5: FAQ, order, footer, legal ===== -->
     <section class="faq" id="faq">
       <div class="faqgrid">
         <div class="faqhead">
           <h2>Questions, answered.</h2>
-          <p class="llead">The things shop owners ask us most.</p>
+          <p class="llead">The things worth knowing before you order.</p>
           <div class="chips" role="tablist" aria-label="Filter questions">
             <button class="chp on" type="button" data-f="all">All</button>
             <button class="chp" type="button" data-f="customers">Your customers</button>
@@ -640,7 +575,7 @@
         </div>
         <div class="qlist">
 <div class="qa" data-cat="customers"><button class="q" type="button" aria-expanded="false" aria-controls="a0" id="q0"><span class="qn">01</span><span class="qt">Do my customers need an app?</span><i aria-hidden="true"></i></button><div class="a" id="a0" role="region" aria-labelledby="q0"><div><p>No. They hold their phone to the stand and the page opens in their normal browser. Nothing to download and nothing to sign up for.</p></div></div></div>
-<div class="qa" data-cat="customers"><button class="q" type="button" aria-expanded="false" aria-controls="a1" id="q1"><span class="qn">02</span><span class="qt">Which phones does it work with?</span><i aria-hidden="true"></i></button><div class="a" id="a1" role="region" aria-labelledby="q1"><div><p>Modern iPhones and most Android phones. If someone's phone can't tap, a QR code on the stand does the same job.</p></div></div></div>
+<div class="qa" data-cat="customers"><button class="q" type="button" aria-expanded="false" aria-controls="a1" id="q1"><span class="qn">02</span><span class="qt">Which phones does it work with?</span><i aria-hidden="true"></i></button><div class="a" id="a1" role="region" aria-labelledby="q1"><div><p>iPhones from the XS and XR (2018) onwards, and most Android phones with NFC switched on. It's the same chip people use to pay with their phone, so if they can do that, they can almost always tap your stand.</p></div></div></div>
 <div class="qa" data-cat="customers"><button class="q" type="button" aria-expanded="false" aria-controls="a2" id="q2"><span class="qn">03</span><span class="qt">Does it need charging?</span><i aria-hidden="true"></i></button><div class="a" id="a2" role="region" aria-labelledby="q2"><div><p>No. There's no battery and nothing to plug in.</p></div></div></div>
 <div class="qa" data-cat="stand"><button class="q" type="button" aria-expanded="false" aria-controls="a3" id="q3"><span class="qn">04</span><span class="qt">What can I make it open?</span><i aria-hidden="true"></i></button><div class="a" id="a3" role="region" aria-labelledby="q3"><div><p>Any web link: your Instagram, a menu, a Wi-Fi details page, a Google review link, a booking form, an offer. You choose when you order.</p></div></div></div>
 <div class="qa" data-cat="stand"><button class="q" type="button" aria-expanded="false" aria-controls="a4" id="q4"><span class="qn">05</span><span class="qt">Can I change where it goes later?</span><i aria-hidden="true"></i></button><div class="a" id="a4" role="region" aria-labelledby="q4"><div><p>Yes. With the £5 a month plan, send us the new link from your private page, from your phone or laptop, and we change it for you. Without the plan, the stand keeps opening the link you started with.</p></div></div></div>
@@ -670,7 +605,9 @@
   </main>
 
   <!-- ============ EDIT THESE LATER ============ -->
-  <script src="config.js"></script>
+  <script src="config.js?v=20261223d"></script>
+  <script src="sticker.js?v=20261223d"></script>
+  <script src="scene3d.js?v=20261223d"></script>
 
   <script>
   (function () {
@@ -682,41 +619,18 @@
 
     /* details from SITE */
     Array.prototype.forEach.call(document.querySelectorAll(".js-order"), function (a) { if (S.orderLink) a.setAttribute("href", S.orderLink); });
-    document.getElementById("url").textContent = (S.domain || "tapgild.com") + "/" + (S.demoPath || "cornerbarbers");
-    var shop = S.demoShop || "Corner Barbers";
-    var scr = document.getElementById("scr");
-    scr.appendChild(document.getElementById("screen-tpl").content.cloneNode(true));
-    Array.prototype.forEach.call(scr.querySelectorAll(".shop"), function (el) { el.textContent = shop; });
-    Array.prototype.forEach.call(scr.querySelectorAll(".shop-i"), function (el) { el.textContent = shop.charAt(0).toUpperCase(); });
-
-    /* keep the 1000px overlay lined up with the shot at any size */
-    var shotEls = document.querySelectorAll(".shot");
-    function fit() { Array.prototype.forEach.call(shotEls, function (s) { s.style.setProperty("--s", (s.clientWidth / 1000).toFixed(4)); }); }
-    if (window.ResizeObserver) { var ro = new ResizeObserver(fit); Array.prototype.forEach.call(shotEls, function (s) { ro.observe(s); }); }
-    window.addEventListener("resize", fit); fit();
-
-    /* rendered frames: orbit (64) then phone tap (80). One whole frame at a time: no blending, so no ghosting */
-    var OR = 64, FR = 80, orbit = [], frames = [], cv = document.getElementById("seq"), cx = cv.getContext("2d"), shown = "";
-    var wantSet = orbit, want = 0;
-    function pad(n) { return ("00" + n).slice(-3); }
-    function ready(im) { return im && im.complete && im.naturalWidth; }
-    function drawFrame(set, f) {
-      var k = Math.max(0, Math.min(set.length - 1, Math.round(f)));
-      var key = (set === orbit ? "o" : "f") + k;
-      if (shown === key) return;
-      while (k > 0 && !ready(set[k])) k--;
-      if (!ready(set[k])) return;
-      cx.clearRect(0, 0, 1000, 1000); cx.drawImage(set[k], 0, 0, 1000, 1000); shown = key;
-    }
-    function load(arr, prefix, n) {
-      for (var i = 0; i < n; i++) (function (i) {
-        var im = new Image(); im.onload = function () { shown = ""; drawFrame(wantSet, want); };
-        im.src = "assets/" + prefix + pad(i) + ".webp"; arr[i] = im;
-      })(i);
-    }
-    /* load order: the first view first, the phone-tap frames once the page has settled (reduced motion goes straight to the tap) */
-    if (reduce) { load(frames, "frame_", FR); load(orbit, "orbit_", OR); }
-    else { load(orbit, "orbit_", OR); setTimeout(function () { load(frames, "frame_", FR); }, 350); }
+    /* A personal link: index.html?shop=Joe's%20Cafe shows the whole page made up for that shop */
+    var qs = new URLSearchParams(location.search), mine = (qs.get("shop") || "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 28), G = window.TG = { shop: mine || S.demoShop || "Corner Barbers", personal: !!mine, qs: qs, views: [] };
+    var shop = G.shop, A = window.StickerArt, slug = mine ? mine.toLowerCase().replace(/[^a-z0-9]+/g, "") || "yourshop" : (S.demoPath || "cornerbarbers"), start = Object.prototype.hasOwnProperty.call(A.presets, qs.get("p")) && A.presetReady(A.presets[qs.get("p")]) ? qs.get("p") : "Black and yellow";
+    G.look = A.clean(Object.assign({ border: "double", preset: start, font: qs.get("f") }, A.presets[start])); G.look.headline = mine;
+    G.page = /^(booking|instagram|reviews|menu)$/.test(qs.get("go") || "") ? qs.get("go") : "booking";
+    document.getElementById("url").textContent = (S.domain || "tapgild.com") + "/" + slug;
+    if (mine) { document.querySelector(".ch0").textContent = "This one's made up for " + mine + "."; document.querySelector(".acts .cta").textContent = "Make it yours"; document.title = mine + " x Tapgild"; }
+    function face() { return Object.assign({}, G.look, { headline: G.look.headline || G.shop }); }
+    var hero = window.Scene3D && Scene3D.create(document.getElementById("seq"), { small: innerWidth < 821 }), side = window.Scene3D && Scene3D.create(document.getElementById("cseq"), { small: true });
+    G.paint = function () { var d = face(); if (hero) hero.design(d).screen({ shop: d.headline, page: G.page }); if (side) side.design(d).screen({ shop: d.headline }); };
+    if (!hero) { var fl = document.createElement("div"); fl.className = "flat"; fl.appendChild(A.render(face())); document.getElementById("seq").replaceWith(fl); }
+    G.paint();
 
     /* scroll film, with a time-based glide */
     var film = document.getElementById("film"), target = 0, cur = 0, raf = 0, lastT = 0;
@@ -726,20 +640,18 @@
     }
     function render() {
       var p = cur, st = film.style;
-      if (p < 0.3) { wantSet = orbit; want = seg(p, 0.02, 0.3) * (OR - 1); }
-      else { wantSet = frames; want = seg(p, 0.3, 0.6) * (FR - 1); }
-      drawFrame(wantSet, want);
+      if (hero) {
+        var nar = innerWidth < 821, asp = innerWidth / innerHeight, k = Math.max(1, 0.66 / asp), a = ease(seg(p, 0.3, 0.56)), b2 = ease(seg(p, 0.74, 0.9)), P3 = Scene3D.PHONE, spin = ease(seg(p, 0.01, 0.31));
+        hero.screen({ banner: ease(seg(p, 0.63, 0.7)), open: ease(seg(p, 0.84, 0.95)) });
+        hero.set({ yaw: -0.5 + spin * (Math.PI * 2 + 0.8), pitch: 0.14 + 0.16 * Math.sin(spin * Math.PI), dist: (320 - 14 * spin + (nar ? 96 : 150) * a + (nar ? 62 * b2 : 0)) * k, tx: (nar ? 30 : 22) * b2, ty: 44 + 14 * a, sx: nar ? -0.04 * a : 0.42 - 0.12 * a + 0.06 * b2, sy: nar ? -0.2 + 0.03 * a : -0.04,
+          phone: a > 0 ? Scene3D.mix(Scene3D.mix(P3.away, P3.tap, a), P3.show, b2) : null, ring: p > 0.55 && p < 0.76 ? seg(p, 0.55, 0.76) : 0 });
+      }
       st.setProperty("--pp", p.toFixed(4));
-      st.setProperty("--sc", (0.9 + 0.1 * seg(p, 0, 0.3) + 0.04 * seg(p, 0.7, 1)).toFixed(4));
       var l2in = ease(seg(p, 0.27, 0.4)), l3in = ease(seg(p, 0.76, 0.88));
       st.setProperty("--l1", (1 - l2in).toFixed(3));
       st.setProperty("--l2", (l2in * (1 - l3in)).toFixed(3));
       st.setProperty("--l3", l3in.toFixed(3));
       st.setProperty("--u", seg(p, 0.6, 0.8).toFixed(3));
-      st.setProperty("--ovo", seg(p, 0.58, 0.62).toFixed(4));
-      st.setProperty("--r", seg(p, 0.6, 0.8).toFixed(4));
-      st.setProperty("--b", ease(seg(p, 0.68, 0.8)).toFixed(4));
-      st.setProperty("--c", ease(seg(p, 0.84, 0.97)).toFixed(4));
       film.setAttribute("data-phase", p < 0.3 ? "0" : p < 0.6 ? "1" : p < 0.82 ? "2" : "3");
     }
     function loop(ts) {
@@ -781,21 +693,19 @@
     } else { Array.prototype.forEach.call(jobs, function (j) { j.classList.add("in"); }); }
 
     /* stage 3: the destination switches as you scroll (desktop), or on tap */
-    var chg = document.getElementById("change"), scr2 = document.getElementById("scr2");
-    scr2.appendChild(document.getElementById("demo-tpl").content.cloneNode(true));
-    Array.prototype.forEach.call(scr2.querySelectorAll(".shop"), function (el) { el.textContent = shop; });
-    Array.prototype.forEach.call(scr2.querySelectorAll(".shop-i"), function (el) { el.textContent = shop.charAt(0).toUpperCase(); });
-    Array.prototype.forEach.call(scr2.querySelectorAll(".ig-url"), function (el) { el.textContent = "instagram.com/" + (S.demoPath || "cornerbarbers"); });
-    document.getElementById("c-url").textContent = (S.domain || "tapgild.com") + "/" + (S.demoPath || "cornerbarbers");
-    var destBtns = document.getElementById("dests").querySelectorAll(".dest"), demoPages = scr2.querySelectorAll(".pg"), savedEl = document.getElementById("saved"), cfill = document.getElementById("cfill");
+    var chg = document.getElementById("change"), PG = ["instagram", "reviews", "booking"];
+    if (side) side.set({ yaw: 0.3, pitch: 0.12, dist: 420, tx: 28, ty: 62, phone: Scene3D.PHONE.show }).screen({ page: "booking", open: 1 }); else document.querySelector(".cvis").hidden = true;
+    document.getElementById("c-url").textContent = (S.domain || "tapgild.com") + "/" + slug;
+    if (mine) ["instagram.com/" + slug, "Google review page", "Your booking page"].forEach(function (t, i) { document.querySelectorAll("#dests .dl")[i].textContent = t; });
+    var destBtns = document.getElementById("dests").querySelectorAll(".dest"), savedEl = document.getElementById("saved"), cfill = document.getElementById("cfill");
     var dest = 2, pinned = false, cq = 0, cqT = 0, cTick = false;
     function setDest(i, announce) {
       if (i === dest) return; dest = i;
-      Array.prototype.forEach.call(demoPages, function (p, k) { p.classList.toggle("on", k === i); });
+      if (side) { side.screen({ page: PG[i], open: reduce ? 1 : 0 }); if (!reduce) side.animate(520, function (t) { side.screen({ open: t }); }); }
       Array.prototype.forEach.call(destBtns, function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
       if (announce !== false) { savedEl.classList.remove("pulse"); void savedEl.offsetWidth; savedEl.classList.add("pulse"); }
     }
-    function checkPin() { pinned = !reduce && window.matchMedia("(min-width: 821px)").matches; chg.classList.toggle("pinned", pinned); fit(); chgScroll(); }
+    function checkPin() { pinned = !reduce && window.matchMedia("(min-width: 821px)").matches; chg.classList.toggle("pinned", pinned); chgScroll(); }
     function chgScroll() {
       cTick = false;
       if (!pinned) { chg.style.setProperty("--q", dest / 2); return; }
@@ -888,29 +798,42 @@
   })();
   </script>
   <noscript><p style="position:fixed;left:0;right:0;bottom:0;padding:0.9rem 1.25rem;background:#E8B94A;color:#0b0b0b;font-family:system-ui,sans-serif;text-align:center;z-index:99">The animations need JavaScript. You can still <a href="order.html" style="color:#0b0b0b;font-weight:700">order here</a>.</p></noscript>
-  <script src="sticker.js"></script>
   <script>
   (function () {
     var A = window.StickerArt, S = window.SITE || {}; if (!A) return;
     function $(id) { return document.getElementById(id); }
-    var D = A.defaults(); D.headline = ""; D.sub = "Follow · Menu · Reviews"; D.cta = "Tap your phone here"; D.border = "double";
-    var tilt = $("mkTilt"), stage = $("mkStage");
+    var G = window.TG, D = G.look, tilt = $("mkTilt"), stage = $("mkStage"), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, GO = "";
+    if (G.personal) $("mkName").value = D.headline;
+    var cv = document.createElement("canvas"); cv.className = "mk3d"; stage.insertBefore(cv, stage.firstChild);
+    var v = window.Scene3D && Scene3D.create(cv, { name: "Corner Barbers", small: innerWidth < 821 }), wide = function () { return Math.max(1, .82 / (stage.clientWidth / stage.clientHeight)); };
+    if (v) { tilt.remove(); stage.querySelector(".mk-floor").remove(); $("mkActs").hidden = false; v.set({ yaw: -.45, pitch: .16, dist: 300 * wide(), sy: .06 }).dragSpin(stage); } else cv.remove();
+    function back() { if (v && v.state.phone) { v.stop(); v.rest({ dist: 300 * wide(), yaw: -.35 }); } }
+    function show() { back(); if (v) v.design(D).screen({ shop: D.headline || "Corner Barbers" }); else { tilt.textContent = ""; tilt.appendChild(A.render(Object.assign({}, D, { headline: D.headline || "Corner Barbers" }))); } }
+    function chips(id, items, cur, set) { var c = $(id); c.textContent = ""; items.forEach(function (it) { var b = document.createElement("button"); b.type = "button"; b.textContent = it[1]; b.setAttribute("aria-pressed", cur === it[0] ? "true" : "false"); b.addEventListener("click", function () { set(it[0]); }); c.appendChild(b); }); }
     function paint() {
-      var d = Object.assign({}, D, { headline: D.headline || "Corner Barbers" }); tilt.textContent = ""; tilt.appendChild(A.render(d));
+      show(); G.shop = D.headline || (S.demoShop || "Corner Barbers"); G.paint();
       var q = new URLSearchParams({ pack: "stand", h: D.headline, p: D.preset, bg: D.bg, ac: D.accent, tx: D.text, f: D.font, b: D.border, i: D.icon });
       $("mkGo").href = (S.orderLink || "order.html").split("?")[0] + "?" + q.toString();
       var lk = $("mkLooks"); lk.textContent = "";
       Object.keys(A.presets).filter(function (k) { return A.presetReady(A.presets[k]); }).forEach(function (k) { var p = A.presets[k], b = document.createElement("button"); b.type = "button"; b.className = "mk-look"; b.setAttribute("aria-pressed", D.preset === k ? "true" : "false"); b.setAttribute("aria-label", k + " look");
-        b.appendChild(A.render(Object.assign({}, D, p, { headline: D.headline || "Your shop", preset: k }))); b.appendChild(document.createTextNode(k)); b.addEventListener("click", function () { D.preset = k; D.bg = p.bg; D.accent = p.accent; D.text = p.text; paint(); }); lk.appendChild(b); });
-      var fc = $("mkFont"); fc.textContent = ""; Object.keys(A.fonts).forEach(function (k) { var b = document.createElement("button"); b.type = "button"; b.textContent = A.fonts[k].label; b.setAttribute("aria-pressed", D.font === k ? "true" : "false"); b.addEventListener("click", function () { D.font = k; paint(); }); fc.appendChild(b); });
+        b.appendChild(A.render(Object.assign({}, D, p, { headline: D.headline || "Your shop", preset: k }))); b.appendChild(document.createTextNode(k)); b.addEventListener("click", function () { D.preset = k; D.bg = p.bg; D.accent = p.accent; D.text = p.text; paint(); if (v && !reduce) { var y = v.state.yaw; v.animate(1100, function (t) { v.state.yaw = y + t * Math.PI * 2; }); } }); lk.appendChild(b); });
+      chips("mkFont", Object.keys(A.fonts).map(function (k) { return [k, A.fonts[k].label]; }), D.font, function (k) { D.font = k; paint(); });
+      chips("mkPage", [["booking", "Bookings"], ["instagram", "Instagram"], ["reviews", "Reviews"], ["menu", "Menu"]], G.page, function (k) { G.page = k; paint(); tap(); });
     }
-    var t; $("mkName").addEventListener("input", function () { D.headline = this.value; clearTimeout(t); t = setTimeout(paint, 120); tilt.textContent = ""; tilt.appendChild(A.render(Object.assign({}, D, { headline: D.headline || "Corner Barbers" }))); });
-    stage.addEventListener("pointermove", function (e) { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; var r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; tilt.classList.add("live"); tilt.style.transform = "rotateY(" + (x * 28).toFixed(1) + "deg) rotateX(" + (-y * 22).toFixed(1) + "deg) scale(1.03)"; });
-    stage.addEventListener("pointerleave", function () { tilt.classList.remove("live"); tilt.style.transform = ""; });
+    function tap() { if (!v) return; back(); if (reduce) { v.set({ phone: Scene3D.PHONE.show, tx: 24, ty: 60, dist: 430 * wide() }).screen({ page: G.page, banner: 1, open: 1 }); return; } v.fit = Math.max(1, .92 / (stage.clientWidth / stage.clientHeight)); v.set({ dist: 300 * wide() }); v.state.yaw = Math.atan2(Math.sin(v.state.yaw), Math.cos(v.state.yaw)); v.tap(G.page); }
+    $("mkTap").addEventListener("click", tap);
+    $("mkBack").addEventListener("click", function () { back(); var front = Math.cos(v.state.yaw) > 0, y = Math.atan2(Math.sin(v.state.yaw), Math.cos(v.state.yaw)); v.state.yaw = y; v.to({ yaw: front ? Math.PI - .5 : (y > 0 ? Math.PI * 2 - .45 : -.45) }, reduce ? 1 : 900); this.textContent = front ? "See the front" : "See the back"; $("mkNote").textContent = front ? "The round tag on the back is the NFC chip. No battery, nothing to plug in." : "Free to try. Nothing is charged until you've approved your proof."; });
+    var t; $("mkName").addEventListener("input", function () { D.headline = this.value.slice(0, 28); show(); clearTimeout(t); t = setTimeout(paint, 250); });
+    $("mkShare").addEventListener("click", function () {
+      if (!D.headline.trim()) { $("mkNote").textContent = "Type a shop name first."; $("mkName").focus(); return; }
+      var u = location.origin + location.pathname + "?" + new URLSearchParams({ shop: D.headline, p: D.preset, f: D.font, go: G.page }).toString();
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) navigator.share({ title: D.headline + " x Tapgild", text: "What do you think of this stand for " + D.headline + "?", url: u }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { $("mkNote").textContent = "Link copied. Whoever opens it sees this stand."; }, function () { $("mkNote").textContent = u; }); else $("mkNote").textContent = u;
+    });
     paint();
     /* reading progress, back to top, active nav link */
-    var rb = $("rbar"), tb = $("tobtn"), links = Array.prototype.slice.call(document.querySelectorAll("header.top nav a")), secs = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
-    function onScroll() { var h = document.documentElement, p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight); rb.style.transform = "scaleX(" + p.toFixed(4) + ")"; tb.classList.toggle("on", h.scrollTop > innerHeight * 1.2);
+    var rb = $("rbar"), tb = $("tobtn"), links = Array.prototype.slice.call(document.querySelectorAll("header.top nav a")), secs = links.map(function (a) { var h = a.getAttribute("href"); return h.charAt(0) === "#" ? document.querySelector(h) : null; });
+    function onScroll() { var h = document.documentElement, p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight); rb.style.transform = "scaleX(" + p.toFixed(4) + ")"; tb.classList.toggle("on", h.scrollTop > document.getElementById("film").offsetHeight);
       var y = innerHeight * .35, cur = -1; secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < y) cur = i; }); links.forEach(function (a, i) { a.classList.toggle("on", i === cur); }); }
     addEventListener("scroll", onScroll, { passive: true }); onScroll(); tb.addEventListener("click", function () { scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
   })();

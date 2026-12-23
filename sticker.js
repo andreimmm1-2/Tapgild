@@ -44,11 +44,11 @@
   function clean(d) {
     var o = defaults(); d = d || {};
     ["bg", "accent", "text"].forEach(function (k) { if (HEX.test(d[k] || "")) o[k] = d[k]; });
-    if (FONTS[d.font]) o.font = d.font;
+    if (Object.prototype.hasOwnProperty.call(FONTS, d.font)) o.font = d.font;
     if (BORDERS.indexOf(d.border) > -1) o.border = d.border;
     if (ICONS.indexOf(d.icon) > -1) o.icon = d.icon;
     if (CORNERS.indexOf(d.corners) > -1) o.corners = d.corners;
-    if (PRESETS[d.preset]) o.preset = d.preset;
+    if (Object.prototype.hasOwnProperty.call(PRESETS, d.preset)) o.preset = d.preset;
     o.headline = String(d.headline == null ? "" : d.headline).slice(0, 28);
     o.sub = String(d.sub == null ? o.sub : d.sub).slice(0, 40);
     o.cta = String(d.cta == null ? o.cta : d.cta).slice(0, 28);
@@ -125,5 +125,35 @@
   }
   function contrast(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
 
-  window.StickerArt = { render: render, clean: clean, defaults: defaults, presets: PRESETS, fonts: FONTS, borders: BORDERS, icons: ICONS, corners: CORNERS, contrast: contrast, HEX: HEX, colours: COLS, colourName: colourName, inStock: inStock, presetReady: presetReady };
+  /* Draws a design onto any canvas area (used by the 3D view and pictures). Same shapes as the SVG, in solid print colours. */
+  function num(e, k, dflt) { var v = parseFloat(e.getAttribute(k)); return isFinite(v) ? v : dflt; }
+  function drawNode(c, e) {
+    var tag = e.tagName.toLowerCase(), fill = e.getAttribute("fill"), stroke = e.getAttribute("stroke"), i;
+    if (tag === "defs" || (fill && fill.indexOf("url(") === 0)) return;
+    if (tag === "g") { for (i = 0; i < e.children.length; i++) drawNode(c, e.children[i]); return; }
+    var F = !!fill && fill !== "none", K = !!stroke && stroke !== "none", x = num(e, "x", 0), y = num(e, "y", 0);
+    if (F) c.fillStyle = fill; if (K) c.strokeStyle = stroke;
+    c.lineWidth = Math.max(num(e, "stroke-width", 1), 1.9); c.lineCap = e.getAttribute("stroke-linecap") || "butt"; c.lineJoin = e.getAttribute("stroke-linejoin") || "miter";
+    if (tag === "text") {
+      c.font = (e.getAttribute("font-weight") || 400) + " " + num(e, "font-size", 12) + "px " + e.getAttribute("font-family"); c.textAlign = "center"; c.textBaseline = "alphabetic";
+      var sp = e.querySelectorAll("tspan"); if (sp.length) for (i = 0; i < sp.length; i++) c.fillText(sp[i].textContent, num(sp[i], "x", x), num(sp[i], "y", y)); else c.fillText(e.textContent, x, y);
+      return;
+    }
+    if (tag === "path") { var p = new Path2D(e.getAttribute("d")); if (F) c.fill(p); if (K) c.stroke(p); return; }
+    c.beginPath();
+    if (tag === "rect") { var w = num(e, "width", 0), h = num(e, "height", 0), r = Math.min(num(e, "rx", 0), w / 2, h / 2); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+    else if (tag === "circle") c.arc(num(e, "cx", 0), num(e, "cy", 0), num(e, "r", 0), 0, 7);
+    else if (tag === "line") { c.moveTo(num(e, "x1", 0), num(e, "y1", 0)); c.lineTo(num(e, "x2", 0), num(e, "y2", 0)); }
+    if (F) c.fill(); if (K) c.stroke();
+  }
+  function draw(c, design, x, y, w, h) {
+    var s = render(design); c.save(); c.translate(x, y); c.scale(w / 300, h / 360);
+    for (var i = 0; i < s.children.length; i++) drawNode(c, s.children[i]);
+    c.restore();
+  }
+  function fontsReady() {
+    try { return Promise.all(['800 20px "Bricolage Grotesque"', '700 20px "Bricolage Grotesque"', '400 20px "Instrument Serif"', '500 20px "JetBrains Mono"'].map(function (f) { return document.fonts.load(f); })).catch(function () {}); } catch (e) { return Promise.resolve(); }
+  }
+
+  window.StickerArt = { draw: draw, fontsReady: fontsReady, render: render, clean: clean, defaults: defaults, presets: PRESETS, fonts: FONTS, borders: BORDERS, icons: ICONS, corners: CORNERS, contrast: contrast, HEX: HEX, colours: COLS, colourName: colourName, inStock: inStock, presetReady: presetReady };
 })();

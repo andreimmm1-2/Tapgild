@@ -18,8 +18,10 @@
 </head>
 <body>
   <main id="msg"><p>Connecting you&hellip;</p></main>
-  <!-- Absolute path on purpose: this page is served for any address that doesn't exist, e.g. /cornerbarbers -->
-  <script src="/config.js"></script>
+  <!-- This page is served for any address that doesn't exist, e.g. /cornerbarbers.
+       On the free github.io address the site lives in a folder (/Tapgild/), on your own domain it doesn't. Work out which. -->
+  <script>window.TG_BASE = /\.github\.io$/i.test(location.hostname) ? "/" + location.pathname.split("/")[1] + "/" : "/";
+    document.write('<script src="' + TG_BASE.replace(/[^A-Za-z0-9_.\/-]/g, "") + 'config.js"><\/script>');</script>
   <script>
     (function () {
       var cfg = window.SITE || {}, msg = document.getElementById("msg");
@@ -37,7 +39,7 @@
       }
 
       /* first path segment only, lower case, letters/numbers/hyphens */
-      var path = location.pathname.replace(/^\/+|\/+$/g, "").split("/")[0].toLowerCase();
+      var path = location.pathname.slice(TG_BASE.length - 1).replace(/^\/+|\/+$/g, "").split("/")[0].toLowerCase();
       if (!path || !/^[a-z0-9-]{1,60}$/.test(path) || !cfg.supabaseUrl || !cfg.supabaseAnonKey) return fail();
 
       var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 6000);

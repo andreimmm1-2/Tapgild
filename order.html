@@ -28,7 +28,7 @@
 
     /* ---------- header with progress ---------- */
     .bar { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; height: var(--hdr); padding: 0 var(--pad); background: rgba(11,11,11,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-    .wm { font-family: var(--display); font-weight: 800; font-size: 1.3rem; letter-spacing: -.03em; text-decoration: none; justify-self: start; }
+    .wm { font-family: var(--display); font-weight: 800; font-size: 1.3rem; letter-spacing: -.03em; text-decoration: none; justify-self: start; white-space: nowrap; }
     .back { justify-self: end; font-family: var(--mono); font-size: .82rem; color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: .4rem .9rem; } .back:hover { color: var(--ink); border-color: var(--accent); }
     .prog { display: flex; align-items: center; gap: .35rem; list-style: none; }
     .prog li { display: flex; align-items: center; gap: .35rem; }
@@ -39,7 +39,8 @@
     .prog .on button { color: var(--black); background: var(--ink); border-color: var(--ink); } .prog .on button i { background: var(--accent); }
     .prog .ok button { color: var(--ink); border-color: var(--accent); cursor: pointer; } .prog .ok button i { background: var(--accent); color: #0b0b0b; }
     @media (max-width: 760px) { .bar { grid-template-columns: auto 1fr auto; gap: .5rem; } .prog button span { display: none; } .prog button { padding: .25rem; } .prog .on button span { display: inline; padding-right: .5rem; } .back { padding: .35rem .7rem; } }
-    @media (max-width: 430px) { .prog .on button span { display: none; } .prog .on button { padding: .25rem; } .wm { font-size: 1.1rem; } }
+    @media (max-width: 430px) { .prog .on button span { display: none; } .prog .on button { padding: .25rem; } .wm { font-size: 1.1rem; } .bar { gap: .35rem; padding: 0 .9rem; } .prog li + li::before { width: .55rem; } .back { padding: .3rem .55rem; } }
+    @media (max-width: 430px) { .dock #bShuffle { padding: .45rem .6rem; } .dock .go { padding: .65rem .8rem !important; } .dock .go span { display: none; } }
 
     .pg { display: none; } body[data-step="1"] #p1, body[data-step="2"] #p2, body[data-step="3"] #p3, body[data-step="4"] #done { display: block; }
     h1 { font-family: var(--display); font-weight: 800; letter-spacing: -.05em; line-height: .95; font-size: clamp(2.4rem, 5vw, 4.4rem); }
@@ -127,6 +128,7 @@
     .stage.drag { cursor: grabbing; }
     #scene { position: relative; display: grid; place-items: center; width: 100%; height: 100%; padding: 1rem; }
     .tilt { position: relative; height: min(100%, 38rem); aspect-ratio: 5 / 6; max-width: 90%; transform-style: preserve-3d; transition: transform .25s ease-out; will-change: transform; }
+    @media (max-width: 900px) { .tilt { height: calc(46vh - 5.8rem); } }
     .tilt.live { transition: none; }
     .tilt svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 40px 50px rgba(0,0,0,.75)); }
     .tilt svg text, .tilt svg rect[data-part="cta"], .tilt svg g[data-part] { cursor: pointer; }
@@ -159,7 +161,7 @@
       .stbar { padding: .5rem .8rem; } .dock .size { display: none; } .panel { border-right: 0; padding-bottom: 5.5rem; }
       .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; }
       .phone { right: -22%; } .tapdemo { max-width: 60%; }
-      .wrap { grid-template-columns: 1fr; } .sum { position: static; order: -1; }
+      .wrap { grid-template-columns: 1fr; } .sum { position: static; order: -1; } .wrap .sum { order: 1; }
     }
     @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
 
@@ -220,8 +222,8 @@
                   <svg viewBox="0 0 220 100" aria-hidden="true"><ellipse cx="110" cy="90" rx="62" ry="6" fill="rgba(0,0,0,.5)"/><path d="M80 82h60l10 8H70z" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.35)"/><rect x="86" y="12" width="48" height="70" rx="7" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.4)"/><rect x="92" y="18" width="36" height="44" rx="4" fill="#0b0b0b" stroke="#E8B94A"/><circle cx="110" cy="34" r="4" fill="#E8B94A"/><path d="M99 50h22" stroke="#F4F1EA" stroke-width="2" stroke-linecap="round"/></svg>
                   <b>Stand</b><span class="pr">£20 <small>each</small></span><p>One 3D printed stand with your name and colours. Perfect for a till or counter.</p></span></label>
                 <label><input type="radio" name="pack" value="bundle"><span class="pack"><span class="tag">Best value</span>
-                  <svg viewBox="0 0 220 100" aria-hidden="true"><ellipse cx="70" cy="90" rx="46" ry="5" fill="rgba(0,0,0,.5)"/><path d="M48 82h44l8 7H40z" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.35)"/><rect x="52" y="14" width="36" height="68" rx="6" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.4)"/><rect x="57" y="19" width="26" height="40" rx="3" fill="#0b0b0b" stroke="#E8B94A"/><circle cx="70" cy="33" r="3" fill="#E8B94A"/><ellipse cx="150" cy="90" rx="46" ry="5" fill="rgba(0,0,0,.5)"/><path d="M128 82h44l8 7h-60z" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.35)"/><rect x="132" y="14" width="36" height="68" rx="6" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.4)"/><rect x="137" y="19" width="26" height="40" rx="3" fill="#0b0b0b" stroke="#E8B94A"/><circle cx="150" cy="33" r="3" fill="#E8B94A"/><rect x="186" y="10" width="24" height="30" rx="3" fill="#0b0b0b" stroke="#E8B94A"/><circle cx="198" cy="20" r="2.5" fill="#E8B94A"/></svg>
-                  <b>Shop bundle</b><span class="pr">£35 <small>each</small></span><p>2 matching 3D printed stands, so every counter and till is covered.</p></span></label>
+                  <svg viewBox="0 0 220 100" aria-hidden="true"><ellipse cx="70" cy="90" rx="46" ry="5" fill="rgba(0,0,0,.5)"/><path d="M48 82h44l8 7H40z" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.35)"/><rect x="52" y="14" width="36" height="68" rx="6" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.4)"/><rect x="57" y="19" width="26" height="40" rx="3" fill="#0b0b0b" stroke="#E8B94A"/><circle cx="70" cy="33" r="3" fill="#E8B94A"/><ellipse cx="150" cy="90" rx="46" ry="5" fill="rgba(0,0,0,.5)"/><path d="M128 82h44l8 7h-60z" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.35)"/><rect x="132" y="14" width="36" height="68" rx="6" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.4)"/><rect x="137" y="19" width="26" height="40" rx="3" fill="#0b0b0b" stroke="#E8B94A"/><circle cx="150" cy="33" r="3" fill="#E8B94A"/></svg>
+                  <b>Shop bundle</b><span class="pr">£35 <small>for two</small></span><p>2 matching 3D printed stands, so every counter and till is covered.</p></span></label>
               </div>
               <div class="row">
                 <div class="fld"><span>How many?</span>
@@ -257,7 +259,9 @@
 
             <fieldset>
               <legend>Your tap</legend>
-              <label class="fld"><span>Where should the first tap go? <i>*</i></span><input type="text" name="link" placeholder="e.g. https://instagram.com/cornerbarbers" autocomplete="url"><em class="err">Please paste the full link, such as your Instagram or menu page.</em></label>
+              <div class="fld" style="margin-bottom:.6rem"><span id="lkQ">What should a tap open?</span><div class="chips" id="lkKind" role="group" aria-labelledby="lkQ"></div></div>
+              <label class="fld"><span id="lkLab">Paste the link <i>*</i></span><input type="text" name="link" id="lkIn" placeholder="e.g. https://instagram.com/cornerbarbers" autocomplete="off" autocapitalize="none" spellcheck="false"><em class="err" id="lkErr">Please fill this in so your stand has somewhere to go.</em></label>
+              <p class="hint" id="lkOut" role="status" style="margin:-.4rem 0 1rem;overflow-wrap:anywhere"></p>
               <label class="fld"><span>Anything else we should know?</span><textarea name="note" placeholder="Opening hours, questions, special requests"></textarea></label>
             </fieldset>
 
@@ -323,7 +327,7 @@
             <div class="stbar">
               <div class="views" role="group" aria-label="Preview">
                 <button type="button" data-view="sticker" aria-pressed="true">Front</button>
-                <button type="button" data-view="stand" aria-pressed="false">On the stand</button>
+                <button type="button" data-view="stand" aria-pressed="false">Spin in 3D</button>
                 <button type="button" data-view="tap" aria-pressed="false">Tap test</button>
               </div>
               <span class="urlpill" id="urlpill"></span>
@@ -405,8 +409,9 @@
     </section>
   </main>
 
-  <script src="config.js"></script>
-  <script src="sticker.js"></script>
+  <script src="config.js?v=20261223d"></script>
+  <script src="sticker.js?v=20261223d"></script>
+  <script src="scene3d.js?v=20261223d"></script>
   <script>
   (function () {
     var S = window.SITE || {}, A = window.StickerArt, f = document.getElementById("f");
@@ -461,6 +466,41 @@
     var STEP1 = ["name", "shop", "email", "phone", "trade", "addr1", "city", "postcode", "link"];
     function check(names) { var first = null; names.forEach(function (n) { var e = f.elements[n], ok = rules[n](val(n)); setBad(e, !ok); if (!ok && !first) first = e; }); return first; }
     Array.prototype.forEach.call(f.elements, function (e) { e.addEventListener("input", function () { if (rules[e.name] && rules[e.name](val(e.name))) setBad(e, false); }); });
+
+    /* "What should a tap open?" turns a handle or a phone number into a working link */
+    var LK = {
+      instagram: ["Instagram", "Your Instagram name", "@cornerbarbers", function (v) { v = v.replace(/^@/, "").trim(); return /^[A-Za-z0-9._]{1,30}$/.test(v) ? "https://instagram.com/" + v : ""; }],
+      reviews: ["Google reviews", "Your business name on Google", "Corner Barbers, Oldbury", function (v) { return v.length > 2 ? "Google reviews for: " + v : ""; }],
+      whatsapp: ["WhatsApp", "Your WhatsApp number", "07123 456789", function (v) { var d = v.replace(/[^\d]/g, "").replace(/^0044/, "44").replace(/^0/, "44"); return /^447\d{9}$/.test(d) ? "https://wa.me/" + d : ""; }],
+      link: ["Menu, booking or website", "Paste the link", "yourshop.co.uk/menu", function (v) { return /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(v) ? "https://" + v : ""; }]
+    }, lkKind = "link", lkIn = $("lkIn");
+    function isUrl(v) { return /^https?:\/\/[^\s.]+\.\S+$/i.test(v); }
+    function lkFull() { var v = lkIn.value.trim(); return isUrl(v) || /^Google reviews for: /.test(v) ? v : LK[lkKind][3](v); }
+    function lkPaint() {
+      var box = clear($("lkKind")); Object.keys(LK).forEach(function (k) { var b = el("button", LK[k][0]); b.type = "button"; b.setAttribute("aria-pressed", k === lkKind ? "true" : "false"); b.addEventListener("click", function () { lkKind = k; lkPaint(); lkIn.focus(); }); box.appendChild(b); });
+      $("lkLab").firstChild.nodeValue = LK[lkKind][1] + " "; lkIn.placeholder = "e.g. " + LK[lkKind][2]; lkShow();
+    }
+    function lkShow() {
+      var o = clear($("lkOut")), v = lkIn.value.trim(), u = lkFull();
+      if (!v) { o.textContent = lkKind === "reviews" ? "We'll find your review page for you and show it on your proof." : ""; return; }
+      if (!u) { o.textContent = lkKind === "whatsapp" ? "That should be a UK mobile number, starting 07." : lkKind === "instagram" ? "Just your Instagram name, or paste the full link." : "That doesn't look like a web link yet."; return; }
+      if (!isUrl(u)) { o.textContent = "We'll find your review page and set it up for you."; return; }
+      o.appendChild(document.createTextNode("A tap will open " + u + "  ")); var a = el("a", "Check it works"); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; o.appendChild(a);
+    }
+    lkIn.addEventListener("input", function () { var v = lkIn.value; if (/instagram\.com/i.test(v) && lkKind !== "instagram") { lkKind = "instagram"; lkPaint(); } else lkShow(); });
+    lkIn.addEventListener("blur", function () { var u = lkFull(); if (u && u !== lkIn.value.trim()) { lkIn.value = u; lkShow(); } });
+    rules.link = function () { return !!lkFull(); };
+    lkPaint();
+
+    /* keep what's typed if the page is refreshed (this tab only, gone when it's closed) */
+    function keep() { try { var o = snapshot(); delete o.website; delete o.consent; sessionStorage.setItem("tg-order", JSON.stringify({ o: o, d: D, k: lkKind })); } catch (e) {} }
+    function unkeep() { try { sessionStorage.removeItem("tg-order"); } catch (e) {} }
+    function bringBack() {
+      var s; try { s = JSON.parse(sessionStorage.getItem("tg-order")); } catch (e) {} if (!s || !s.o) return;
+      Object.keys(s.o).forEach(function (k) { var e = f.elements[k]; if (!e || k === "headline" || k === "website") return; if (k === "pack") { if (!qp && PRICE[s.o.pack]) e.value = s.o.pack; } else if (e.type === "checkbox") e.checked = !!s.o[k]; else if (!e.value || k === "qty") e.value = s.o[k]; });
+      if (LK[s.k]) lkKind = s.k; lkPaint(); summary();
+      if (s.d && !qs.get("h") && !qs.get("bg")) { D = A.clean(s.d); if (D.headline) headTouched = true; syncInputs(); }
+    }
 
     /* ---------- step 2: the studio ---------- */
     var D = A.defaults(), headTouched = false, modified = false, view = "sticker", hist = [], hi = -1, tabNow = "look";
@@ -531,10 +571,20 @@
         t.firstChild.addEventListener("click", function (e) { var part = e.target.getAttribute && e.target.getAttribute("data-part"); if (part === "bg") return; var tab = "text", id = part === "sub" ? "iSub" : part === "cta" ? "iCta" : "iHead"; if (part === "icon") { setTab("finish"); return; } setTab(tab); $(id).focus(); $(id).select(); });
         $("hintfloat").textContent = "Move over the stand to tilt it. Click its text to edit.";
       } else if (view === "stand") {
-        tiltEl = null; sc.appendChild(standScene()); $("hintfloat").textContent = "An illustration. Your real stand may look a little different.";
+        tiltEl = null; if (scene3d(sc)) { v3.rest({ dist: 300 * fit3() }); $("hintfloat").textContent = "Drag to spin it. Drawn to scale from the print file. Real plastic colours can look a little different."; } else { sc.appendChild(standScene()); $("hintfloat").textContent = "An illustration. Your real stand may look a little different."; }
       } else {
-        tiltEl = null; sc.appendChild(tapScene()); $("hintfloat").textContent = "";
+        tiltEl = null; if (scene3d(sc)) { var again = function () { v3.rest({ yaw: -.4, dist: 300 * fit3() }); if (matchMedia("(prefers-reduced-motion: reduce)").matches) v3.set({ yaw: .3, tx: 27, ty: 60, dist: 430 * fit3(), phone: Scene3D.PHONE.show }).screen({ banner: 1, open: 1 }); else v3.tap(); }, tb = el("button", "Tap it again", "go tapbtn"); tb.type = "button"; tb.style.margin = "0"; tb.style.padding = ".6rem 1.4rem"; tb.addEventListener("click", again); sc.appendChild(tb); again(); $("hintfloat").textContent = ""; } else { sc.appendChild(tapScene()); $("hintfloat").textContent = ""; }
       }
+    }
+    /* one live 3D view, reused by "Spin in 3D" and "Tap test" */
+    var v3 = null, c3 = null, no3 = !window.Scene3D;
+    function fit3() { var g = $("stage"); return Math.max(1, .92 / (g.clientWidth / Math.max(1, g.clientHeight))); }
+    function pageKind() { var l = (val("link") + " " + D.cta + " " + D.sub).toLowerCase(), u = val("link").toLowerCase(); return /instagram|facebook|tiktok/.test(u) ? "instagram" : /review|g\.page/.test(u) ? "reviews" : /menu|deliveroo|ubereats|just-?eat/.test(u) ? "menu" : /book|fresha|treatwell|calendly/.test(u) ? "booking" : /menu/.test(l) && /cafe|food|restaurant|takeaway/i.test(val("trade")) ? "menu" : "booking"; }
+    function scene3d(sc) {
+      if (no3) return false;
+      if (!c3) { c3 = document.createElement("canvas"); c3.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block"; sc.appendChild(c3); v3 = Scene3D.create(c3, { small: innerWidth < 821 }); if (!v3) { no3 = true; c3.remove(); return false; } v3.set({ yaw: -.45, pitch: .16 }).dragSpin(c3); }
+      else sc.appendChild(c3);
+      v3.stop(); v3.fit = fit3(); v3.design(D).screen({ shop: D.headline || "Your shop", page: pageKind(), note: host(val("link")) }); return true;
     }
     var NS = "http://www.w3.org/2000/svg";
     function sv(tag, attrs, text) { var e = document.createElementNS(NS, tag); Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); }); if (text != null) e.textContent = text; return e; }
@@ -634,7 +684,7 @@
     }
     function setStatus(ok, text, note) { var c = $("oChip"); c.textContent = text; c.classList.toggle("ok", ok); $("oMsg").textContent = note || ""; }
     function showDone(o) {
-      goStep(4); $("dh").textContent = "Your order is ready to send."; $("oNum").textContent = o.number;
+      unkeep(); goStep(4); $("dh").textContent = "Your order is ready to send."; $("oNum").textContent = o.number;
       $("n1").textContent = live ? "Your order is being sent to us." : "Send this order to us with the button below.";
       clear($("oSticker")).appendChild(A.render(o.design)); var rows = rowsFor(o); dlRows($("oDl"), rows);
       var send = $("oSend"), pay = $("oPay"); pay.hidden = true;
@@ -664,8 +714,8 @@
     /* ---------- one submit handler for all three steps ---------- */
     f.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (step === 1) { var first = check(STEP1); if (first) { $("e1").textContent = "Please fill in the highlighted boxes."; first.focus(); return; } $("e1").textContent = ""; goStep(2); return; }
-      if (step === 2) { if (!rules.headline(D.headline.trim())) { setTab("text"); setBad($("iHead"), true); $("iHead").focus(); return; } goStep(3); return; }
+      if (step === 1) { var first = check(STEP1); if (first) { $("e1").textContent = "Please fill in the highlighted boxes."; first.focus(); return; } $("e1").textContent = ""; lkIn.value = lkFull(); lkShow(); keep(); goStep(2); return; }
+      if (step === 2) { if (!rules.headline(D.headline.trim())) { setTab("text"); setBad($("iHead"), true); $("iHead").focus(); return; } keep(); goStep(3); return; }
       if (step === 3) {
         var ok = f.elements.consent.checked; $("consentF").classList.toggle("bad", !ok); $("consentE").style.display = ok ? "none" : "block";
         if (!ok) { $("e3").textContent = "Please tick the box to confirm."; f.elements.consent.focus(); return; } $("e3").textContent = "";
@@ -676,7 +726,7 @@
     $("oSend").addEventListener("click", function (e) { if (!S.orderEmail) { e.preventDefault(); return; } $("oChip").textContent = "Email opened. Press send in your email app"; $("oChip").classList.add("ok"); });
     $("oCopy").addEventListener("click", function () { var n = $("oNum").textContent, m = $("oMsg"); if (navigator.clipboard) navigator.clipboard.writeText(n).then(function () { m.textContent = "Order number copied."; }, function () { m.textContent = "Couldn't copy. Please select and copy it."; }); else m.textContent = "Please select the number and copy it."; });
     $("oEdit").addEventListener("click", function () { if (cur && cur.recorded) { cur = null; } reached = 3; goStep(3); });
-    goStep(1);
+    bringBack(); goStep(1); addEventListener("pagehide", function () { if (step < 4) keep(); }); f.addEventListener("change", keep);
   })();
   </script>
   <script src="brand.js"></script>

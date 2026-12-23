@@ -4,6 +4,7 @@ window.SITE = {
   brand: "Tapgild",                // the business name shown everywhere. Change it here and every page follows
   orderLink: "",                // optional: send every "Order" button to your own link instead of order.html
   domain: "tapgild.com",      // your real domain once you've bought it
+  domainLive: false,          // change to true once you own the domain above AND it opens this website. Until then, tap links use the free github.io address
   demoShop: "Corner Barbers",   // example shop name shown on the phone
   demoPath: "cornerbarbers",    // example path shown in the address pill
   paymentLink: "",             // optional: a Stripe Payment Link (https://buy.stripe.com/...). Leave empty until your company bank + Stripe exist. See SETUP.md
