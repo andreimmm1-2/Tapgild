@@ -80,6 +80,7 @@
     .tag { position: absolute; top: .9rem; right: .9rem; font-family: var(--mono); font-size: .68rem; color: #0b0b0b; background: var(--accent); border-radius: 999px; padding: .15rem .6rem; }
     .qty { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; } .qty button { width: 2.8rem; height: 2.8rem; background: transparent; border: 0; color: var(--ink); font-size: 1.4rem; cursor: pointer; } .qty button:hover { background: rgba(255,255,255,.08); } .qty output { min-width: 2.6rem; text-align: center; font-family: var(--mono); font-size: 1.1rem; }
     .toggle { display: flex; gap: 1rem; align-items: center; border: 1.5px solid var(--line); border-radius: 18px; padding: 1rem 1.2rem; cursor: pointer; transition: border-color .25s, background .25s; } .toggle:has(input:checked) { border-color: var(--accent); background: rgba(232,185,74,.1); }
+    .lkplus { border: 1px solid rgba(183,155,255,.5); background: rgba(183,155,255,.1); border-radius: 1rem; padding: 1.1rem 1.2rem; margin: .4rem 0 1.2rem; } .lkplus.bad { border-color: #ff9aa6; } .lkplus b { font-family: var(--display); font-size: 1.1rem; } .lkplus p { margin: .35rem 0 .9rem; } .lkplus div { display: flex; flex-wrap: wrap; gap: .6rem; } .lkplus button { font: 700 .95rem var(--display); border-radius: 999px; padding: .7rem 1.2rem; cursor: pointer; border: 1px solid rgba(183,155,255,.6); background: transparent; color: inherit; } .lkplus #lkAdd { background: #B79BFF; color: #0b0b0b; }
     .plus { color: #B79BFF; } .plusbox { border-color: rgba(183,155,255,.45); background: rgba(183,155,255,.06); } .plusbox:has(input:checked) { border-color: #B79BFF; background: rgba(183,155,255,.16); }
     .toggle input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); flex: none; } .plusbox input { accent-color: #B79BFF; } .toggle b { font-family: var(--display); } .toggle small { display: block; font-family: var(--mono); font-size: .74rem; color: var(--muted); }
 
@@ -232,7 +233,7 @@
                 <div class="fld"><span>How many?</span>
                   <div class="qty"><button type="button" id="qm" aria-label="One fewer">−</button><output id="qv" aria-live="polite">1</output><button type="button" id="qp" aria-label="One more">+</button></div>
                   <input type="hidden" name="qty" value="1"></div>
-                <label class="toggle plusbox"><input type="checkbox" name="plan"><span><b class="plus">Plus+</b><small>£5 a month, first 30 days free. Ask us to change where your tap goes any time, and see your taps on your own page.</small></span></label>
+                <label class="toggle plusbox"><input type="checkbox" name="plan"><span><b class="plus">Plus+</b><small>£5 a month, first 30 days free. Your own page of buttons, timed links, your tap numbers, and changes made for you. <a href="stand.html?demo=1" target="_blank" rel="noopener" style="color:#B79BFF">See an example</a></small></span></label>
               </div>
             </fieldset>
 
@@ -263,8 +264,13 @@
             <fieldset>
               <legend>Your tap</legend>
               <div class="fld" style="margin-bottom:.6rem"><span id="lkQ">What should a tap open?</span><div class="chips" id="lkKind" role="group" aria-labelledby="lkQ"></div></div>
+              <div id="lkPlus" class="lkplus" hidden>
+                <b>Your own page comes with <span class="plus">Plus+</span></b>
+                <p>One tap opens a page in your colours with a button for everything: menu, reviews, bookings, guest Wi-Fi. Plus+ is £5 a month, the first 30 days are free, and you can stop whenever you like.</p>
+                <div><button type="button" id="lkAdd">Add Plus+</button><button type="button" id="lkOneBtn">Use one link instead</button></div>
+              </div>
               <div id="lkPage" hidden>
-                <p class="hint" style="margin:.2rem 0 1rem">One tap opens your own page, in your stand's colours, with a button for each thing. The top button is the big one.</p>
+                <p class="hint" style="margin:.2rem 0 1rem">One tap opens your own page, in your stand's colours, with a button for each thing. The top button is the big one. If you ever stop Plus+, a tap opens that one link instead.</p>
                 <div id="lkEd"></div><p class="err" id="lkPErr" style="margin-top:.7rem">Add at least one button, and finish any marked in red.</p>
                 <div id="lkPrev" hidden style="margin:1.2rem 0"><p class="hint" style="margin-bottom:.5rem">What your customers will see</p><div class="pgprev" id="lkPv"></div></div>
               </div>
@@ -370,6 +376,7 @@
                   <label class="po"><input type="radio" name="pay" value="later" checked><span><b>Pay after I approve my proof</b><small>Nothing is charged now. Once you're happy with the proof, we email you a payment link.</small></span></label>
                   <label class="po" id="payNowL"><input type="radio" name="pay" value="now"><span><b>Pay by card now</b><small id="payNowS">Not switched on yet.</small></span></label>
                 </div>
+                <p class="hint" style="margin-top:1.1rem">Your stand is made just for you. Once you've approved the proof and paid, we print it, so it can't be changed or cancelled because you've changed your mind. If it arrives faulty or different from your proof, we reprint or refund.</p>
                 <label class="chk" id="consentF" style="margin-top:1.2rem"><input type="checkbox" name="consent"><span>I've read the <a class="lk" href="privacy.html" target="_blank" rel="noopener">privacy notice</a> and <a class="lk" href="terms.html" target="_blank" rel="noopener">terms of sale</a>, and I'm happy for you to contact me about this order. <i style="color:#ff9aa6;font-style:normal">*</i></span></label>
                 <em class="err" id="consentE" style="display:none">Please tick this to continue.</em>
               </div>
@@ -417,10 +424,10 @@
     </section>
   </main>
 
-  <script src="config.js?v=20261223f"></script>
-  <script src="sticker.js?v=20261223f"></script>
-  <script src="scene3d.js?v=20261223f"></script>
-  <script src="tappage.js?v=20261223f"></script>
+  <script src="config.js?v=20261223i"></script>
+  <script src="sticker.js?v=20261223i"></script>
+  <script src="scene3d.js?v=20261223i"></script>
+  <script src="tappage.js?v=20261223i"></script>
   <script>
   (function () {
     var S = window.SITE || {}, A = window.StickerArt, f = document.getElementById("f");
@@ -478,7 +485,7 @@
 
     /* "What should a tap open?" turns a handle or a phone number into a working link */
     var LK = {
-      page: ["A page with all of these", "", "", function () { return ""; }],
+      page: ["Your own page (Plus+)", "", "", function () { return ""; }],
       instagram: ["Instagram", "Your Instagram name", "@cornerbarbers", function (v) { v = v.replace(/^@/, "").trim(); return /^[A-Za-z0-9._]{1,30}$/.test(v) ? "https://instagram.com/" + v : ""; }],
       reviews: ["Google reviews", "Your business name on Google", "Corner Barbers, Oldbury", function (v) { return v.length > 2 ? "Google reviews for: " + v : ""; }],
       whatsapp: ["WhatsApp", "Your WhatsApp number", "07123 456789", function (v) { var d = v.replace(/[^\d]/g, "").replace(/^0044/, "44").replace(/^0/, "44"); return /^447\d{9}$/.test(d) ? "https://wa.me/" + d : ""; }],
@@ -486,13 +493,14 @@
     }, lkKind = "link", lkIn = $("lkIn");
     function isUrl(v) { return /^https?:\/\/[^\s.]+\.\S+$/i.test(v); }
     var PE = TapPage.editor($("lkEd"), { onchange: function () { pgPaint(); if (pgOK()) $("lkPErr").style.display = "none"; } });
-    function pgOK() { var n = PE.get().items.length; return n > 0 && n === PE.count(); }
+    function plusOn() { return f.elements.plan.checked; }
+    function pgOK() { if (!plusOn()) return false; var n = PE.get().items.length; return n > 0 && n === PE.count(); }
     function pgPaint() { var g = PE.get(), it = TapPage.clean({ items: g.items.map(function (i) { return i.u || i.k === "wifi" ? i : { k: i.k, l: i.l, u: "https://www.google.com/search?q=" + encodeURIComponent(i.v).replace(/'/g, "%27") }; }) }).items; $("lkPrev").hidden = !it.length; if (it.length) clear($("lkPv")).appendChild(TapPage.render({ items: it, look: TapPage.lookOf(A.clean(D)) }, { shop: val("shop") || "Your shop", preview: true })); }
     function opens(o) { return o.page ? "Your own page: " + TapPage.names(o.page) : o.link; }
     function lkFull() { if (lkKind === "page") return pgOK() ? TapPage.firstLink(PE.get()) || "Page of buttons: " + TapPage.names(PE.get()) : ""; var v = lkIn.value.trim(); return isUrl(v) || /^Google reviews for: /.test(v) ? v : LK[lkKind][3](v); }
     function lkPaint() {
       var box = clear($("lkKind")); Object.keys(LK).forEach(function (k) { var b = el("button", LK[k][0]); b.type = "button"; b.setAttribute("aria-pressed", k === lkKind ? "true" : "false"); b.addEventListener("click", function () { lkKind = k; lkPaint(); if (k !== "page") lkIn.focus(); }); box.appendChild(b); });
-      var pg = lkKind === "page"; $("lkPage").hidden = !pg; $("lkOne").hidden = pg; $("lkOut").hidden = pg; if (pg) { if (!PE.count() && TapPage.guess(lkIn.value.trim())) PE.set({ items: [TapPage.guess(lkIn.value.trim())] }); pgPaint(); return; }
+      var pg = lkKind === "page"; $("lkPlus").hidden = !pg || plusOn(); $("lkPlus").classList.remove("bad"); $("lkPage").hidden = !pg || !plusOn(); $("lkOne").hidden = pg; $("lkOut").hidden = pg; if (pg) { if (!PE.count() && TapPage.guess(lkIn.value.trim())) PE.set({ items: [TapPage.guess(lkIn.value.trim())] }); pgPaint(); return; }
       $("lkLab").firstChild.nodeValue = LK[lkKind][1] + " "; lkIn.placeholder = "e.g. " + LK[lkKind][2]; lkShow();
     }
     function lkShow() {
@@ -505,6 +513,9 @@
     lkIn.addEventListener("input", function () { var v = lkIn.value; if (/instagram\.com/i.test(v) && lkKind !== "instagram") { lkKind = "instagram"; lkPaint(); } else lkShow(); });
     lkIn.addEventListener("blur", function () { var u = lkFull(); if (u && u !== lkIn.value.trim()) { lkIn.value = u; lkShow(); } });
     rules.link = function () { return !!lkFull(); };
+    $("lkAdd").addEventListener("click", function () { f.elements.plan.checked = true; f.elements.plan.dispatchEvent(new Event("change", { bubbles: true })); f.elements.plan.dispatchEvent(new Event("input", { bubbles: true })); });
+    $("lkOneBtn").addEventListener("click", function () { lkKind = "link"; lkPaint(); lkIn.focus(); });
+    f.elements.plan.addEventListener("change", function () { if (lkKind === "page") lkPaint(); });
     lkPaint();
 
     /* keep what's typed if the page is refreshed (this tab only, gone when it's closed) */
@@ -730,7 +741,7 @@
     /* ---------- one submit handler for all three steps ---------- */
     f.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (step === 1) { var first = check(STEP1); if (first) { $("e1").textContent = "Please fill in the highlighted boxes."; $("lkPErr").style.display = lkKind === "page" && !pgOK() ? "block" : "none"; if (first === lkIn && lkKind === "page") { if (!PE.check() && !PE.count()) $("lkKind").scrollIntoView({ block: "center" }); } else first.focus(); return; } $("e1").textContent = ""; $("lkPErr").style.display = "none"; if (lkKind !== "page") { lkIn.value = lkFull(); lkShow(); } keep(); goStep(2); return; }
+      if (step === 1) { var first = check(STEP1); if (first) { $("e1").textContent = "Please fill in the highlighted boxes."; $("lkPErr").style.display = lkKind === "page" && !pgOK() ? "block" : "none"; if (first === lkIn && lkKind === "page" && !plusOn()) { $("lkPlus").classList.add("bad"); $("e1").textContent = "Your own page needs Plus+. Add it, or use one link instead."; $("lkPlus").scrollIntoView({ block: "center" }); } else if (first === lkIn && lkKind === "page") { if (!PE.check() && !PE.count()) $("lkKind").scrollIntoView({ block: "center" }); } else first.focus(); return; } $("e1").textContent = ""; $("lkPErr").style.display = "none"; if (lkKind !== "page") { lkIn.value = lkFull(); lkShow(); } keep(); goStep(2); return; }
       if (step === 2) { if (!rules.headline(D.headline.trim())) { setTab("text"); setBad($("iHead"), true); $("iHead").focus(); return; } keep(); goStep(3); return; }
       if (step === 3) {
         var ok = f.elements.consent.checked; $("consentF").classList.toggle("bad", !ok); $("consentE").style.display = ok ? "none" : "block";

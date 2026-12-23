@@ -207,6 +207,7 @@
     #pal li small { color:var(--muted); margin-left:auto; font-family:var(--mono); font-size:.72rem; white-space:nowrap; }
     #pal .none { padding:1rem; color:var(--muted); }
     @media (prefers-reduced-motion: no-preference) { .kpi b { transition:opacity .2s; } }
+    @media (max-width: 860px) { #rtable td:first-child { overflow-wrap:anywhere; } #rtable .small + .small { display:none; } #rtable .bar { width:2.5rem !important; } }
     @media (max-width: 860px) { .cols, .grid2 { grid-template-columns:1fr; } dl.kv { grid-template-columns:1fr; gap:0.1rem; } .who { display:none; } td.hide-sm, th.hide-sm { display:none; } header.top { padding:0.6rem 0.8rem; flex-wrap:wrap; gap:0.5rem; } header.top .brand { margin-right:auto; } nav.tabs { order:3; flex:0 0 100%; } main { padding:0.9rem; } .kpi b { font-size:1.5rem; } }
     @media (prefers-reduced-motion: reduce) { .stage svg { animation:none; } * { transition:none !important; } }
     @media print {
@@ -284,9 +285,10 @@
         <button role="tab" data-tab="home" aria-selected="true">Overview</button>
         <button role="tab" data-tab="orders" aria-selected="false">Orders <span class="badge" id="newBadge" hidden>0</span></button>
         <button role="tab" data-tab="links" aria-selected="false">Tap links</button>
+        <button role="tab" data-tab="reqs" aria-selected="false">Shop requests <span class="badge" id="reqBadge" hidden>0</span></button>
         <button role="tab" data-tab="cust" aria-selected="false">Customers</button>
         <button role="tab" data-tab="queue" aria-selected="false">Print queue</button>
-        <button role="tab" data-tab="pitch" aria-selected="false">Win a shop</button>
+        <button role="tab" data-tab="pitch" aria-selected="false">Shop preview</button>
         <button role="tab" data-tab="log" aria-selected="false">Activity</button>
         <button role="tab" data-tab="me" aria-selected="false">You</button>
       </nav>
@@ -436,9 +438,60 @@
       <section id="v-links" hidden>
         <div class="pagehead"><h2>Tap links</h2><span class="note" id="lcount"></span></div>
         <div class="kpis" id="lstats"></div>
-        <div class="card" id="reqCard" hidden><h3>Link requests from shops</h3><div id="reqList"></div></div>
+        <div class="toolbar" style="margin-top:1rem"><input id="lsearch" type="search" placeholder="Search links…" aria-label="Search links"><button type="button" class="primary" id="ladd">Add a link</button></div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Link</th><th class="hide-sm">Shop</th><th class="hide-sm">Opens</th><th>Taps</th><th></th></tr></thead>
+            <tbody id="rtable"></tbody>
+          </table>
+          <p id="rempty" class="empty" hidden>No tap links yet. Press Add a link to make the first one.</p>
+        </div>
+        <p id="lnkmsg" class="msg" role="status"></p>
+      </section>
+
+      <!-- One link -->
+      <section id="v-link" hidden>
+        <div class="pagehead"><h2 id="ltitle">Add a link</h2><button type="button" id="lback">Back to tap links</button></div>
+        <div class="card" id="lacts" hidden><h3>For this stand</h3><p id="lactb" style="display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 0"></p></div>
+        <div class="card">
+          <h3>Details</h3>
+          <form id="rf">
+            <div class="grid2">
+              <div><label for="rp">Path (what comes after the domain)</label><input id="rp" maxlength="60" placeholder="cornerbarbers" autocapitalize="none" spellcheck="false"></div>
+              <div><label for="rn">Shop name (for you)</label><input id="rn" maxlength="80" placeholder="Corner Barbers"></div>
+            </div>
+            <label>A tap opens</label>
+            <span class="seg" id="rmode" role="group" aria-label="What a tap opens"><button type="button" data-m="link" aria-pressed="true">One link</button><button type="button" data-m="page" aria-pressed="false">Their own page (Plus+)</button></span>
+            <div id="rone"><label for="rd">Opens this link</label>
+            <input id="rd" placeholder="https://instagram.com/cornerbarbers" autocapitalize="none" spellcheck="false"></div>
+            <div id="rpage" class="pgb" hidden>
+              <div><p class="note" style="margin:0 0 .8rem">Up to 8 buttons. The first one is the big one, so put what matters most at the top.</p><div id="rped"></div>
+                <label for="rlook">Colours of the page</label><select id="rlook"></select></div>
+              <div><p class="note" style="margin:0 0 .5rem">What customers see. Press the buttons to try them.</p><div class="pgv" id="rpv"></div></div>
+            </div>
+            <div class="grid2">
+              <div><label for="rm">Customer's email (for their monthly report)</label><input id="rm" type="email" maxlength="120" placeholder="owner@shop.co.uk" autocapitalize="none" spellcheck="false"></div>
+              <div><label class="keep"><input type="checkbox" id="rpl"> <span>On the <span class="plus">Plus+</span> plan. This switches on their My stand page.</span></label></div>
+            </div>
+            <p class="note" id="rprev" style="margin:.5rem 0 0"></p>
+            <p><button class="primary" type="submit">Save link</button> <button type="button" id="rclear">Clear</button></p>
+            <p class="note" id="rpnote">Lowercase letters, numbers and dashes only.</p>
+          </form>
+        </div>
+        <p id="rmsg" class="msg" role="status"></p>
+      </section>
+
+      <!-- Shop requests -->
+      <section id="v-reqs" hidden>
+        <div class="pagehead"><h2>Shop requests</h2></div>
+        <div class="card" id="reqCard" hidden><div id="reqList"></div></div>
+        <p id="reqNone" class="empty" hidden>Nothing waiting. When a shop asks for a change, it shows up here.</p>
+      </section>
+
+      <!-- Timed links -->
+      <section id="v-timed" hidden>
+        <div class="pagehead"><h2 id="schedTitle">Timed links</h2><button type="button" id="sclose">Back</button></div>
         <div class="card" id="schedCard" hidden style="margin-bottom:1rem">
-          <h3 id="schedTitle">Timed links</h3>
           <p class="note" style="margin:.2rem 0 0">When a timed link applies, tapping opens it instead of the main link. If two apply, the newest one wins. UK time.</p>
           <ul id="schedList" style="list-style:none;padding:0;margin:.8rem 0 0"></ul>
           <form id="sf" novalidate>
@@ -454,44 +507,10 @@
               <div><label for="sstart">Starts on (optional)</label><input id="sstart" type="date"></div>
               <div><label for="send">Ends on (optional)</label><input id="send" type="date"></div>
             </div>
-            <p><button class="primary" type="submit">Add timed link</button> <button type="button" id="sclose">Close</button></p>
+            <p><button class="primary" type="submit">Add timed link</button></p>
             <p class="note" id="smsg" role="status"></p>
           </form>
         </div>
-        <div class="card">
-          <h3>Add or change a link</h3>
-          <form id="rf">
-            <div class="grid2">
-              <div><label for="rp">Path (what comes after the domain)</label><input id="rp" maxlength="60" placeholder="cornerbarbers" autocapitalize="none" spellcheck="false"></div>
-              <div><label for="rn">Shop name (for you)</label><input id="rn" maxlength="80" placeholder="Corner Barbers"></div>
-            </div>
-            <label>A tap opens</label>
-            <span class="seg" id="rmode" role="group" aria-label="What a tap opens"><button type="button" data-m="link" aria-pressed="true">One link</button><button type="button" data-m="page" aria-pressed="false">A page of buttons</button></span>
-            <div id="rone"><label for="rd">Opens this link</label>
-            <input id="rd" placeholder="https://instagram.com/cornerbarbers" autocapitalize="none" spellcheck="false"></div>
-            <div id="rpage" class="pgb" hidden>
-              <div><p class="note" style="margin:0 0 .8rem">Up to 8 buttons. The first one is the big one, so put what matters most at the top.</p><div id="rped"></div>
-                <label for="rlook">Colours of the page</label><select id="rlook"></select></div>
-              <div><p class="note" style="margin:0 0 .5rem">What customers see. Press the buttons to try them.</p><div class="pgv" id="rpv"></div></div>
-            </div>
-            <div class="grid2">
-              <div><label for="rm">Customer's email (for their monthly report)</label><input id="rm" type="email" maxlength="120" placeholder="owner@shop.co.uk" autocapitalize="none" spellcheck="false"></div>
-              <div><label class="keep"><input type="checkbox" id="rpl"> <span>On the <span class="plus">Plus+</span> plan. This switches on their My stand page.</span></label></div>
-            </div>
-            <p class="note" id="rprev" style="margin:.5rem 0 0"></p>
-            <p><button class="primary" type="submit">Save link</button> <button type="button" id="rclear">Clear</button></p>
-            <p class="note">Saving a path that already exists changes where it points. Lowercase letters, numbers and dashes only.</p>
-          </form>
-        </div>
-        <div class="toolbar" style="margin-top:1rem"><input id="lsearch" type="search" placeholder="Search links…" aria-label="Search links"></div>
-        <div class="tablewrap">
-          <table>
-            <thead><tr><th>Link</th><th class="hide-sm">Shop</th><th class="hide-sm">Opens</th><th>Taps</th><th></th></tr></thead>
-            <tbody id="rtable"></tbody>
-          </table>
-          <p id="rempty" class="empty" hidden>No tap links yet. Add the first one above.</p>
-        </div>
-        <p id="rmsg" class="msg" role="status"></p>
       </section>
 
       <!-- Activity -->
@@ -524,13 +543,13 @@
         <p class="msg" id="qmsg" role="status"></p>
       </section>
 
-      <!-- Win a shop -->
+      <!-- Shop preview -->
       <section id="v-pitch" hidden>
-        <div class="pagehead"><h2>Win a shop</h2><span class="note">Show an owner their own stand before you've printed anything</span></div>
+        <div class="pagehead"><h2>Shop preview</h2><span class="note">Show an owner their own stand before you've printed anything</span></div>
         <div class="cols">
           <div class="card"><h3>Their stand</h3>
             <label for="wName">Shop name</label><input id="wName" maxlength="28" placeholder="Rosa's Cafe" autocomplete="off">
-            <div class="grid2"><div><label for="wLook">Colours</label><select id="wLook"></select></div><div><label for="wGo">A tap opens</label><select id="wGo"><option value="all">Their own page of buttons</option><option value="booking">Bookings</option><option value="menu">Menu</option><option value="reviews">Reviews</option><option value="instagram">Instagram</option></select></div></div>
+            <div class="grid2"><div><label for="wLook">Colours</label><select id="wLook"></select></div><div><label for="wGo">A tap opens</label><select id="wGo"><option value="booking">Bookings</option><option value="menu">Menu</option><option value="reviews">Reviews</option><option value="instagram">Instagram</option><option value="all">Their own page (Plus+)</option></select></div></div>
             <p><button class="primary" id="wCopy" type="button">Copy their link</button> <button id="wOpen" type="button">Open it</button> <button id="wPic" type="button">Save a picture</button></p>
             <p class="note" id="wLink" style="overflow-wrap:anywhere"></p>
             <label for="wMsg">What to say</label><textarea id="wMsg" rows="6"></textarea>
@@ -577,11 +596,11 @@
   <div id="pal" hidden role="dialog" aria-modal="true" aria-label="Search"><div class="box"><input id="palq" type="search" placeholder="Search orders, customers, tap links or pages" autocomplete="off" aria-label="Search"><ul id="pall" role="listbox"></ul></div></div>
   <div id="printArea" aria-hidden="true"></div>
 
-  <script src="config.js?v=20261223f"></script>
-  <script src="sticker.js?v=20261223f"></script>
-  <script src="stand3d.js?v=20261223f"></script>
-  <script src="scene3d.js?v=20261223f"></script>
-  <script src="tappage.js?v=20261223f"></script>
+  <script src="config.js?v=20261223i"></script>
+  <script src="sticker.js?v=20261223i"></script>
+  <script src="stand3d.js?v=20261223i"></script>
+  <script src="scene3d.js?v=20261223i"></script>
+  <script src="tappage.js?v=20261223i"></script>
   <script>
   (function () {
     var S = window.SITE || {}, BASE = (S.supabaseUrl || "").replace(/\/+$/, ""), KEY = S.supabaseAnonKey || "";
@@ -663,12 +682,12 @@
     /* ---------- navigation ---------- */
     function go(name) {
       view = name;
-      ["home", "orders", "detail", "links", "log", "me", "cust", "queue", "pitch"].forEach(function (v) { show("v-" + v, v === name); });
-      var tabName = name === "detail" ? "orders" : name;
+      ["home", "orders", "detail", "links", "link", "reqs", "timed", "log", "me", "cust", "queue", "pitch"].forEach(function (v) { show("v-" + v, v === name); });
+      var tabName = name === "detail" ? "orders" : name === "link" || name === "timed" ? "links" : name;
       Array.prototype.forEach.call(document.querySelectorAll("nav.tabs button"), function (b) { b.setAttribute("aria-selected", b.getAttribute("data-tab") === tabName); });
       window.scrollTo(0, 0);
       if (name === "me") loadSettings(); if (name === "pitch") pitch();
-      if (name === "home" || name === "orders") loadOrders(true); if (name === "home" || name === "links") loadLinks(true);
+      if (name === "home" || name === "orders") loadOrders(true); if (name === "home" || name === "links" || name === "reqs") loadLinks(true);
       if (name === "log") loadLog(); if (name === "me") renderMe(); if (name === "cust") { loadOrders(true); } if (name === "queue") { loadOrders(true); }
     }
 
@@ -842,7 +861,7 @@
       K(c["new"] || 0, "New orders", C[3], go2("new"), [w1.n + " this week \u00B7 " + tr(w1.n, w0.n, String)[0], tr(w1.n, w0.n, String)[1]]); K(gbp(rev), "Order value", C[1], null, tr(w1.r, w0.r, gbp)); K(live.length ? gbp(Math.round(rev / live.length)) : "£0", "Average order", C[2]);
       K(c["paid"] || 0, "To print", C[4], function () { go("queue"); }); K(shipped, "Shipped", C[5], go2("shipped")); K(taps, "Taps so far", C[0], function () { go("links"); }, links.length + " links");
       K(live.length ? Math.round(planN / live.length * 100) + "%" : "0%", "Took Plus+", C[3]);
-      if (reqs.length) K(reqs.length, "Link requests", C[0], function () { go("links"); }, "from shops");
+      if (reqs.length) K(reqs.length, "Shop requests", C[0], function () { go("reqs"); }, "from shops");
       kpiAnimated = true;
       /* range */
       var now = new Date(), keys = [], labels = [], byDay = {}; for (var i = days - 1; i >= 0; i--) { var d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i); keys.push(dayKey(d0)); labels.push(days > 7 ? d0.getDate() + "/" + (d0.getMonth() + 1) : d0.toLocaleDateString("en-GB", { weekday: "short" })); byDay[dayKey(d0)] = { stand: 0, bundle: 0, rev: 0 }; }
@@ -913,7 +932,7 @@
       var n = $("wName").value.trim(); if (w3) { if (w3.state.phone) { w3.stop(); w3.rest({ dist: 320, yaw: -.4 }); } w3.design(wDesign()).screen({ shop: n || "Their shop", page: $("wGo").value }); }
       $("wLink").textContent = n ? wUrl() : "";
       var what = { all: "one page with your Instagram, menu, reviews and Wi-Fi", booking: "your booking page", menu: "your menu", reviews: "your Google reviews", instagram: "your Instagram" }[$("wGo").value];
-      $("wMsg").value = "Hi, I'm local and I make tap stands for shop counters. A customer holds their phone to it and " + what + " opens, with no app to download.\n\nI made one up for " + (n || "[shop name]") + " so you can see it:\n" + (n ? wUrl() : "[link]") + "\n\nIt's \u00a320, one-off. You approve the design before you pay anything. Want one?";
+      $("wMsg").value = "Hi, I'm local and I make tap stands for shop counters. A customer holds their phone to it and " + what + " opens, with no app to download.\n\nI made one up for " + (n || "[shop name]") + " so you can see it:\n" + (n ? wUrl() : "[link]") + "\n\nIt's \u00a320, one-off." + ($("wGo").value === "all" ? " The page with all your links is our Plus+ plan, \u00a35 a month with the first 30 days free." : "") + " You approve the design before you pay anything. Want one?";
     }
 
     /* ---------- print queue ---------- */
@@ -1142,10 +1161,10 @@
 
     /* ---------- tap links ---------- */
     function loadLinks(quiet) {
-      if (!quiet) say("rmsg", "Loading…");
+      if (!quiet) say("lnkmsg", "Loading…");
       var soft = function (p) { return api(p).then(function (r) { return r || []; }, function () { return []; }); };
-      return Promise.all([api("redirects?select=path,destination,client_name,taps,active,created_at,order_number,stand_token,contact_email,plan,page&order=created_at.desc&limit=1000"), soft("link_requests?select=*&status=eq.open&order=created_at.asc&limit=200"), soft("link_schedule?select=*&order=created_at.desc&limit=1000")]).then(function (res) { links = res[0] || []; reqs = res[1]; scheds = res[2]; say("rmsg", ""); renderLinks(); renderReqs(); renderSched(); renderHome(); })
-        .catch(function (e) { if (e.message !== "expired") say("rmsg", "Couldn't load links: " + e.message, "err"); });
+      return Promise.all([api("redirects?select=path,destination,client_name,taps,active,created_at,order_number,stand_token,contact_email,plan,page&order=created_at.desc&limit=1000"), soft("link_requests?select=*&status=eq.open&order=created_at.asc&limit=200"), soft("link_schedule?select=*&order=created_at.desc&limit=1000")]).then(function (res) { links = res[0] || []; reqs = res[1]; scheds = res[2]; say("lnkmsg", ""); renderLinks(); renderReqs(); renderSched(); renderHome(); })
+        .catch(function (e) { if (e.message !== "expired") say("lnkmsg", "Couldn't load links: " + e.message, "err"); });
     }
     /* the address a tag should open: your own domain once it's live, the free address until then */
     function linkUrl(r) { return S.domainLive && S.domain ? S.domain + "/" + r.path : location.host + location.pathname.replace(/[^\/]*$/, "") + r.path; }
@@ -1166,14 +1185,24 @@
       rows.forEach(function (r) {
         var tr = el("tr", null, r.active ? "" : "off"); var c = el("td"); c.appendChild(el("b", "/" + r.path)); c.appendChild(document.createElement("br")); c.appendChild(el("span", linkUrl(r), "note")); tr.appendChild(c);
         tr.appendChild(el("td", r.client_name || "", "hide-sm"));
-        var o = el("td", null, "hide-sm"); o.style.overflowWrap = "anywhere"; o.style.maxWidth = "22rem"; o.style.minWidth = "13rem"; if (r.page) { o.appendChild(el("b", "Their page")); o.appendChild(el("div", TapPage.names(r.page), "note")); } else if (/^https?:\/\//i.test(r.destination)) { var a = el("a", r.destination); a.href = r.destination; a.target = "_blank"; a.rel = "noopener noreferrer"; o.appendChild(a); } else o.textContent = r.destination; tr.appendChild(o);
+        var o = el("td", null, "hide-sm"); o.style.overflowWrap = "anywhere"; o.style.maxWidth = "22rem"; o.style.minWidth = "13rem"; if (r.page) { o.appendChild(el("b", r.plan ? "Their page" : "Page off, no Plus+")); o.appendChild(el("div", TapPage.names(r.page), "note")); } else if (/^https?:\/\//i.test(r.destination)) { var a = el("a", r.destination); a.href = r.destination; a.target = "_blank"; a.rel = "noopener noreferrer"; o.appendChild(a); } else o.textContent = r.destination; tr.appendChild(o);
         var tp = el("td"); tp.appendChild(el("b", String(r.taps || 0))); var bar = el("div", null, "bar"), i = document.createElement("i"); i.style.width = Math.round(((r.taps || 0) / mx) * 100) + "%"; bar.appendChild(i); bar.style.flex = "none"; bar.style.width = "5rem"; bar.style.marginTop = "0.3rem"; tp.appendChild(bar); tr.appendChild(tp);
         var act = el("td"); act.style.lineHeight = "2.1";
-        [["Copy", function () { copy(tagUrl(r), "Link copied"); }], ["Write tag", function () { writeTag(r); }], ["My stand", function () { copy(standUrl(r), "My stand link copied. Send it to the shop."); }], ["Timed" + (function () { var n = scheds.filter(function (x) { return x.path === r.path; }).length; return n ? " (" + n + ")" : ""; })(), function () { openSched(r.path); }], ["Edit", function () { $("rp").value = r.path; $("rn").value = r.client_name || ""; $("rm").value = r.contact_email || ""; $("rpl").checked = !!r.plan; $("rd").value = r.destination; pageLoad(r.page, r); previewLink(); window.scrollTo(0, 0); $("rp").focus(); }],
-         [r.active ? "Turn off" : "Turn on", function () { setActive(r, !r.active); }], ["Delete", function () { removeLink(r); }, "danger"]].forEach(function (x) { var b = el("button", x[0], "small" + (x[2] ? " " + x[2] : "")); b.type = "button"; b.addEventListener("click", x[1]); act.appendChild(b); act.appendChild(document.createTextNode(" ")); });
+        [["Open", function () { openLink(r); }, "primary"], ["Copy link", function () { copy(tagUrl(r), "Link copied"); }]].forEach(function (x) { var b = el("button", x[0], "small" + (x[2] ? " " + x[2] : "")); b.type = "button"; b.addEventListener("click", x[1]); act.appendChild(b); act.appendChild(document.createTextNode(" ")); });
         tr.appendChild(act); tb.appendChild(tr);
       });
-      show("rempty", links.length === 0);
+      show("rempty", links.length === 0); if (view === "link") linkActs();
+    }
+    /* one link on its own page: everything you can do with it, then its details */
+    var curPath = null, timedFrom = "link";
+    function openLink(r) {
+      pendingLinkOrder = null; curPath = r ? r.path : null; $("rf").reset(); say("rmsg", ""); go("link"); $("ltitle").textContent = r ? r.client_name || "/" + r.path : "Add a link"; $("rp").readOnly = !!r; $("rpnote").textContent = r ? "The path is on the printed tag, so it can't be changed." : "Lowercase letters, numbers and dashes only."; show("rclear", !r);
+      if (r) { $("rp").value = r.path; $("rn").value = r.client_name || ""; $("rm").value = r.contact_email || ""; $("rpl").checked = !!r.plan; $("rd").value = r.destination; }
+      pageLoad(r ? r.page : null, r); previewLink(); linkActs(); if (!r) $("rp").focus();
+    }
+    function linkActs() {
+      var r = curPath && links.filter(function (x) { return x.path === curPath; })[0], box = clear($("lactb")); show("lacts", !!r); if (!r) return; var n = scheds.filter(function (x) { return x.path === r.path; }).length;
+      [["Copy link", function () { copy(tagUrl(r), "Link copied"); }], ["Write tag", function () { writeTag(r); }], ["Copy My stand link", function () { copy(standUrl(r), "My stand link copied. Send it to the shop."); }], ["Timed links" + (n ? " (" + n + ")" : ""), function () { openSched(r.path); }], [r.active ? "Turn off" : "Turn on", function () { setActive(r, !r.active); }], ["Delete", function () { removeLink(r); }, "danger"]].forEach(function (x) { var b = el("button", x[0], x[2] || ""); b.type = "button"; b.addEventListener("click", x[1]); box.appendChild(b); });
     }
     /* the "page of buttons" builder */
     var PE = null, pageMode = "link", stLook = null, FRONT = location.origin + location.pathname.replace(/[^\/]*$/, "");
@@ -1195,19 +1224,20 @@
     }
     function removeLink(r) {
       if (!window.confirm("Delete /" + r.path + "? Stands already printed with this link will stop working. This can't be undone.")) return;
-      api("redirects?path=eq." + encodeURIComponent(r.path), { method: "DELETE" }).then(function () { links = links.filter(function (x) { return x.path !== r.path; }); renderLinks(); renderHome(); toast("Deleted /" + r.path, "ok"); })
+      api("redirects?path=eq." + encodeURIComponent(r.path), { method: "DELETE" }).then(function () { links = links.filter(function (x) { return x.path !== r.path; }); if (view === "link") { curPath = null; go("links"); } renderLinks(); renderHome(); toast("Deleted /" + r.path, "ok"); })
         .catch(function (e) { if (e.message !== "expired") toast("Couldn't delete: " + e.message, "err"); });
     }
     function saveLink(e) {
       e.preventDefault(); var path = $("rp").value.trim().toLowerCase(), dest = $("rd").value.trim();
       if (!/^[a-z0-9-]{1,60}$/.test(path)) return say("rmsg", "The path can only use lowercase letters, numbers and dashes.", "err");
       var paged = pageMode === "page"; if (paged && !PE.check()) return say("rmsg", PE.count() ? "Finish or remove the button marked in red." : "Add at least one button.", "err");
+      if (paged && !$("rpl").checked && !window.confirm("Their own page only opens while they're on Plus+.\n\nPlus+ isn't ticked, so for now a tap will open the first button's link instead. Save anyway?")) return say("rmsg", "Not saved. Tick Plus+ below, or use one link.", "err");
       if (paged) dest = TapPage.firstLink(PE.get()) || FRONT;   /* kept as a back-up in case the page can't load */
       if (!/^https?:\/\//i.test(dest)) return say("rmsg", "The link must start with http:// or https://", "err");
       var em = $("rm").value.trim(); if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return say("rmsg", "That email doesn't look right.", "err");
       say("rmsg", "Saving…");
       api("redirects?on_conflict=path", { method: "POST", prefer: "resolution=merge-duplicates,return=representation", body: (function () { var b = { path: path, destination: dest, client_name: $("rn").value.trim() || null, contact_email: em || null, plan: $("rpl").checked, page: paged ? pageNow() : null }; if (pendingLinkOrder) { b.order_number = pendingLinkOrder.number; b.active = pendingLinkOrder.status === "shipped"; } return b; })() }).then(function () {
-        pendingLinkOrder = null; $("rf").reset(); pageLoad(null); say("rmsg", ""); toast("Saved /" + path, "ok"); return loadLinks(true);
+        pendingLinkOrder = null; curPath = null; $("rf").reset(); pageLoad(null); say("rmsg", ""); toast("Saved /" + path, "ok"); go("links");
       }).catch(function (er) { if (er.message !== "expired") say("rmsg", "Couldn't save: " + er.message, "err"); });
     }
 
@@ -1215,7 +1245,7 @@
     var reqs = [], scheds = [], schedPath = null, DAYN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
     function standUrl(r) { return location.origin + location.pathname.replace(/[^\/]*$/, "") + "stand.html?p=" + encodeURIComponent(r.path) + "&t=" + r.stand_token; }
     function renderReqs() {
-      var box = clear($("reqList")); show("reqCard", reqs.length > 0);
+      var box = clear($("reqList")); show("reqCard", reqs.length > 0); show("reqNone", !reqs.length); show("reqBadge", reqs.length > 0); $("reqBadge").textContent = reqs.length;
       reqs.forEach(function (q) {
         var l = links.filter(function (x) { return x.path === q.path; })[0] || {}, row = el("div"); row.style.cssText = "padding:.7rem 0;border-top:1px solid var(--line)";
         var kind = q.kind === "change" ? "wants a new link" : q.kind === "schedule" ? "wants a timed link" : q.kind === "page" ? "wants new buttons on their page" : "has a request", pgq = q.kind === "page" ? TapPage.clean(q.details) : null;
@@ -1224,29 +1254,46 @@
         if (pgq) pgq.items.forEach(function (i) { var x = el("div", null, "note"); x.style.overflowWrap = "anywhere"; x.appendChild(el("b", i.l + ": ")); if (/^https?:/i.test(i.u || "")) { var xa = el("a", i.u); xa.href = i.u; xa.target = "_blank"; xa.rel = "noopener noreferrer"; x.appendChild(xa); } else x.appendChild(document.createTextNode(i.k === "wifi" ? i.n + (i.p ? ", password " + i.p : ", no password") : i.u.replace("tel:", ""))); row.appendChild(x); });
         if (q.message) { var m = el("div", "\u201C" + q.message + "\u201D", "note"); m.style.whiteSpace = "pre-wrap"; row.appendChild(m); }
         var bt = el("p"); bt.style.margin = ".5rem 0 0";
-        if (q.kind === "change" && q.new_destination) { var ap = el("button", "Apply new link", "small primary"); ap.type = "button"; ap.addEventListener("click", function () { applyReq(q, l); }); bt.appendChild(ap); bt.appendChild(document.createTextNode(" ")); }
-        if (pgq && pgq.items.length) { var pb = el("button", "Use these buttons", "small primary"); pb.type = "button"; pb.addEventListener("click", function () { applyPage(q, l, pgq); }); bt.appendChild(pb); bt.appendChild(document.createTextNode(" ")); }
-        if (q.kind === "schedule") { var ts = el("button", "Set the timed link", "small primary"); ts.type = "button"; ts.addEventListener("click", function () { openSched(q.path); fillSched(q); }); bt.appendChild(ts); bt.appendChild(document.createTextNode(" ")); }
-        var dn = el("button", "Mark done", "small"); dn.type = "button"; dn.addEventListener("click", function () { doneReq(q, "Marked done"); }); bt.appendChild(dn);
+        if (q.kind === "change" && q.new_destination) { var ap = el("button", "Approve", "small primary"); ap.type = "button"; ap.addEventListener("click", function () { applyReq(q, l); }); bt.appendChild(ap); bt.appendChild(document.createTextNode(" ")); }
+        if (pgq && pgq.items.length) { var pb = el("button", "Approve", "small primary"); pb.type = "button"; pb.addEventListener("click", function () { applyPage(q, l, pgq); }); bt.appendChild(pb); bt.appendChild(document.createTextNode(" ")); }
+        if (q.kind === "schedule") { var ts = el("button", "Approve", "small primary"); ts.type = "button"; ts.addEventListener("click", function () { applySched(q); }); bt.appendChild(ts); bt.appendChild(document.createTextNode(" ")); var te = el("button", "Edit first", "small"); te.type = "button"; te.addEventListener("click", function () { openSched(q.path); fillSched(q); }); bt.appendChild(te); bt.appendChild(document.createTextNode(" ")); }
+        var dn = el("button", "Mark done", "small"); dn.type = "button"; dn.addEventListener("click", function () { doneReq(q, "Marked done"); }); var no = el("button", "Turn down", "small danger"); no.type = "button"; no.addEventListener("click", function () { turnDown(q, row, bt); }); bt.appendChild(no); bt.appendChild(document.createTextNode(" ")); bt.appendChild(dn);
         row.appendChild(bt); box.appendChild(row);
       });
     }
-    function doneReq(q, msg) {
-      return api("link_requests?id=eq." + encodeURIComponent(q.id), { method: "PATCH", body: { status: "done", done_at: new Date().toISOString() } }).then(function (rows) {
+    /* say no, with a reason the shop sees on their My stand page */
+    function turnDown(q, row, bt) {
+      bt.hidden = true; var f = el("form"), id = "why" + q.id, lb = el("label", "Why? The shop sees this on their page."), i = document.createElement("input"), go = el("button", "Turn it down", "small danger"), x = el("button", "Go back", "small");
+      lb.htmlFor = i.id = id; i.type = "text"; i.maxLength = 300; i.placeholder = "That link doesn't load. Send us a working one."; go.type = "submit"; x.type = "button"; f.style.marginTop = ".5rem"; var p = el("p"); p.style.margin = ".5rem 0 0";
+      p.appendChild(go); p.appendChild(document.createTextNode(" ")); p.appendChild(x); f.appendChild(lb); f.appendChild(i); f.appendChild(p); row.appendChild(f); i.focus();
+      x.addEventListener("click", function () { f.remove(); bt.hidden = false; });
+      f.addEventListener("submit", function (e) { e.preventDefault(); var t = i.value.trim(); if (t.length < 3) { toast("Give them a short reason first.", "err"); i.focus(); return; } go.disabled = true; doneReq(q, "Turned down. They'll see why on their page.", { status: "declined", reply: t }).then(function () { go.disabled = false; }); });
+    }
+    function applySched(q) {
+      var d = q.details && typeof q.details === "object" ? q.details : {}, T = /^([01]\d|2[0-3]):[0-5]\d$/, Y = /^\d{4}-\d{2}-\d{2}$/, days = (Array.isArray(d.days) ? d.days : []).filter(function (n, i, a) { return n >= 1 && n <= 7 && n % 1 === 0 && a.indexOf(n) === i; }), both = T.test(d.from) && T.test(d.to) && d.from !== d.to;
+      var b = { path: q.path, label: String(d.label || "").slice(0, 60) || null, destination: q.new_destination, days: days.length && days.length < 7 ? days : null, from_time: both ? d.from : null, to_time: both ? d.to : null, starts_on: Y.test(d.start) ? d.start : null, ends_on: Y.test(d.end) ? d.end : null };
+      if (!q.new_destination || !(b.days || b.from_time || b.starts_on || b.ends_on)) { openSched(q.path); fillSched(q); return say("smsg", "This one has no clear time. Set it here, then mark the request done.", "err"); }
+      if (!window.confirm("Open " + b.destination + " at /" + q.path + ", " + schedWhen(b) + "?\n\nHave you opened the link to check it's really theirs?")) return;
+      api("link_schedule", { method: "POST", prefer: "return=representation", body: b }).then(function (rows) {
+        if (!rows || !rows.length) throw new Error("Nothing was saved."); scheds.unshift(rows[0]); renderSched(); renderLinks(); return doneReq(q, "Timed link is on. They'll see it on their page.");
+      }).catch(function (e) { if (e.message !== "expired") toast("Couldn't add it: " + e.message, "err"); });
+    }
+    function doneReq(q, msg, extra) {
+      return api("link_requests?id=eq." + encodeURIComponent(q.id), { method: "PATCH", body: Object.assign({ status: "done", done_at: new Date().toISOString() }, extra) }).then(function (rows) {
         if (!rows || !rows.length) throw new Error("Nothing changed."); reqs = reqs.filter(function (x) { return x.id !== q.id; }); renderReqs(); renderHome(); toast(msg, "ok");
       }).catch(function (e) { if (e.message !== "expired") toast("Couldn't update it: " + e.message, "err"); });
     }
     function applyReq(q, l) {
       if (!window.confirm("Point /" + q.path + " at " + q.new_destination + "?")) return;
       api("redirects?path=eq." + encodeURIComponent(q.path), { method: "PATCH", body: { destination: q.new_destination } }).then(function (rows) {
-        if (!rows || !rows.length) throw new Error("Nothing changed."); l.destination = rows[0].destination; renderLinks(); return doneReq(q, "Link changed. Let the shop know it's done.");
+        if (!rows || !rows.length) throw new Error("Nothing changed."); l.destination = rows[0].destination; renderLinks(); return doneReq(q, "Link changed. They'll see it on their page.");
       }).catch(function (e) { if (e.message !== "expired") toast("Couldn't change it: " + e.message, "err"); });
     }
     function applyPage(q, l, pg) {
       if (!window.confirm("Change the buttons at /" + q.path + " to: " + TapPage.names(pg) + "?\n\nHave you opened each link to check it's really theirs?")) return;
       var body = { page: { items: pg.items, look: (l.page && TapPage.clean(l.page).look) || orderLook(l) || Object.assign(TapPage.lookOf(StickerArt.presets["Black and yellow"]), { font: "bold" }) } }, f = TapPage.firstLink(pg); if (f) body.destination = f;
       api("redirects?path=eq." + encodeURIComponent(q.path), { method: "PATCH", body: body }).then(function (rows) {
-        if (!rows || !rows.length) throw new Error("Nothing changed."); l.page = rows[0].page; l.destination = rows[0].destination; renderLinks(); return doneReq(q, "Buttons changed. Let the shop know it's done.");
+        if (!rows || !rows.length) throw new Error("Nothing changed."); l.page = rows[0].page; l.destination = rows[0].destination; renderLinks(); return doneReq(q, "Buttons changed. They'll see it on their page.");
       }).catch(function (e) { if (e.message !== "expired") toast("Couldn't change it: " + e.message, "err"); });
     }
     /* put what the shop asked for into the timed link form, ready to check and add */
@@ -1261,7 +1308,7 @@
       if (s.from_time && s.to_time) p.push(String(s.from_time).slice(0, 5) + " to " + String(s.to_time).slice(0, 5));
       if (s.starts_on || s.ends_on) p.push((s.starts_on || "…") + " to " + (s.ends_on || "…")); return p.length ? p.join(" \u00B7 ") : "all the time";
     }
-    function openSched(path) { schedPath = path; renderSched(); show("schedCard", true); $("schedTitle").textContent = "Timed links for /" + path; $("schedCard").scrollIntoView({ behavior: "smooth", block: "start" }); }
+    function openSched(path) { timedFrom = view === "reqs" ? "reqs" : "link"; schedPath = path; go("timed"); renderSched(); show("schedCard", true); $("schedTitle").textContent = "Timed links for /" + path; }
     function renderSched() {
       if (!schedPath) return show("schedCard", false);
       var ul = clear($("schedList")), mine = scheds.filter(function (x) { return x.path === schedPath; });
@@ -1296,7 +1343,8 @@
         if (!rows || !rows.length) throw new Error("Nothing was saved."); scheds.unshift(rows[0]); $("sf").reset(); say("smsg", ""); renderSched(); renderLinks(); toast("Timed link added", "ok");
       }).catch(function (er) { if (er.message !== "expired") say("smsg", "Couldn't save: " + er.message, "err"); });
     }
-    $("sf").addEventListener("submit", addSched); $("sclose").addEventListener("click", function () { schedPath = null; renderSched(); });
+    $("sf").addEventListener("submit", addSched); $("sclose").addEventListener("click", function () { var r = links.filter(function (x) { return x.path === schedPath; })[0]; schedPath = null; renderSched(); if (timedFrom === "link" && r) openLink(r); else go("reqs"); });
+    $("ladd").addEventListener("click", function () { openLink(null); }); $("lback").addEventListener("click", function () { curPath = null; pendingLinkOrder = null; go("links"); });
 
     /* ---------- activity ---------- */
     function loadLog() {
@@ -1398,7 +1446,7 @@
     });
     $("dmklink").addEventListener("click", function () {
       var d = D(current), slug = String(d.shop || d.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
-      pendingLinkOrder = { number: current.number, status: current.status }; go("links"); $("rp").value = slug; $("rn").value = d.shop || d.name || ""; $("rm").value = d.email || ""; $("rpl").checked = !!d.plan; $("rd").value = /^https?:\/\//i.test(d.link || "") ? d.link : ""; pageLoad(d.page && TapPage.clean(d.page, true).items.length ? d.page : null, null, d.design ? TapPage.lookOf(StickerArt.clean(d.design)) : null); previewLink();
+      openLink(null); pendingLinkOrder = { number: current.number, status: current.status }; $("rp").value = slug; $("rn").value = d.shop || d.name || ""; $("rm").value = d.email || ""; $("rpl").checked = !!d.plan; $("rd").value = /^https?:\/\//i.test(d.link || "") ? d.link : ""; pageLoad(d.page && TapPage.clean(d.page, true).items.length ? d.page : null, null, d.design ? TapPage.lookOf(StickerArt.clean(d.design)) : null); previewLink();
       toast("Check the details and press Save. It switches on by itself when you mark this order shipped.", "ok"); $("rp").focus();
     });
     $("dedit").addEventListener("click", deOpen); $("dform").addEventListener("submit", deSave); $("dform").addEventListener("input", dePaint); $("decancel").addEventListener("click", function () { openOrder(current.id); });
@@ -1424,7 +1472,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("#range button"), function (b) { b.addEventListener("click", function () { days = +b.getAttribute("data-d"); Array.prototype.forEach.call(document.querySelectorAll("#range button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); renderHome(); }); });
     var light = true; try { light = localStorage.getItem("tapgild_admin_theme") !== "dark"; } catch (e) {}
     function applyTheme() { document.documentElement.classList.toggle("light", light); $("theme").textContent = light ? "Dark" : "Light"; var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#ffffff" : "#0b0b0b"; }
-    var ICONS = { pitch: "M4 10l1-6h14l1 6M5 10v10h14V10M4 10h16M10 20v-6h4v6", home: "M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10", orders: "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6", links: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1", cust: "M16 20v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM20 20v-2a3.5 3.5 0 0 0-2.5-3.3M15.5 3.3a3.5 3.5 0 0 1 0 6.7", queue: "M7 8V3h10v5M5 8h14a2 2 0 0 1 2 2v6h-4v4H7v-4H3v-6a2 2 0 0 1 2-2zM7 14h10", log: "M3 12h4l3-8 4 16 3-8h4", me: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.3.9a7 7 0 0 0-1.7-1L14.5 3h-5l-.4 3a7 7 0 0 0-1.7 1l-2.3-.9-2 3.4 2 1.5a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 1.7 1l.4 3h5l.4-3a7 7 0 0 0 1.7-1l2.3.9 2-3.4-2-1.5c.1-.3.1-.7.1-1z" };
+    var ICONS = { reqs: "M4 5h16v11H9l-5 4zM8 9h8M8 12h5", pitch: "M4 10l1-6h14l1 6M5 10v10h14V10M4 10h16M10 20v-6h4v6", home: "M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10", orders: "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6", links: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1", cust: "M16 20v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM20 20v-2a3.5 3.5 0 0 0-2.5-3.3M15.5 3.3a3.5 3.5 0 0 1 0 6.7", queue: "M7 8V3h10v5M5 8h14a2 2 0 0 1 2 2v6h-4v4H7v-4H3v-6a2 2 0 0 1 2-2zM7 14h10", log: "M3 12h4l3-8 4 16 3-8h4", me: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.3.9a7 7 0 0 0-1.7-1L14.5 3h-5l-.4 3a7 7 0 0 0-1.7 1l-2.3-.9-2 3.4 2 1.5a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 1.7 1l.4 3h5l.4-3a7 7 0 0 0 1.7-1l2.3.9 2-3.4-2-1.5c.1-.3.1-.7.1-1z" };
     Array.prototype.forEach.call(document.querySelectorAll("nav.tabs button"), function (b) { var d = ICONS[b.getAttribute("data-tab")]; if (!d) return; var ns = "http://www.w3.org/2000/svg", sv = document.createElementNS(ns, "svg"), p = document.createElementNS(ns, "path"); sv.setAttribute("viewBox", "0 0 24 24"); sv.setAttribute("class", "ic"); sv.setAttribute("aria-hidden", "true"); sv.setAttribute("fill", "none"); sv.setAttribute("stroke", "currentColor"); sv.setAttribute("stroke-width", "1.8"); sv.setAttribute("stroke-linecap", "round"); sv.setAttribute("stroke-linejoin", "round"); p.setAttribute("d", d); sv.appendChild(p); b.insertBefore(sv, b.firstChild); });
     function loadSettings() {
       api("app_settings?select=key,value").then(function (rows) {
@@ -1446,13 +1494,13 @@
     applyViewMode();
     /* ---------- search palette (Ctrl+K) ---------- */
     var palSel = 0, palItems = [];
-    var PAGES = [["Overview", "home"], ["Orders", "orders"], ["Tap links", "links"], ["Customers", "cust"], ["Print queue", "queue"], ["Win a shop", "pitch"], ["Activity", "log"], ["You", "me"]];
+    var PAGES = [["Overview", "home"], ["Orders", "orders"], ["Tap links", "links"], ["Shop requests", "reqs"], ["Customers", "cust"], ["Print queue", "queue"], ["Shop preview", "pitch"], ["Activity", "log"], ["You", "me"]];
     function palBuild() {
       var q = $("palq").value.trim().toLowerCase(), out = [];
       PAGES.forEach(function (p) { if (!q || p[0].toLowerCase().indexOf(q) > -1) out.push({ t: p[0], s: "page", fn: function () { go(p[1]); } }); });
       if (q) {
         orders.forEach(function (o) { if ((o.number + " " + JSON.stringify(o.data || {})).toLowerCase().indexOf(q) > -1) out.push({ t: (shop(o) || who(o)) + " \u00B7 " + o.number, s: o.status, fn: function () { openOrder(o.id); } }); });
-        links.forEach(function (r) { if ((r.path + " " + (r.client_name || "") + " " + r.destination + " " + TapPage.names(r.page)).toLowerCase().indexOf(q) > -1) out.push({ t: "/" + r.path + (r.client_name ? " \u00B7 " + r.client_name : ""), s: "tap link", fn: function () { go("links"); $("lsearch").value = r.path; $("lsearch").dispatchEvent(new Event("input")); } }); });
+        links.forEach(function (r) { if ((r.path + " " + (r.client_name || "") + " " + r.destination + " " + TapPage.names(r.page)).toLowerCase().indexOf(q) > -1) out.push({ t: "/" + r.path + (r.client_name ? " \u00B7 " + r.client_name : ""), s: "tap link", fn: function () { openLink(r); } }); });
       }
       palItems = out.slice(0, 40); palSel = 0; var ul = clear($("pall"));
       if (!palItems.length) { ul.appendChild(el("li", "Nothing found", "none")); return; }
@@ -1477,7 +1525,7 @@
     document.addEventListener("keydown", function (e) {
       var t = e.target && e.target.tagName, typing = t === "INPUT" || t === "TEXTAREA" || t === "SELECT";
       if (e.key === "/" && !typing && sess) { e.preventDefault(); go("orders"); $("osearch").focus(); }
-      if (e.key === "Escape" && view === "detail") go("orders");
+      if (e.key === "Escape" && view === "detail") go("orders"); if (e.key === "Escape" && view === "link" && !typing) $("lback").click();
     });
     ["pointerdown", "keydown", "scroll"].forEach(function (ev) { window.addEventListener(ev, function () { idleAt = Date.now(); }, { passive: true }); });
     setInterval(function () { if (!sess) return; if (!sess.keep && Date.now() - idleAt > 30 * 60000) return signOut("Signed out after 30 minutes without activity."); if (!document.hidden && (view === "home" || view === "orders")) loadOrders(true); }, 30000);

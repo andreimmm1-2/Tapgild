@@ -33,18 +33,22 @@
     return { v: new Float32Array(v), side: side, front: front, all: v.length / 8 };
   }
 
-  var VS = "attribute vec3 p;attribute vec3 n;attribute vec2 t;uniform mat4 M,VP;varying vec3 N,Q;varying vec2 U;void main(){vec4 w=M*vec4(p,1.);Q=w.xyz;N=mat3(M)*n;U=t;gl_Position=VP*w;}";
-  var FS = "precision highp float;varying vec3 N,Q;varying vec2 U;uniform vec3 eye,col,acc;uniform float mode,ring,alpha,gloss;uniform vec4 blob;uniform sampler2D tex;" +
+  var VS = "attribute vec3 p;attribute vec3 n;attribute vec2 t;uniform mat4 M,VP;varying vec3 N,Q,L;varying vec2 U;void main(){L=p;vec4 w=M*vec4(p,1.);Q=w.xyz;N=mat3(M)*n;U=t;gl_Position=VP*w;}";
+  var FS = "#extension GL_OES_standard_derivatives : enable\nprecision highp float;varying vec3 N,Q,L;varying vec2 U;uniform vec3 eye,col,acc;uniform float grain,mode,ring,alpha,gloss;uniform vec4 blob;uniform sampler2D tex;" +
     "float box(vec2 p,vec2 b,float r){vec2 d=abs(p)-b+r;return length(max(d,0.))+min(max(d.x,d.y),0.)-r;}" +
+    /* print texture: lines the nozzle leaves, faded out when they get smaller than a pixel so they never shimmer */
+    "float hs(float x){return fract(sin(x*127.1)*43758.5);}float hs2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}" +
+    "float ln(float x,float w){float c=x/w,f=1.-smoothstep(.25,.7,fwidth(c));return ((.5-.5*cos(6.2832*c))*.7+(hs(floor(c))-.5)*.6)*f;}" +
+    "float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float a=mix(mix(hs2(i),hs2(i+vec2(1,0)),f.x),mix(hs2(i+vec2(0,1)),hs2(i+vec2(1,1)),f.x),f.y);return (a-.5)*(1.-smoothstep(.3,.9,max(fwidth(p.x),fwidth(p.y))));}" +
     "void main(){" +
     "if(mode>2.5){float d=box(Q.xz-vec2(0.,-13.),vec2(33.,15.),12.);float a=.62*(1.-smoothstep(-16.,24.,d));float e=length((Q.xz-blob.xy)/vec2(1.5,1.));a=max(a,blob.z*(1.-smoothstep(0.,55.,e)));gl_FragColor=vec4(0.,0.,0.,a*alpha);return;}" +
     "vec3 b=col;if(mode>.5)b=texture2D(tex,U).rgb;" +
     "if(mode>1.5){vec2 q=(U-.5)*vec2(71.,147.);float d=box(q,vec2(32.9,70.9),8.);float s=1.-smoothstep(-.15,.15,d);vec2 uv=q/vec2(65.8,141.8)+.5;b=mix(vec3(.012),texture2D(tex,uv).rgb,s);if(s>.5){vec3 v0=normalize(eye-Q),r0=reflect(-v0,normalize(N));b+=.05*smoothstep(.3,.9,r0.y);gl_FragColor=vec4(b,1.)*alpha;return;}}" +
-    "b=pow(b,vec3(2.2));vec3 n=normalize(N),v=normalize(eye-Q),k=normalize(vec3(-.45,.75,.75)),f=normalize(vec3(.8,.25,.5)),z=normalize(vec3(.35,.5,-.8));" +
+    "b=pow(b,vec3(2.2));if(grain>2.5)b*=1.+.10*ln(L.y,.4);else if(grain>1.5)b*=1.+.12*ln((L.x+L.y)*.7071,.42);else if(grain>.5)b*=1.+.09*vn(L.xy*3.2)+.05*vn(L.xy*1.1);vec3 n=normalize(N),v=normalize(eye-Q),k=normalize(vec3(-.45,.75,.75)),f=normalize(vec3(.8,.25,.5)),z=normalize(vec3(.35,.5,-.8));" +
     "float d=max(dot(n,k),0.)*1.05+max(dot(n,f),0.)*.38+max(dot(n,z),0.)*.5+.2+.1*n.y;vec3 c=b*d;" +
     "vec3 r=reflect(-v,n);float fr=pow(1.-max(dot(n,v),0.),4.);" +
     "float soft=smoothstep(.1,.75,r.y)*smoothstep(-.95,-.2,-abs(r.x+.35));float hi=smoothstep(-.35,.05,n.y);c+=hi*vec3(1.,.96,.9)*soft*(.022+.25*fr)*gloss;" +
-    "c+=hi*vec3(1.,.95,.85)*pow(max(dot(n,normalize(k+v)),0.),36.)*.07*gloss;c+=hi*vec3(.95,.68,.25)*pow(max(dot(n,normalize(z+v)),0.),10.)*.3;" +
+    "c+=hi*vec3(1.,.95,.85)*pow(max(dot(n,normalize(k+v)),0.),36.)*.07*gloss;c+=hi*vec3(.95,.68,.25)*pow(max(dot(n,normalize(z+v)),0.),10.)*(grain>.5?.035:.3);" +
     "if(mode>.5&&mode<1.5&&ring>0.){vec2 g=(U-vec2(.5,.2222))*vec2(78.,93.6);float l=length(g);for(int i=0;i<3;i++){float t=ring*1.5-float(i)*.22;if(t>0.&&t<1.){c+=acc*(1.-t)*1.3*exp(-pow((l-t*52.)/1.5,2.));}}}" +
     "gl_FragColor=vec4(pow(c,vec3(1./2.2)),1.)*alpha;}";
 
@@ -112,16 +116,17 @@
     function tex() { var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); var x = gl.getExtension("EXT_texture_filter_anisotropic"); if (x) gl.texParameterf(gl.TEXTURE_2D, x.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(x.MAX_TEXTURE_MAX_ANISOTROPY_EXT))); return t; }
     function shape(name, s) { s.b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, s.b); gl.bufferData(gl.ARRAY_BUFFER, s.v, gl.STATIC_DRAW); buf[name] = s; }
     function init() {
-      pr = gl.createProgram(); gl.attachShader(pr, shader(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, shader(gl.FRAGMENT_SHADER, FS));
+      gl.getExtension("OES_standard_derivatives"); pr = gl.createProgram(); gl.attachShader(pr, shader(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, shader(gl.FRAGMENT_SHADER, FS));
       ["p", "n", "t"].forEach(function (a, i) { gl.bindAttribLocation(pr, i, a); gl.enableVertexAttribArray(i); });
       gl.linkProgram(pr); gl.useProgram(pr);
-      ["M", "VP", "eye", "col", "acc", "mode", "ring", "alpha", "gloss", "blob", "tex"].forEach(function (u) { loc[u] = gl.getUniformLocation(pr, u); });
-      shape("round", slab(W, H, T, 8.8, .5, .45)); shape("square", slab(W, H, T, .5, .5, .45)); shape("foot", slab(FOOTW, FOOT, T, .8, .8, .3)); shape("tag", slab(25, 25, .4, 12.4, 12.4, .1)); shape("phone", slab(PW, PH, PT, 11, 11, 1.8, 4));
+      ["M", "VP", "eye", "col", "acc", "grain", "mode", "ring", "alpha", "gloss", "blob", "tex"].forEach(function (u) { loc[u] = gl.getUniformLocation(pr, u); });
+      shape("round", slab(W, H, T, 8.8, .3, .25)); shape("square", slab(W, H, T, .3, .3, .25)); shape("foot", slab(FOOTW, FOOT, T, .3, .3, .2)); shape("tag", slab(25, 25, .4, 12.4, 12.4, .1)); shape("phone", slab(PW, PH, PT, 11, 11, 1.8, 4));
       shape("floor", { v: new Float32Array([-1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, -1, 0, 1, 0, 0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 1, 0, -1, 0, 1, 0, 0, 0, -1, 0, -1, 0, 1, 0, 0, 0].map(function (n, i) { return i % 8 === 0 || i % 8 === 2 ? n * 260 : n; })), all: 6 });
       faceT = tex(); scrT = tex(); gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); faceDirty = scrDirty = true;
     }
     function upload(t, c) { gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D); }
-    function part(name, M, first, count, mode, col, gloss) {
+    function part(name, M, first, count, mode, col, gloss, grain) {
+      gl.uniform1f(loc.grain, grain || 0);
       var s = buf[name]; gl.bindBuffer(gl.ARRAY_BUFFER, s.b); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 32, 12); gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 32, 24);
       gl.uniformMatrix4fv(loc.M, false, M); gl.uniform1f(loc.mode, mode); gl.uniform3fv(loc.col, col || [0, 0, 0]); gl.uniform1f(loc.gloss, gloss == null ? 1 : gloss); gl.drawArrays(gl.TRIANGLES, first, count);
     }
@@ -139,8 +144,8 @@
       var bg = hex(design.bg), R = mul(ry(st.yaw), trans(0, 0, 10));   /* turn about the middle of the foot, so it spins on the spot */
       var up = mul(R, mul(trans(0, .35, 0), mul(rx(-LEAN), trans(0, H / 2, 0)))), body = buf[design.corners === "square" ? "square" : "round"], nm = design.corners === "square" ? "square" : "round";
       gl.activeTexture(gl.TEXTURE0); gl.uniform1i(loc.tex, 0); gl.bindTexture(gl.TEXTURE_2D, faceT);
-      part(nm, up, 0, body.side, 0, bg, .35); part(nm, up, body.side, body.front, 1, bg); part(nm, up, body.side + body.front, body.front, 0, bg, .5);
-      part("foot", mul(R, mul(trans(0, T / 2, -FOOT / 2), rx(-Math.PI / 2))), 0, buf.foot.all, 0, bg);
+      part(nm, up, 0, body.side, 0, bg, .35); part(nm, up, body.side, body.front, 1, bg, .55, 1); part(nm, up, body.side + body.front, body.front, 0, bg, .5, 2);
+      part("foot", mul(R, mul(trans(0, T / 2, -FOOT / 2), rx(-Math.PI / 2))), 0, buf.foot.all, 0, bg, .5, 3);
       part("tag", mul(up, trans(0, H / 2 - H * SYM_V, -T / 2 - .25)), 0, buf.tag.all, 0, [.86, .86, .84]);
       var ph = st.phone, D = Math.PI / 180;
       if (ph) { var PM = mul(trans(ph[0], ph[1], ph[2]), mul(ry(ph[4] * D), mul(rx(ph[3] * D), rz(ph[5] * D)))), s = buf.phone; gl.bindTexture(gl.TEXTURE_2D, scrT); part("phone", PM, 0, s.side, 0, [.36, .35, .33], 3); part("phone", PM, s.side, s.front, 2, [0, 0, 0]); part("phone", PM, s.side + s.front, s.front, 0, [.16, .16, .17], 2); }

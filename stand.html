@@ -68,12 +68,30 @@
     .card textarea { min-height: 5.5rem; }
     .kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: 1rem; } .kinds button, .days button { margin: 0; background: transparent; color: var(--ink); border: 1.5px solid var(--line); } .kinds button { border-radius: 1rem; padding: .85rem 1rem; text-align: left; font-size: 1rem; line-height: 1.2; } .kinds small { display: block; font-family: var(--serif); font-weight: 400; font-size: .98rem; color: var(--muted); margin-top: .25rem; }
     .kinds button[aria-pressed="true"], .days button[aria-pressed="true"] { border-color: var(--accent); background: rgba(232, 185, 74, .13); } .days { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; } .days button { font-size: .88rem; padding: .5rem .8rem; } .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; } input[type=time], input[type=date] { font: inherit; font-family: var(--mono); font-size: 1rem; color: var(--ink); background: #141414; border: 1px solid var(--line); border-radius: .6rem; padding: .65rem .6rem; width: 100%; min-width: 0; margin-top: .4rem; }
-    .phone { width: min(100%, 21rem); height: 30rem; overflow: auto; margin-top: 1rem; border: 7px solid #1d1d1d; border-radius: 2.2rem; background: #141414; } #ed { margin-top: 1rem; } #fmsg { margin-top: .8rem; min-height: 1.4em; font-size: 1.05rem; color: #f0a79a; } #fmsg.ok { color: #6fcf8f; } .card .tpe button { margin-top: 0; }
+    .phone { width: min(100%, 21rem); height: 30rem; overflow: auto; margin-top: 1rem; border: 7px solid #1d1d1d; border-radius: 2.2rem; background: #141414; } #ed { margin-top: 1rem; } #fmsg { margin-top: .8rem; min-height: 1.4em; font-size: 1.05rem; color: #f0a79a; } #fmsg.ok { color: #6fcf8f; } #fmsg:empty { display: none; } .card .tpe button { margin-top: 0; }
     @media (max-width: 420px) { .kinds { grid-template-columns: 1fr; } input[type=time], input[type=date] { font-size: .9rem; } }
+    .ctl { margin-top: 1rem; border-color: rgba(183, 155, 255, .45); background: linear-gradient(180deg, rgba(183, 155, 255, .1), rgba(20, 20, 20, .7) 40%); } .ctl .kinds { grid-template-columns: repeat(4, minmax(0, 1fr)); } #fbody { max-width: 46rem; }
+    .kinds button[aria-pressed="true"], .days button[aria-pressed="true"] { border-color: #B79BFF; background: rgba(183, 155, 255, .16); }
+    .demo { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: center; justify-content: space-between; margin-top: 1.4rem; padding: 1rem 1.3rem; border: 1px solid rgba(183, 155, 255, .5); border-radius: 1rem; background: rgba(183, 155, 255, .12); } .demo p { max-width: 46rem; line-height: 1.35; } .demo a { font: 700 1rem var(--display); background: #B79BFF; color: #0b0b0b; text-decoration: none; padding: .75rem 1.4rem; border-radius: 999px; }
+    .st3 { position: relative; height: 19rem; margin-top: .6rem; } .st3 canvas { width: 100%; height: 100%; display: block; } .tag.no { color: #f0a79a; border-color: rgba(240, 167, 154, .45); } .list li .rep { display: block; margin-top: .35rem; color: var(--ink); }
+    @media (max-width: 900px) { .ctl .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    h1 { font-size: clamp(2rem, 4.5vw, 3rem); } .lead:empty, #msg:empty { display: none; } .snav { display: flex; gap: .4rem; margin-top: 1.4rem; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; } .snav a { font: 700 1.02rem var(--display); color: var(--muted); text-decoration: none; padding: .8rem 1rem; white-space: nowrap; border-bottom: 3px solid transparent; } .snav a:hover { color: var(--ink); } .snav a[aria-current] { color: var(--ink); border-color: #B79BFF; }
+    @media (max-width: 560px) { .snav { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 0; } .snav a { padding: .8rem .15rem; font-size: .9rem; } }
+    .vh { font: 800 clamp(1.7rem, 3.4vw, 2.4rem)/1 var(--display); letter-spacing: -.04em; margin-top: 2rem; } .vh + .lead { margin-top: .6rem; } .cols.even { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1.6rem; } @media (max-width: 900px) { .cols.even { grid-template-columns: minmax(0, 1fr); } }
+    .stats.two2 { margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); } .btn { display: inline-block; margin-top: 1rem; font: 700 1.05rem var(--display); background: var(--accent); color: #0b0b0b; border-radius: 999px; padding: .9rem 1.7rem; text-decoration: none; } #rf { max-width: 52rem; } #rf .kinds { margin-top: 1.4rem; } .list.wide { max-width: 46rem; } .sent { color: #6fcf8f; margin-top: .8rem; } .sent:empty { display: none; }
     .fine { color: var(--muted); font-size: .95rem; margin-top: 1.4rem; max-width: 52rem; }
     #msg.ok { color: #6fcf8f; }
     @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
+    .hb { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.2rem; } .hb .live { margin-top: 0; } .hb button { margin: 0; flex: none; padding: .65rem 1.2rem; font-size: 1rem; } .hb button[aria-expanded="true"] { border-color: var(--c); }
+    .tray { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.2rem 3rem; margin-top: 1rem; } .tray h2 { font-size: 1.1rem; } .tray p.sub { margin-top: .2rem; } .trayb { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; } .tray button { margin: 0; padding: .65rem 1.2rem; font-size: .98rem; } #czs { color: var(--muted); font-size: 1rem; margin-left: .3rem; } @media (max-width: 760px) { .tray { grid-template-columns: minmax(0, 1fr); } }
+    .sws { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .7rem; max-width: 24rem; } .tray .sws button { width: 2.5rem; height: 2.5rem; padding: 0; border-radius: 50%; background: var(--sw); border: 3px solid #141414; box-shadow: 0 0 0 1.5px var(--line); transition: transform .15s; } .tray .sws button:hover { transform: scale(1.12); } .tray .sws button[aria-pressed="true"] { box-shadow: 0 0 0 2.5px var(--ink); }
+    .adds { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem; } .tray .adds button { background: transparent; color: var(--ink); border: 1.5px dashed rgba(244, 241, 234, .35); cursor: grab; padding: .55rem 1rem; } .adds button:hover { border-color: var(--c); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .wd .btn { margin-top: .9rem; } .wd p { color: #d6d2c8; margin-top: .5rem; } .wd .st3 { height: 15rem; } .wd .list { margin-top: .7rem; }
+    .tcs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; } #tc-daily { grid-column: 1 / -1; --h: 11rem; } @media (max-width: 900px) { .tcs { grid-template-columns: minmax(0, 1fr); } }
+    .th { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; } .th .seg2 { display: flex; gap: .3rem; } .th .seg2 button { margin: 0; padding: .4rem .8rem; font-size: .88rem; background: transparent; color: var(--ink); border: 1px solid var(--line); } .th .seg2 button[aria-pressed="true"] { background: var(--c); color: #0b0b0b; border-color: var(--c); }
+    .stat em { color: #d6d2c8; } .stat em.down { color: #d6d2c8; }
   </style>
+  <link rel="stylesheet" href="board.css?v=20261223i">
 </head>
 <body>
   <header class="bar"><a class="wm" href="index.html"><svg class="tgmark" aria-hidden="true" viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="15" fill="#111" stroke="#E8B94A" stroke-width="2"/><path d="M18 30H46M32 30V52" stroke="#E8B94A" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M24.21 21.5 A9 9 0 0 1 39.79 21.5" stroke="#E8B94A" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M19.01 18.5 A15 15 0 0 1 44.99 18.5" stroke="#E8B94A" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.6"/><path d="M13.81 15.5 A21 21 0 0 1 50.19 15.5" stroke="#E8B94A" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.3"/></svg>Tapgild</a><a href="order.html">Order</a><a href="index.html">Back to site</a></header>
@@ -81,28 +99,31 @@
     <h1 id="h">My stand</h1>
     <p class="lead" id="lead"></p>
     <p id="msg" role="status"></p>
-    <div id="live" class="live" hidden><span class="dot" id="dot"></span><span id="livet"></span></div>
+    <div id="demo" class="demo" hidden><p><b>This is an example.</b> The shop and the numbers are made up, and nothing you send here goes anywhere. Try the controls.</p><a href="order.html?go=all">Get yours</a></div>
     <div id="nop" class="card" hidden style="margin-top:2rem;max-width:46rem">
       <h2>Your stand is working</h2>
       <p>Tapping it opens your link, as normal. This page is part of the <span class="plus">Plus+</span> plan: monthly tap counts, the busiest days and hours, timed links, and changes to your link made for you. It's &pound;5 a month with the first 30 days free, and you can stop whenever you like.</p>
+      <p>You also get your own tap page, with up to 8 buttons in your stand's colours. <a href="stand.html?demo=1">Look around an example</a>.</p>
       <p>To start, just reply to any email from us and say so.</p>
     </div>
+    <nav class="snav" id="snav" aria-label="Your stand" hidden></nav>
     <div id="pro" hidden>
-      <div class="stats" id="stats"></div>
-      <div class="cols">
-        <div>
-          <div class="card"><h3>Taps in the last 30 days</h3><p class="sub" id="dsub"></p><div class="chart" id="cd" role="img" aria-label="Taps per day for the last 30 days"></div><div class="axis"><span>30 days ago</span><span>Today</span></div></div>
-          <div class="card"><h3>When people tap</h3><p class="insight" id="ins"></p>
-            <p class="sub" style="margin-top:1rem">By day of the week</p><div class="chart sm" id="cw" role="img" aria-label="Taps by day of the week"></div><div class="axis" id="aw"></div>
-            <p class="sub" style="margin-top:1.2rem">By hour of the day (UK time)</p><div class="chart sm" id="ch" role="img" aria-label="Taps by hour of the day"></div><div class="axis"><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span><span>11pm</span></div>
-            <p class="sub" style="margin-top:1rem">Based on the last 90 days.</p></div>
+      <section data-v="home">
+        <div class="hb"><div id="live" class="live" hidden><span class="dot" id="dot"></span><span id="livet"></span></div><button type="button" class="ghost" id="cz" aria-expanded="false" aria-controls="tray">Customise</button></div>
+        <div id="tray" class="card tray" hidden>
+          <div><h2>Colour</h2><div class="sws" id="sws" role="group" aria-label="Chart colour"></div></div>
+          <div><h2>Add a card</h2><p class="sub" id="addn"></p><div class="adds" id="adds"></div></div>
+          <div class="trayb"><button type="button" class="ghost" id="czshow">Show me how</button><button type="button" class="ghost" id="czreset">Start again</button><span id="czs" role="status"></span></div>
         </div>
-        <div>
-          <div class="card"><h3>What your stand opens</h3><p class="sub">Right now, unless a timed link below applies:</p><ul class="list"><li id="cur"></li></ul><div class="phone" id="mypage" hidden></div>
-            <div id="schedw" hidden><p class="sub" style="margin-top:1.2rem">Timed links</p><ul class="list" id="sched"></ul></div></div>
-          <div class="card"><h3>Change something</h3><p class="sub">Pick what you want. We check it, make it live and email you.</p>
+        <div class="board" id="board"></div>
+        <p class="sr" id="say" aria-live="assertive"></p>
+        <div hidden id="park"><div class="st3" id="mstage"></div></div>
+      </section>
+      <section data-v="change" hidden>
+        <h2 class="vh">Make a change</h2><p class="lead">Pick one. We check it, then switch it on your stand.</p>
             <form id="rf" novalidate>
               <div class="kinds" id="kinds" role="group" aria-label="What do you want to change?"></div>
+              <div id="fbody" hidden>
               <div id="w-page" hidden><div id="ed"></div><p class="sub" style="margin-top:1.2rem">How it will look</p><div class="phone" id="pv"></div></div>
               <div id="w-link" hidden><label for="dest" id="dl2">New link</label><input id="dest" type="text" inputmode="url" maxlength="500" placeholder="yourshop.co.uk/menu" autocapitalize="none" spellcheck="false"></div>
               <div id="w-when" hidden>
@@ -114,28 +135,63 @@
               <label for="note" id="nl">Anything we should know? (optional)</label>
               <textarea id="note" maxlength="1000"></textarea>
               <button id="send" type="submit">Send it to us</button>
+              </div>
               <p id="fmsg" role="status"></p>
             </form>
-            <ul class="list" id="reqs" style="margin-top:1.2rem"></ul></div>
-        </div>
-      </div>
+      </section>
+      <section data-v="opens" hidden>
+        <h2 class="vh">What a tap opens</h2><p class="lead" id="openl"></p>
+        <div class="cols even"><div><div class="card"><h2>Right now</h2><ul class="list"><li id="cur"></li></ul></div><div class="card" id="schedw" hidden><h2>Timed links</h2><p class="sub">When one of these applies, a tap opens it instead.</p><ul class="list" id="sched"></ul></div></div>
+        <div class="phone" id="mypage" hidden></div></div>
+      </section>
+      <section data-v="taps" hidden>
+        <h2 class="vh">Your taps</h2><p class="lead" id="ins"></p>
+        <div class="stats" id="stats2"></div>
+        <div class="tcs"><div class="card" id="tc-daily"></div><div class="card" id="tc-days"></div><div class="card" id="tc-hours"></div></div>
       <p class="fine">We count each tap and note the day and time. We don't record who tapped, and we keep these counts for 24 months. Times are UK time.</p>
+      </section>
+      <section data-v="requests" hidden>
+        <h2 class="vh">Your requests</h2><p class="lead" id="rnone">Nothing yet. Ask for a change and the answer shows here.</p><p id="sent" class="sent" role="status"></p>
+        <ul class="list wide" id="reqs"></ul>
+      </section>
     </div>
   </main>
-  <script src="config.js?v=20261223f"></script>
-  <script src="tappage.js?v=20261223f"></script>
+  <script src="config.js?v=20261223i"></script>
+  <script src="sticker.js?v=20261223i"></script>
+  <script src="scene3d.js?v=20261223i"></script>
+  <script src="board.js?v=20261223i"></script>
+  <script src="tappage.js?v=20261223i"></script>
   <script>
   (function () {
     var S = window.SITE || {}, $ = function (id) { return document.getElementById(id); };
-    var q = new URLSearchParams(location.search), P = (q.get("p") || "").toLowerCase(), T = q.get("t") || "";
+    var q = new URLSearchParams(location.search), P = (q.get("p") || "").toLowerCase(), T = q.get("t") || "", DEMO = q.get("demo") === "1";
     var DN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], DL = ["Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays", "Sundays"];
     var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     function say(m, ok) { var e = $("msg"); e.textContent = m || ""; e.className = ok ? "ok" : ""; }
     function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
     function hourName(h) { return h === 0 ? "12am" : h < 12 ? h + "am" : h === 12 ? "12pm" : (h - 12) + "pm"; }
     function rpc(name, body) {
+      if (DEMO) return demo(name, body);
       return fetch(S.supabaseUrl + "/rest/v1/rpc/" + name, { method: "POST", headers: { "Content-Type": "application/json", apikey: S.supabaseAnonKey, Authorization: "Bearer " + S.supabaseAnonKey }, body: JSON.stringify(body) })
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); });
+    }
+    /* the example page: made-up numbers, nothing is sent anywhere */
+    var dv = null;
+    function demo(name, body) {
+      var ago = function (d) { return new Date(Date.now() - d * 864e5).toISOString(); }, now = new Date(), lm = new Date(now.getFullYear(), now.getMonth() - 1, 1), LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      if (!dv) {
+        var W = [3, 4, 4, 5, 8, 7, 1], daily = []; for (var i = 29; i >= 0; i--) { var d = new Date(Date.now() - i * 864e5); daily.push(Math.max(0, Math.round(W[(d.getDay() + 6) % 7] * (i < 7 ? 1.15 : .95)) + [0, 1, -1, 1, 0][i % 5])); }
+        var sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); };
+        dv = { ok: true, plan: true, shop: "Corner Barbers", active: true, destination: "https://cornerbarbers.example/book",
+          design: Object.assign({ headline: "Corner Barbers", font: "bold", border: "double", icon: "phone", preset: "Black and yellow" }, StickerArt.presets["Black and yellow"]),
+          page: { items: [{ k: "booking", l: "Book now", u: "https://cornerbarbers.example/book" }, { k: "reviews", l: "Leave a review", u: "https://cornerbarbers.example/reviews" }, { k: "instagram", l: "Instagram", u: "https://instagram.com/cornerbarbers" }, { k: "wifi", l: "Guest Wi-Fi", n: "Corner Guest", p: "freshfade" }], look: Object.assign({ font: "bold" }, TapPage.lookOf(StickerArt.clean(StickerArt.presets["Black and yellow"]))) },
+          stats: { month: sum(daily.slice(-Math.min(30, now.getDate()))), month_name: LONG[now.getMonth()], week: sum(daily.slice(-7)), prev_week: sum(daily.slice(-14, -7)), last_month: 117, last_month_name: LONG[lm.getMonth()], prev_month: 96, total: 412, daily: daily, weekdays: [38, 47, 51, 60, 98, 84, 12], hours: [0, 0, 0, 0, 0, 0, 0, 0, 4, 18, 27, 31, 44, 38, 29, 33, 46, 61, 40, 19, 0, 0, 0, 0] },
+          schedules: [{ label: "Student offer", destination: "https://cornerbarbers.example/students", days: [2], from_time: "14:00", to_time: "17:00", active: true }],
+          requests: [{ kind: "schedule", new_destination: "https://cornerbarbers.example/students", status: "done", created_at: ago(3) }, { kind: "change", new_destination: "http://old-site.example", status: "declined", reply: "That page doesn't load. Send us a working link and we'll switch it.", created_at: ago(9) }, { kind: "page", status: "done", created_at: ago(20) }] };
+      }
+      if (name === "stand_prefs") return Promise.resolve({ ok: true, j: "ok" });
+      if (name === "stand_request") dv.requests.unshift({ kind: body.p_kind, new_destination: body.p_destination, status: "open", created_at: new Date().toISOString() });
+      return Promise.resolve({ ok: true, j: name === "stand_request" ? "ok" : dv });
     }
     function fmtDate(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? (+m[3]) + " " + MONTHS[+m[2] - 1] : ""; }
     function when(s) {
@@ -148,31 +204,20 @@
       if (s.starts_on && s.ends_on) parts.push(fmtDate(s.starts_on) + " to " + fmtDate(s.ends_on)); else if (s.starts_on) parts.push("from " + fmtDate(s.starts_on)); else if (s.ends_on) parts.push("until " + fmtDate(s.ends_on));
       return parts.length ? parts.join(", ") : "all the time";
     }
-    function bars(box, vals, hiIdx, tip) {
-      while (box.firstChild) box.removeChild(box.firstChild);
-      var mx = Math.max(1, Math.max.apply(null, vals));
-      vals.forEach(function (v, i) { var b = document.createElement("i"); b.style.height = Math.max(2, Math.round((v / mx) * 100)) + "%"; if (!v) b.className = "zero"; else if (i === hiIdx) b.className = "hi"; b.title = tip(i, v); box.appendChild(b); });
-    }
     function stat(n, label, extra, down) { var s = el("div", null, "stat"); s.appendChild(el("b", String(n))); s.appendChild(el("span", label)); if (extra) s.appendChild(el("em", extra, down ? "down" : "")); return s; }
     function pct(a, b) { if (!b) return ""; var p = Math.round(Math.abs(a - b) / b * 100); return (a >= b ? "\u25B2 " : "\u25BC ") + p + "% on the " + "week before"; }
     function render(v) {
       var st = v.stats || {}, shop = v.shop || "Your stand", pg = TapPage.clean(v.page); view = v;
-      $("h").textContent = shop; $("lead").textContent = "Your tap stand, at a glance.";
+      $("h").textContent = shop; $("lead").textContent = ""; $("snav").hidden = false;
       $("live").hidden = false; $("dot").className = "dot" + (v.active ? "" : " off"); $("livet").textContent = (v.active ? "Live. " : "Switched off. ") + (pg.items.length ? "Tapping opens your page: " + TapPage.names(pg) : "Tapping opens " + (v.destination || ""));
-      var sb = $("stats"); while (sb.firstChild) sb.removeChild(sb.firstChild);
+      var sb = $("stats2"), sb2 = sb; sb.textContent = "";
       var pm = Number(st.prev_month) || 0, lm = Number(st.last_month) || 0;
       sb.appendChild(stat(st.month || 0, "Taps in " + (st.month_name || "this month")));
       var w = Number(st.week) || 0, pw = Number(st.prev_week) || 0; sb.appendChild(stat(w, "Taps in the last 7 days", pw ? pct(w, pw) : "", pw && w < pw));
-      sb.appendChild(stat(lm, "Taps in " + (st.last_month_name || "last month"), pm ? (lm >= pm ? "\u25B2 " : "\u25BC ") + Math.round(Math.abs(lm - pm) / pm * 100) + "% on the month before" : "", pm && lm < pm));
-      sb.appendChild(stat(st.total || 0, "Taps in total"));
-      var daily = st.daily || [], mxd = Math.max.apply(null, daily.concat([0]));
-      bars($("cd"), daily, daily.indexOf(mxd), function (i, n) { var d = new Date(Date.now() - (29 - i) * 864e5); return d.getDate() + " " + MONTHS[d.getMonth()] + ": " + n + " tap" + (n === 1 ? "" : "s"); });
-      $("dsub").textContent = daily.reduce(function (a, b) { return a + b; }, 0) + " taps. One bar per day.";
-      var wd = st.weekdays || [], hr = st.hours || [], tot = wd.reduce(function (a, b) { return a + b; }, 0), bd = wd.indexOf(Math.max.apply(null, wd)), bh = hr.indexOf(Math.max.apply(null, hr));
-      bars($("cw"), wd, tot >= 10 ? bd : -1, function (i, n) { return DL[i] + ": " + n; });
-      var aw = $("aw"); while (aw.firstChild) aw.removeChild(aw.firstChild); DN.forEach(function (d) { aw.appendChild(el("span", d)); });
-      bars($("ch"), hr, tot >= 10 ? bh : -1, function (i, n) { return hourName(i) + ": " + n; });
-      $("ins").textContent = tot >= 10 ? "Your busiest day is " + DL[bd] + ", and your busiest hour is around " + hourName(bh) + "." : "Not enough taps yet to spot a pattern. It shows up after about 10 taps.";
+      sb2.appendChild(stat(lm, "Taps in " + (st.last_month_name || "last month"), pm ? (lm >= pm ? "\u25B2 " : "\u25BC ") + Math.round(Math.abs(lm - pm) / pm * 100) + "% on the month before" : "", pm && lm < pm));
+      sb2.appendChild(stat(st.total || 0, "Taps in total"));
+      busy = busiest(st); $("ins").textContent = busy ? "You're busiest on " + DL[busy.d] + ", and around " + hourName(busy.h) + "." : "Not enough taps yet to spot a pattern. It shows up after about 10 taps.";
+      $("openl").textContent = pg.items.length ? "Your own page, the way customers see it." : "Your stand opens one link.";
       $("cur").textContent = pg.items.length ? "Your page: " + TapPage.names(pg) : v.destination || "";
       $("mypage").hidden = !pg.items.length; if (pg.items.length) { $("mypage").textContent = ""; $("mypage").appendChild(TapPage.render(pg, { shop: v.shop, preview: true })); }
       if (!PE.touched) { var g = TapPage.guess(v.destination); PE.set(pg.items.length ? pg : { items: g ? [g] : [] }); prev(); }
@@ -182,10 +227,104 @@
       var rl = $("reqs"); while (rl.firstChild) rl.removeChild(rl.firstChild);
       (v.requests || []).forEach(function (r) {
         var t = r.kind === "change" ? "Change link" : r.kind === "schedule" ? "Timed link" : r.kind === "page" ? "New buttons" : "Request", li = el("li", t);
-        li.appendChild(el("span", r.status === "done" ? "Done" : "Waiting", "tag " + (r.status === "done" ? "done" : "open")));
+        li.appendChild(el("span", r.status === "done" ? (r.kind === "other" ? "Done" : "Approved") : r.status === "declined" ? "Turned down" : "Waiting", "tag " + (r.status === "done" ? "done" : r.status === "declined" ? "no" : "open")));
         var d = new Date(r.created_at); li.appendChild(el("small", (r.new_destination ? r.new_destination + " \u00B7 " : "") + d.getDate() + " " + MONTHS[d.getMonth()]));
-        rl.appendChild(li);
+        if (r.reply) li.appendChild(el("span", r.reply, "rep")); rl.appendChild(li);
       });
+      $("rnone").hidden = !!(v.requests || []).length; design = v.design; if (!editing) loadPrefs(v.prefs); theme(); drawTaps(); drawBoard(); go(cur, true);
+    }
+    /* each part has its own page and address, and the back button works */
+    var VIEWS = [["home", "Overview"], ["change", "Change"], ["opens", "Opens"], ["taps", "Taps"], ["requests", "Requests"]], cur = q.get("view") || "home", design = null; if (!VIEWS.some(function (x) { return x[0] === cur; })) cur = "home";
+    function addr(k) { var u = new URLSearchParams(location.search); if (k === "home") u.delete("view"); else u.set("view", k); return location.pathname + "?" + u.toString(); }
+    function go(k, stay) {
+      if (!VIEWS.some(function (x) { return x[0] === k; })) k = "home";
+      if (!stay && k !== cur) history.pushState(null, "", addr(k)); cur = k;
+      Array.prototype.forEach.call(document.querySelectorAll("[data-v]"), function (s) { s.hidden = s.dataset.v !== k; });
+      Array.prototype.forEach.call($("snav").children, function (a) { if (a.dataset.go === k) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+      if (k !== "requests") $("sent").textContent = ""; if (k !== "home" && editing) edit(false); if (k === "home" && !$("park").contains($("mstage"))) figure(design); if (!stay) scrollTo(0, 0);
+    }
+    VIEWS.forEach(function (x) { var a = el("a", x[1]); a.dataset.go = x[0]; $("snav").appendChild(a); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (a) { a.href = addr(a.dataset.go); a.addEventListener("click", function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(a.dataset.go); }); });
+    addEventListener("popstate", function () { go(new URLSearchParams(location.search).get("view") || "home", true); });
+    /* ---- the Overview is the shop's own: colours, chart styles, and cards in any order ---- */
+    var B = window.Board, busy = null, editing = false, tour = null, saveT = 0, KEY = "tg-look-" + (DEMO ? "demo" : P), DEF = { c: "gold", w: ["month", "week", "busy", "total", "daily", "stand", "days", "change"], t: { daily: "bars", days: "bars", hours: "bars" } }, prefs = JSON.parse(JSON.stringify(DEF));
+    var CARDS = { month: ["This month", 1], week: ["Last 7 days", 1], lastm: ["Last month", 1], total: ["All taps", 1], busy: ["Busiest time", 1], daily: ["Last 30 days", 2], days: ["Days of the week", 2], hours: ["Time of day", 2], stand: ["My stand in 3D", 2], opens: ["What a tap opens", 2], last: ["My last request", 2], change: ["Make a change", 2] };
+    var TYPES = { daily: ["bars", "line"], days: ["bars", "pie"], hours: ["bars", "line", "pie"] }, TN = { bars: "Bars", line: "Line", pie: "Pie" };
+    function cleanPrefs(p) {
+      var o = JSON.parse(JSON.stringify(DEF)); if (!p || typeof p !== "object") return o; if (p.c === "stand" || Object.prototype.hasOwnProperty.call(B.colours, p.c)) o.c = p.c;
+      if (Array.isArray(p.w)) { var w = p.w.filter(function (k, i, a) { return typeof k === "string" && Object.prototype.hasOwnProperty.call(CARDS, k) && a.indexOf(k) === i; }); if (w.length) o.w = w; }
+      Object.keys(TYPES).forEach(function (k) { if (p.t && TYPES[k].indexOf(p.t[k]) > -1) o.t[k] = p.t[k]; }); return o;
+    }
+    function loadPrefs(p) { if (!p) try { p = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} prefs = cleanPrefs(p); }
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (e) {} clearTimeout(saveT); $("czs").textContent = "Saving\u2026";
+      saveT = setTimeout(function () { rpc("stand_prefs", { p_path: P, p_token: T, p_prefs: prefs }).then(function (r) { return r.ok && r.j === "ok"; }, function () { return false; }).then(function (ok) { $("czs").textContent = ok ? "Saved" : "Saved on this device only for now"; }); }, 1200);
+    }
+    function theme() { B.paint(document.documentElement, prefs.c === "stand" && design ? B.readable(design.accent) : (B.colours[prefs.c] || B.colours.gold)[1]); }
+    function busiest(st) { var wd = st.weekdays || [], hr = st.hours || [], tot = wd.reduce(function (a, b) { return a + b; }, 0); return tot >= 10 ? { d: wd.indexOf(Math.max.apply(null, wd)), h: hr.indexOf(Math.max.apply(null, hr)) } : null; }
+    function graph(k, box, quiet) {
+      var st = (view && view.stats) || {}, t = prefs.t[k], o = { type: t, quiet: quiet };
+      if (k === "daily") { o.vals = st.daily || []; o.names = o.vals.map(function (x, i) { var d = new Date(Date.now() - (o.vals.length - 1 - i) * 864e5); return d.getDate() + " " + MONTHS[d.getMonth()]; }); o.axis = ["30 days ago", "Today"]; o.hi = o.vals.indexOf(Math.max.apply(null, o.vals.concat([1]))); o.what = "Taps per day for the last 30 days"; }
+      else if (k === "days") { o.vals = st.weekdays || []; o.names = DL; o.short = o.axis = DN; o.each = true; o.hi = busy ? busy.d : -1; o.what = "Taps by day of the week"; }
+      else { var h = st.hours || []; o.what = "Taps by time of day";
+        if (t === "pie") { var P4 = [["Morning, 5am to 12pm", "Morn", 5, 12], ["Afternoon, 12pm to 5pm", "Aft", 12, 17], ["Evening, 5pm to 9pm", "Eve", 17, 21], ["Night, 9pm to 5am", "Night", 21, 29]]; o.vals = P4.map(function (p) { var n = 0; for (var i = p[2]; i < p[3]; i++) n += h[i % 24] || 0; return n; }); o.names = P4.map(function (p) { return p[0]; }); o.short = P4.map(function (p) { return p[1]; }); o.hi = busy ? o.vals.indexOf(Math.max.apply(null, o.vals)) : -1; }
+        else { o.vals = h; o.names = h.map(function (x, i) { return hourName(i) + " to " + hourName((i + 1) % 24); }); o.axis = ["12am", "6am", "12pm", "6pm", "11pm"]; o.hi = busy ? busy.h : -1; } }
+      B.chart(box, o);
+    }
+    function seg(k) { var s = el("div", null, "seg2"); s.setAttribute("role", "group"); s.setAttribute("aria-label", "Chart style"); TYPES[k].forEach(function (t) { var b = el("button", TN[t]); b.type = "button"; b.dataset.t = t; b.setAttribute("aria-pressed", prefs.t[k] === t); b.addEventListener("click", function () { setType(k, t); }); s.appendChild(b); }); return s; }
+    function setType(k, t) {
+      prefs.t[k] = t; save(); Array.prototype.forEach.call(document.querySelectorAll('[data-g="' + k + '"]'), function (c) { graph(k, c.querySelector(".cht")); Array.prototype.forEach.call(c.querySelectorAll(".seg2 button"), function (b) { b.setAttribute("aria-pressed", b.dataset.t === t); }); });
+    }
+    function drawTaps() {
+      [["daily", "Taps in the last 30 days"], ["days", "By day of the week"], ["hours", "By time of day"]].forEach(function (x) { var c = $("tc-" + x[0]), h = el("div", null, "th"), g = el("div", null, "cht"); c.textContent = ""; c.dataset.g = x[0]; h.appendChild(el("h2", x[1])); h.appendChild(seg(x[0])); c.appendChild(h); c.appendChild(el("p", x[0] === "daily" ? (view.stats.daily || []).reduce(function (a, b) { return a + b; }, 0) + " taps" : "Last 90 days, UK time", "sub")); g.style.marginTop = "1rem"; c.appendChild(g); graph(x[0], g, true); });
+    }
+    function card(k) {
+      var c = el("div", null, "wd" + (CARDS[k][1] === 1 ? " s1" : "")), st = view.stats || {}, bar = el("div", null, "wd-t"), g = el("button", null, "grip"), x = el("button", "Remove"); c.dataset.k = k;
+      function num(n, t, cmp, was, than) { c.appendChild(el("div", String(n), "n")); c.appendChild(el("p", t)); if (was) c.appendChild(el("em", (n >= was ? "\u25B2 " : "\u25BC ") + Math.round(Math.abs(n - was) / was * 100) + "% on the " + than + " before")); }
+      g.type = x.type = "button"; g.setAttribute("aria-label", "Move " + CARDS[k][0] + ". Use the arrow keys, or drag."); g.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="3" r="1.6"/><circle cx="11" cy="3" r="1.6"/><circle cx="5" cy="8" r="1.6"/><circle cx="11" cy="8" r="1.6"/><circle cx="5" cy="13" r="1.6"/><circle cx="11" cy="13" r="1.6"/></svg>'; x.setAttribute("aria-label", "Remove " + CARDS[k][0]);
+      g.addEventListener("keydown", function (e) { var by = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key]; if (!by) return; e.preventDefault(); stopTour(); var at = sorter.nudge(c, by); g.focus(); $("say").textContent = CARDS[k][0] + ", position " + (at + 1) + " of " + prefs.w.length; });
+      x.addEventListener("click", function () { if (prefs.w.length < 2) { $("czs").textContent = "Keep at least one card"; return; } var all = sorter.cards(), i = all.indexOf(c); B.slide(all, function () { if (k === "stand") $("park").appendChild($("mstage")); c.remove(); }, c); prefs.w = prefs.w.filter(function (y) { return y !== k; }); save(); adds(); var nx = sorter.cards()[Math.min(i, prefs.w.length - 1)]; if (nx) nx.querySelector(".grip").focus({ preventScroll: true }); });
+      bar.appendChild(g); if (TYPES[k]) { c.dataset.g = k; bar.appendChild(seg(k)); } bar.appendChild(el("span", null, "sp")); bar.appendChild(x); c.appendChild(bar);
+      if (k === "month") num(st.month || 0, "Taps in " + (st.month_name || "this month"));
+      if (k === "week") num(Number(st.week) || 0, "Taps in the last 7 days", 1, Number(st.prev_week) || 0, "week");
+      if (k === "lastm") num(Number(st.last_month) || 0, "Taps in " + (st.last_month_name || "last month"), 1, Number(st.prev_month) || 0, "month");
+      if (k === "total") num(st.total || 0, "Taps in total");
+      if (k === "busy") { c.appendChild(el("div", busy ? DN[busy.d] + " " + hourName(busy.h) : "Soon", "n")); c.appendChild(el("p", busy ? "Busiest day and hour" : "Shows after about 10 taps")); }
+      if (TYPES[k]) { c.appendChild(el("h2", k === "daily" ? "Taps in the last 30 days" : k === "days" ? "By day of the week" : "By time of day")); var ch = el("div", null, "cht"); c.appendChild(ch); graph(k, ch, true); }
+      if (k === "stand") { c.appendChild(el("h2", "Your stand")); c.appendChild($("mstage")); }
+      if (k === "opens") { c.appendChild(el("h2", "A tap opens")); c.appendChild(el("p", $("cur").textContent)); }
+      if (k === "last") { c.appendChild(el("h2", "Your last request")); var f = $("reqs").firstChild; if (f) { var u = el("ul", null, "list"); u.appendChild(f.cloneNode(true)); c.appendChild(u); } else c.appendChild(el("p", "Nothing yet. Ask for a change and the answer shows here.")); }
+      if (k === "change") { c.appendChild(el("h2", "Need something changed?")); c.appendChild(el("p", "New link, new buttons, or a link for certain times. We check it, then switch it.")); var a = el("a", "Make a change", "btn"); a.href = addr("change"); a.addEventListener("click", function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go("change"); }); c.appendChild(a); }
+      return c;
+    }
+    function drawBoard() { if (sorter.held) sorter.drop(true); $("park").appendChild($("mstage")); var b = $("board"); b.textContent = ""; prefs.w.forEach(function (k) { b.appendChild(card(k)); }); adds(); swatches(); if (cur === "home" && prefs.w.indexOf("stand") > -1) figure(design); }
+    function add(k, quiet) { prefs.w.push(k); var c = card(k); $("board").appendChild(c); if (k === "stand") figure(design); adds(); if (!quiet) { save(); if (!B.still.matches) c.animate([{ transform: "scale(.7)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 320, easing: "cubic-bezier(.2,.9,.25,1)" }); c.scrollIntoView({ block: "nearest", behavior: B.still.matches ? "auto" : "smooth" }); $("say").textContent = CARDS[k][0] + " added"; } return c; }
+    function adds() {
+      var box = $("adds"), left = Object.keys(CARDS).filter(function (k) { return prefs.w.indexOf(k) < 0; }); box.textContent = ""; $("addn").textContent = left.length ? "Press one, or drag it to where you want it." : "Every card is on your page. Remove one to put it back here.";
+      left.forEach(function (k) { var b = el("button", CARDS[k][0]); b.type = "button"; b.style.touchAction = "none"; b.addEventListener("click", function () { add(k); }); b.addEventListener("pointerdown", function (e) { stopTour(); sorter.hold(e, null, function () { return add(k, true); }); }); box.appendChild(b); });
+    }
+    function swatches() {
+      var box = $("sws"); box.textContent = ""; var list = Object.keys(B.colours).map(function (k) { return [k, B.colours[k][0], B.colours[k][1]]; }); if (design) list.unshift(["stand", "Same as my stand", B.readable(design.accent)]);
+      list.forEach(function (x) { var b = el("button"); b.type = "button"; b.title = x[1]; b.setAttribute("aria-label", x[1]); b.setAttribute("aria-pressed", prefs.c === x[0]); b.style.setProperty("--sw", x[2]); b.addEventListener("click", function () { prefs.c = x[0]; theme(); save(); Array.prototype.forEach.call(box.children, function (y) { y.setAttribute("aria-pressed", y === b); }); }); box.appendChild(b); });
+    }
+    var sorter = B.sortable($("board"), { onchange: function () { prefs.w = sorter.cards().map(function (c) { return c.dataset.k; }); save(); } });
+    function edit(on) { stopTour(); editing = on; $("board").classList.toggle("editing", on); $("tray").hidden = !on; $("cz").setAttribute("aria-expanded", on); $("cz").textContent = on ? "Done" : "Customise"; $("czs").textContent = ""; if (on) { var seen = false; try { seen = localStorage.getItem("tg-tour"); localStorage.setItem("tg-tour", "1"); } catch (e) {} if (!seen && !B.still.matches) showMe(); } }
+    function stopTour() { if (!tour) return; var t = tour; tour = null; t.end(); if (sorter.held) sorter.drop(true); }
+    /* a cursor picks a card up, moves it, and puts it back, so nobody has to read instructions */
+    function showMe() {
+      stopTour(); var b = $("board"), cs = sorter.cards(); if (cs.length < 2) return; var c = cs[0], d = cs[Math.min(3, cs.length - 1)], g = tour = B.ghost(b), gx = c.offsetLeft + 26, gy = c.offsetTop + 26, tx = d.offsetLeft + d.offsetWidth * .5, ty = d.offsetTop + 40;
+      function mv(x, y) { var r = b.getBoundingClientRect(); if (sorter.held) sorter.drag(r.left + x, r.top + y); }
+      g.at(b.offsetWidth * .6, Math.min(260, b.offsetHeight)); b.scrollIntoView({ block: "nearest" });
+      g.wait(350).then(function () { return g.go(gx, gy, 900); }).then(function () { return g.click(); }).then(function () { var r = b.getBoundingClientRect(); g.press(); sorter.pick(c, r.left + gx, r.top + gy); return g.go(tx, ty, 1300, mv); }).then(function () { return g.wait(700); }).then(function () { return g.go(gx, gy, 1000, mv); }).then(function () { g.press(false); sorter.drop(true); return g.wait(500); }).then(function () { if (tour === g) stopTour(); }, function () {});
+    }
+    ["pointerdown", "keydown", "wheel"].forEach(function (n) { addEventListener(n, function (e) { if (tour && !(e.target.id === "czshow")) stopTour(); }, { capture: true, passive: true }); });
+    $("cz").addEventListener("click", function () { edit(!editing); }); $("czshow").addEventListener("click", showMe);
+    $("czreset").addEventListener("click", function () { stopTour(); prefs = cleanPrefs(null); theme(); drawTaps(); drawBoard(); save(); });
+    var fig = null;
+    function figure(d) {
+      if (!d || fig || !window.StickerArt) return; var A = window.StickerArt, c = A.clean(d), st = $("mstage"), cv = document.createElement("canvas"); st.appendChild(cv);
+      fig = window.Scene3D && Scene3D.create(cv, { small: true, design: c }); if (!fig) { cv.remove(); fig = true; var f = A.render(c); f.style.height = "100%"; f.style.display = "block"; f.style.margin = "0 auto"; st.appendChild(f); return; }
+      fig.design(c).set({ yaw: -.45, pitch: .16, dist: 235 * Math.max(1, .8 / (st.clientWidth / st.clientHeight)) }).dragSpin(st);
     }
     function load(keep) {
       return rpc("stand_view", { p_path: P, p_token: T }).then(function (r) {
@@ -198,20 +337,21 @@
       });
     }
     /* ---- the change form ---- */
-    var KINDS = [["page", "My buttons", "Add, change or reorder"], ["change", "Just one link", "A tap opens one thing"], ["schedule", "A timed link", "Like a lunch menu"], ["other", "Something else", "Tell us in your words"]], kind = "page", days = {}, view = null;
+    var KINDS = [["page", "My buttons", "Add, change or reorder"], ["change", "Just one link", "A tap opens one thing"], ["schedule", "A timed link", "Like a lunch menu"], ["other", "Something else", "Tell us in your words"]], kind = "", days = {}, view = null;
     var PE = TapPage.editor($("ed"), { onchange: prev });
     function prev() { var g = PE.get(), b = $("pv"), old = view && TapPage.clean(view.page).look; b.textContent = ""; b.appendChild(TapPage.render({ items: g.items.filter(function (i) { return i.u || i.k === "wifi"; }), look: old }, { shop: (view && view.shop) || "Your shop", preview: true })); }
     function press(b, on) { b.setAttribute("aria-pressed", on ? "true" : "false"); }
     function fsay(m, ok) { $("fmsg").textContent = m || ""; $("fmsg").className = ok ? "ok" : ""; }
-    KINDS.forEach(function (k) { var b = el("button", k[1]); b.type = "button"; b.appendChild(el("small", k[2])); b.addEventListener("click", function () { kind = k[0]; fsay(""); sync(); }); b.dataset.k = k[0]; $("kinds").appendChild(b); });
+    KINDS.forEach(function (k) { var b = el("button", k[1]); b.type = "button"; b.appendChild(el("small", k[2])); b.addEventListener("click", function () { kind = kind === k[0] ? "" : k[0]; fsay(""); sync(); }); b.dataset.k = k[0]; $("kinds").appendChild(b); });
     DN.forEach(function (n, i) { var b = el("button", n); b.type = "button"; press(b, false); b.addEventListener("click", function () { days[i + 1] = !days[i + 1]; press(b, days[i + 1]); }); $("sdays").appendChild(b); });
     function sync() {
       Array.prototype.forEach.call($("kinds").children, function (b) { press(b, b.dataset.k === kind); });
-      $("w-page").hidden = kind !== "page"; $("w-link").hidden = kind !== "change" && kind !== "schedule"; $("w-when").hidden = kind !== "schedule";
+      $("fbody").hidden = !kind; $("w-page").hidden = kind !== "page"; $("w-link").hidden = kind !== "change" && kind !== "schedule"; $("w-when").hidden = kind !== "schedule";
       $("dl2").textContent = kind === "schedule" ? "What should a tap open then?" : "New link"; $("nl").textContent = kind === "other" ? "What do you need?" : "Anything we should know? (optional)";
     }
     function fixLink(v) { v = v.trim(); return TapPage.kinds.website[3](v); }
-    if (!P || T.length < 20 || !S.supabaseUrl || !S.supabaseAnonKey) { say("This link isn't complete. Please use the link in the email we sent you."); return; }
+    if (DEMO) { $("demo").hidden = false; document.title = "Example private page"; }
+    if (!DEMO && (!P || T.length < 20 || !S.supabaseUrl || !S.supabaseAnonKey)) { say("This link isn't complete. Please use the link in the email we sent you."); return; }
     sync();
     $("rf").addEventListener("submit", function (e) {
       e.preventDefault(); var k = kind, d = null, det = null, n = $("note").value.trim(), b = $("send"); fsay("");
@@ -230,8 +370,8 @@
         b.disabled = false; b.textContent = "Send it to us";
         if (!r.ok) return fsay(/too many/i.test(JSON.stringify(r.j)) ? "Too many tries. Please wait ten minutes and try again." : "Something went wrong. Please try again in a minute.");
         if (r.j === "ok") {
-          try { fetch(S.supabaseUrl + "/functions/v1/mail", { method: "POST", headers: { "Content-Type": "application/json", apikey: S.supabaseAnonKey, Authorization: "Bearer " + S.supabaseAnonKey }, body: JSON.stringify({ action: "stand_notify", path: P, token: T }) }).catch(function () {}); } catch (x) {}
-          $("rf").reset(); days = {}; Array.prototype.forEach.call($("sdays").children, function (x) { press(x, false); }); sync(); fsay("Thanks. We've got your request and we'll check it and make it live.", true); return load(true);
+          if (!DEMO) try { fetch(S.supabaseUrl + "/functions/v1/mail", { method: "POST", headers: { "Content-Type": "application/json", apikey: S.supabaseAnonKey, Authorization: "Bearer " + S.supabaseAnonKey }, body: JSON.stringify({ action: "stand_notify", path: P, token: T }) }).catch(function () {}); } catch (x) {}
+          $("rf").reset(); days = {}; Array.prototype.forEach.call($("sdays").children, function (x) { press(x, false); }); kind = ""; sync(); go("requests"); $("sent").textContent = DEMO ? "Added. In the real one, this goes to us to check." : "Sent. We'll check it, and the answer shows here."; return load(true);
         }
         fsay(r.j === "full" ? "You already have five requests waiting. We'll get through them, then you can send more." : r.j === "badlink" ? "Please check the link. It should start with https://" : r.j === "plan" ? "Your plan isn't active right now. Reply to our email and we'll sort it." : "This link isn't valid. Please use the link in the latest email we sent you.");
       }).catch(function () { b.disabled = false; b.textContent = "Send it to us"; fsay("Couldn't connect. Please check your internet and try again."); });
