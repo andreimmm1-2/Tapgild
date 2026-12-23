@@ -144,6 +144,9 @@
     .dwrap { display:grid; gap:1rem; }
     .nxt { display:flex; gap:1rem; align-items:center; justify-content:space-between; flex-wrap:wrap; border-color:var(--gold); background:rgba(232,185,74,.07); }
     .nxtx { display:grid; gap:.15rem; max-width:30rem; } .nxtx small { color:var(--gold); font-family:var(--mono); } .nxtx b { font-family:var(--display); font-size:1.2rem; letter-spacing:-.02em; } .nxtx span { color:var(--muted); font-size:.92rem; }
+    .nxtb { display:flex; gap:.5rem; } .gbar { flex-basis:100%; display:flex; gap:.35rem; list-style:none; padding:0; margin:.2rem 0 0; } .gbar li { flex:1; height:.4rem; border-radius:9px; background:var(--line); } .gbar li.on { background:var(--gold); }
+    .guided [data-all], .guided .dpanel .card { display:none; } .guided[data-g="ship"] [data-gc="ship"], .guided[data-g="cust"] [data-gc="cust"], .guided[data-g="art"] [data-gc="art"], .guided[data-g="print"] [data-gc="print"], .guided[data-g="proof"] [data-gc="proof"], .guided[data-g="mail"] [data-gc="mail"] { display:block; }
+    .guided[data-g="ship"] #dmklink, .guided[data-g="ship"] #dtsave, .guided[data-g="ship"] #dtnote { display:none; }
     .dtabs { display:flex; gap:.4rem; flex-wrap:wrap; padding-bottom:.2rem; }
     .dtabs button { border-radius:999px; font-size:.9rem; padding:.45rem 1rem; }
     .dtabs button[aria-selected="true"] { color:var(--gold); border-color:var(--gold); background:rgba(232,185,74,.1); font-weight:600; }
@@ -358,20 +361,20 @@
           <button id="dprev" class="small" aria-label="Previous order">‹ Newer</button><button id="dnext" class="small" aria-label="Next order">Older ›</button>
         </div>
         <div class="dwrap">
-          <div class="card nxt" id="dnxt"><div class="nxtx"><small>Next step</small><b id="nxtT"></b><span id="nxtD"></span></div><button class="primary" id="nxtGo" type="button"></button></div>
-          <div class="card"><h3>Status</h3>
+          <div class="card nxt" id="dnxt"><div class="nxtx"><small id="nxtS"></small><b id="nxtT"></b><span id="nxtD"></span></div><div class="nxtb"><button id="nxtBack" type="button">Back</button><button class="primary" id="nxtGo" type="button"></button></div><ol class="gbar" id="gbar" aria-hidden="true"></ol></div>
+          <div class="card" data-all><h3>Status</h3>
             <div class="stepper" id="stepper" role="group" aria-label="Order status"></div>
-            <p class="msg" id="dmsg" role="status"></p>
           </div>
-          <nav class="dtabs" id="dtabs" aria-label="Order sections">
+          <p class="msg" id="dmsg" role="status" style="margin:0"></p>
+          <nav class="dtabs" id="dtabs" data-all aria-label="Order sections">
             <button type="button" data-dt="ov">Overview</button><button type="button" data-dt="cust">Customer</button><button type="button" data-dt="art">Design and print</button><button type="button" data-dt="msg">Emails</button><button type="button" data-dt="hist">History</button>
           </nav>
           <div class="dpanel" data-p="ov">
             <div class="card"><h3>Order</h3><dl class="kv" id="dorder"></dl></div>
-            <div class="card"><h3>Shipping and tap link</h3>
+            <div class="card" data-gc="ship"><h3>Shipping and tap link</h3>
               <label for="dtrack">Tracking number (shown to the customer)</label>
               <input id="dtrack" maxlength="60" placeholder="e.g. AB123456789GB" autocapitalize="characters" spellcheck="false">
-              <p><button class="small primary" id="dtsave" type="button">Save tracking</button> <button class="small" id="dmklink" type="button">Create the tap link from this order</button></p>
+              <p><button class="small primary" id="dtsave" type="button">Save tracking</button> <button class="small" id="dmklink" type="button">Set up their tap link</button></p>
               <p class="note" id="dtnote" style="margin:0">Add this before you mark it shipped, then use the "It's on its way" email so the number is included.</p>
             </div>
             <div class="card"><h3>Private note</h3>
@@ -381,14 +384,14 @@
             </div>
           </div>
           <div class="dpanel" data-p="cust" hidden>
-            <div class="card"><h3>Contact</h3><dl class="kv" id="dcust"></dl></div>
-            <div class="card"><h3>Delivery and details</h3><dl class="kv" id="dcust2"></dl>
+            <div class="card" data-gc="cust"><h3>Contact</h3><dl class="kv" id="dcust"></dl></div>
+            <div class="card" data-gc="cust"><h3>Delivery and details</h3><dl class="kv" id="dcust2"></dl>
               <p style="margin-top:0.8rem"><button class="small" id="dcopyaddr">Copy delivery address</button> <button class="small" id="dcopyall">Copy all details</button></p>
             </div>
           </div>
           <div class="dpanel" data-p="art" hidden>
             <div id="dart" class="dpair" hidden>
-              <div class="card"><h3>Stand design</h3><div id="dsvg" style="margin:0 auto"></div><dl class="kv" id="ddesign" style="margin-top:0.8rem"></dl>
+              <div class="card" data-gc="art"><h3>Stand design</h3><div id="dsvg" style="margin:0 auto"></div><dl class="kv" id="ddesign" style="margin-top:0.8rem"></dl>
                 <p id="dedp" style="margin:.8rem 0 0"><button type="button" id="dedit">Change the design</button></p>
                 <form id="dform" hidden novalidate>
                   <label for="deh">Name on the stand</label><input id="deh" maxlength="28">
@@ -400,17 +403,17 @@
                   <p class="msg" id="demsg" role="status"></p>
                   <p><button class="primary" type="submit">Save the design</button> <button type="button" id="decancel">Cancel</button></p>
                 </form></div>
-              <div class="card"><h3>Print job</h3>
+              <div class="card" data-gc="print"><h3>Print job</h3>
               <p class="note" style="margin:.4rem 0 0">A sheet for the printer: a picture of the stand, the colours to load, and the exact words. One page per stand in the order.</p>
               <p style="margin-top:.6rem"><button type="button" class="primary" id="d3mf">Download print file (3MF)</button> <button type="button" id="dprint">Print job sheet</button> <button type="button" id="ddl">Download SVG</button></p>
               <p class="note" id="d3note" style="margin-top:.4rem"></p>
               <p class="note">The 3MF opens in Elegoo Slicer with the stand, detail and text as three separate colour parts. The SVG is a flat picture of the front, just for reference.</p>
               </div>
             </div>
-            <div class="card" id="dnoart" hidden><p class="note" style="margin:0">This order has no stand design.</p></div>
+            <div class="card" id="dnoart" data-gc="art" hidden><p class="note" style="margin:0">This order has no stand design.</p></div>
           </div>
           <div class="dpanel" data-p="msg" hidden>
-            <div class="card" id="dproof"><h3>Send a proof</h3>
+            <div class="card" id="dproof" data-gc="proof"><h3>Send a proof</h3>
               <p class="hint" style="margin:0 0 0.6rem">The picture is made from the order: the exact front, plus the stand in 3D. It is emailed to the customer straight from the site, and the status changes to "proof sent".</p>
               <p style="margin:0 0 .8rem"><button class="primary" id="pmake" type="button">Make the picture for me</button> <button class="small" id="psave" type="button" hidden>Save the picture</button></p>
               <label for="pfile">Or use your own picture (PNG, JPG or WebP, up to 5 MB)</label>
@@ -421,17 +424,18 @@
               <p><button class="primary" id="psend">Send proof to customer</button></p>
               <p class="msg" id="pout" role="status"></p>
             </div>
-            <div class="card"><h3>Other emails</h3>
+            <div class="card" data-gc="mail"><h3>Other emails</h3>
               <label for="dtpl">Email the customer</label>
               <select id="dtpl"><optgroup label="Order steps"><option value="hello">We've got your order</option><option value="proof">Your proof is ready</option><option value="remind_proof">Reminder: approve your proof</option><option value="pay">Payment details</option><option value="remind_pay">Reminder: payment</option><option value="printing">We've started printing</option><option value="shipped">It's on its way</option></optgroup><optgroup label="Problems"><option value="delay">Sorry, it's taking longer</option><option value="question">We have a question</option><option value="damaged">Sorry it arrived damaged</option><option value="cancelled">Order cancelled</option><option value="refund">Refund sent</option></optgroup><optgroup label="After"><option value="review">Ask how it's going</option><option value="mystand">Their My stand page</option></optgroup><optgroup label="Other"><option value="blank">Blank</option></optgroup></select>
               <label for="dsubj" style="margin-top:10px">Subject</label><input id="dsubj" type="text" maxlength="150">
               <label for="dbody" style="margin-top:10px">Message (you can edit it before sending)</label><textarea id="dbody" rows="10"></textarea>
-              <div class="grid2" style="margin-top:8px"><button class="small" id="dsendnow">Send this email from the site now</button><a class="btn" id="dmail" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Open in Gmail instead</a></div><p class="hint" style="margin:6px 0 0">Nothing is sent until you press a button. Changing an order's status never emails anyone. <a id="dmail2" style="color:inherit">Use my default email app instead</a></p>
+              <div class="grid2" style="margin-top:8px"><button class="small" id="dsendnow">Send this email</button><a class="btn" id="dmail" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Open in Gmail instead</a></div><p class="hint" style="margin:6px 0 0">Nothing is sent until you press a button. Changing an order's status never emails anyone. <a id="dmail2" style="color:inherit">Use my default email app instead</a></p>
             </div>
           </div>
           <div class="dpanel" data-p="hist" hidden>
             <div class="card"><h3>History</h3><div class="hist" id="dhist"></div></div>
           </div>
+          <p style="margin:0"><button type="button" class="small" id="gall"></button></p>
         </div>
       </section>
 
@@ -453,30 +457,23 @@
       <!-- One link -->
       <section id="v-link" hidden>
         <div class="pagehead"><h2 id="ltitle">Add a link</h2><button type="button" id="lback">Back to tap links</button></div>
-        <div class="card" id="lacts" hidden><h3>For this stand</h3><p id="lactb" style="display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 0"></p></div>
+        <div class="card" id="lacts" hidden><h3>What do you want to do?</h3><p id="lactb" style="display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 0"></p></div>
         <div class="card">
-          <h3>Details</h3>
           <form id="rf">
+            <div id="ls1"><h3>Which shop is it?</h3>
             <div class="grid2">
-              <div><label for="rp">Path (what comes after the domain)</label><input id="rp" maxlength="60" placeholder="cornerbarbers" autocapitalize="none" spellcheck="false"></div>
-              <div><label for="rn">Shop name (for you)</label><input id="rn" maxlength="80" placeholder="Corner Barbers"></div>
+              <div><label for="rn">Shop name</label><input id="rn" maxlength="80" placeholder="Corner Barbers"></div>
+              <div><label for="rp">Their web address</label><input id="rp" maxlength="60" placeholder="corner-barbers" autocapitalize="none" spellcheck="false"><p class="note" id="rpnote" style="margin:.3rem 0 0"></p></div>
             </div>
-            <label>A tap opens</label>
-            <span class="seg" id="rmode" role="group" aria-label="What a tap opens"><button type="button" data-m="link" aria-pressed="true">One link</button><button type="button" data-m="page" aria-pressed="false">Their own page (Plus+)</button></span>
-            <div id="rone"><label for="rd">Opens this link</label>
-            <input id="rd" placeholder="https://instagram.com/cornerbarbers" autocapitalize="none" spellcheck="false"></div>
-            <div id="rpage" class="pgb" hidden>
-              <div><p class="note" style="margin:0 0 .8rem">Up to 8 buttons. The first one is the big one, so put what matters most at the top.</p><div id="rped"></div>
-                <label for="rlook">Colours of the page</label><select id="rlook"></select></div>
-              <div><p class="note" style="margin:0 0 .5rem">What customers see. Press the buttons to try them.</p><div class="pgv" id="rpv"></div></div>
+            </div><div id="ls2" hidden><h3>What should a tap open?</h3>
+            <p class="note" style="margin:.2rem 0 0">Add one and a tap goes straight there. Add more and customers get a small page to choose from.</p>
+            <div class="pgb"><div><div id="rped"></div><div id="rlookw" hidden><label for="rlook">Colours of the page</label><select id="rlook"></select></div></div>
+              <div><p id="rwhat" role="status" style="margin:0 0 .7rem;font-weight:600"></p><div class="pgv" id="rpv" hidden></div></div></div>
+            </div><div id="ls3" hidden><h3>Are they on Plus+?</h3>
+            <label class="keep" style="margin-top:.4rem"><input type="checkbox" id="rpl"> <span>Yes, they pay for <span class="plus">Plus+</span>. They get their own page showing their taps, and can have more than one button.</span></label>
+            <div style="max-width:26rem"><label for="rm">Their email, for the monthly tap report (optional)</label><input id="rm" type="email" maxlength="120" placeholder="owner@shop.co.uk" autocapitalize="none" spellcheck="false"></div>
             </div>
-            <div class="grid2">
-              <div><label for="rm">Customer's email (for their monthly report)</label><input id="rm" type="email" maxlength="120" placeholder="owner@shop.co.uk" autocapitalize="none" spellcheck="false"></div>
-              <div><label class="keep"><input type="checkbox" id="rpl"> <span>On the <span class="plus">Plus+</span> plan. This switches on their My stand page.</span></label></div>
-            </div>
-            <p class="note" id="rprev" style="margin:.5rem 0 0"></p>
-            <p><button class="primary" type="submit">Save link</button> <button type="button" id="rclear">Clear</button></p>
-            <p class="note" id="rpnote">Lowercase letters, numbers and dashes only.</p>
+            <button class="primary" type="submit" id="rsave">Save</button>
           </form>
         </div>
         <p id="rmsg" class="msg" role="status"></p>
@@ -600,11 +597,12 @@
   <div id="pal" hidden role="dialog" aria-modal="true" aria-label="Search"><div class="box"><input id="palq" type="search" placeholder="Search orders, customers, tap links or pages" autocomplete="off" aria-label="Search"><ul id="pall" role="listbox"></ul></div></div>
   <div id="printArea" aria-hidden="true"></div>
 
-  <script src="config.js?v=20261223j"></script>
-  <script src="sticker.js?v=20261223j"></script>
-  <script src="stand3d.js?v=20261223j"></script>
-  <script src="scene3d.js?v=20261223j"></script>
-  <script src="tappage.js?v=20261223j"></script>
+  <script src="config.js?v=20261223k"></script>
+  <script src="sticker.js?v=20261223k"></script>
+  <script src="stand3d.js?v=20261223k"></script>
+  <script src="scene3d.js?v=20261223k"></script>
+  <script src="tappage.js?v=20261223k"></script>
+  <script src="guide.js?v=20261223k"></script>
   <script>
   (function () {
     var S = window.SITE || {}, BASE = (S.supabaseUrl || "").replace(/\/+$/, ""), KEY = S.supabaseAnonKey || "";
@@ -753,7 +751,7 @@
       if ((st === "cancelled" || st === "shipped" || st === "paid") && !window.confirm("Move " + o.number + " to \"" + st + "\"?")) return;
       api("orders?id=eq." + encodeURIComponent(o.id), { method: "PATCH", body: { status: st } }).then(function (rows) {
         if (!rows || !rows.length) throw new Error("Nothing was saved. Is this account on the admins list?");
-        o.status = rows[0].status; toast(o.number + " is now " + st, "ok"); renderOrders(); renderHome();
+        o.status = rows[0].status; toast(o.number + " is now " + st, "ok"); renderOrders(); renderHome(); autoLink([o]);
       }).catch(function (e) { if (e.message !== "expired") toast("Couldn't move it: " + e.message, "err"); });
     }
     function renderBoard(shown) {
@@ -795,7 +793,7 @@
       if (jumpers && !window.confirm(jumpers + " of the " + ids.length + " selected orders would skip a step on the way to \"" + st + "\" (for example shipped before printed).\n\nContinue anyway?")) return;
       api("orders?id=in.(" + ids.map(encodeURIComponent).join(",") + ")", { method: "PATCH", body: { status: st } }).then(function (rows) {
         (rows || []).forEach(function (r) { orders.forEach(function (o) { if (o.id === r.id) o.status = r.status; }); });
-        selected = {}; renderOrders(); renderHome(); undoBar("Updated " + (rows || []).length + " orders.", was);
+        selected = {}; renderOrders(); renderHome(); undoBar("Updated " + (rows || []).length + " orders.", was); autoLink(orders.filter(function (o) { return was[o.id]; }));
       }).catch(function (e) { if (e.message !== "expired") toast("Couldn't update: " + e.message, "err"); });
     }
     function csvCell(v) { v = v == null ? "" : String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }
@@ -1005,7 +1003,7 @@
       var o = current, d = D(o), idx = visible.indexOf(o);
       $("dtitle").textContent = o.number; clear($("dpill")).appendChild(pill(o.status));
       $("dprev").disabled = idx <= 0; $("dnext").disabled = idx < 0 || idx >= visible.length - 1;
-      var st = clear($("stepper")); STATUSES.forEach(function (s) { var b = el("button", s); b.type = "button"; if (s === o.status) b.className = "cur"; b.addEventListener("click", function () { setStatus(s); }); st.appendChild(b); });
+      linkBtn(o); var st = clear($("stepper")); STATUSES.forEach(function (s) { var b = el("button", s); b.type = "button"; if (s === o.status) b.className = "cur"; b.addEventListener("click", function () { setStatus(s); }); st.appendChild(b); });
       $("dnote").value = o.admin_note || ""; $("dtrack").value = o.tracking || ""; say("dmsg", "");
       var c = clear($("dcust")); kvRow(c, "Name", d.name); kvRow(c, "Shop", d.shop); kvRow(c, "Business type", d.trade);
       kvRow(c, "Email", d.email, d.email ? "mailto:" + d.email : null); kvRow(c, "Phone", d.phone, d.phone ? "tel:" + String(d.phone).replace(/[^\d+]/g, "") : null);
@@ -1047,7 +1045,7 @@
       say("dmsg", "Saving…");
       api("orders?id=eq." + encodeURIComponent(current.id), { method: "PATCH", body: { status: s } }).then(function (rows) {
         if (!rows || !rows.length) throw new Error("Nothing was saved. Is this account on the admins list?");
-        current.status = rows[0].status; say("dmsg", ""); undoBar("Status: " + s + ".", was); openOrder(current.id); renderOrders(); renderHome();
+        current.status = rows[0].status; say("dmsg", ""); undoBar("Status: " + s + ".", was); openOrder(current.id); renderOrders(); renderHome(); autoLink([current]);
       }).catch(function (e) { if (e.message !== "expired") say("dmsg", "Couldn't save: " + e.message, "err"); });
     }
     function saveNote() {
@@ -1097,18 +1095,33 @@
       Array.prototype.forEach.call(document.querySelectorAll(".dpanel"), function (p) { p.hidden = p.getAttribute("data-p") !== t; });
       Array.prototype.forEach.call(document.querySelectorAll("#dtabs button"), function (b) { b.setAttribute("aria-selected", b.getAttribute("data-dt") === t ? "true" : "false"); });
     }
+    /* the order guide: one thing to do at a time. "Show everything" brings back the tabs and the status buttons. */
+    var gAll = false, gAt = { k: "", i: 0 }, resent = {}; try { gAll = localStorage.getItem("tapgild_order_all") === "1"; } catch (e) {}
+    function mailStep(t) { return function () { if ($("dtpl").value !== t) { $("dtpl").value = t; setTemplate(true); } }; }
+    function ship() {
+      var v = $("dtrack").value.trim().toUpperCase(), o = current; if (v && !/^[A-Z0-9 -]{5,40}$/.test(v)) return say("dmsg", "The tracking number can only use letters, numbers, spaces and dashes.", "err");
+      if (!v && !window.confirm("No tracking number yet. Mark it as posted without one?")) return;
+      (v === (o.tracking || "") ? Promise.resolve() : api("orders?id=eq." + encodeURIComponent(o.id), { method: "PATCH", body: { tracking: v || null } }).then(function (rows) { if (!rows || !rows.length) throw new Error("Nothing was saved."); o.tracking = rows[0].tracking; })).then(function () { if (current === o) setStatus("shipped"); }).catch(function (e) { if (e.message !== "expired") say("dmsg", "Couldn't save: " + e.message, "err"); });
+    }
+    /* [title, what to do, part of the page to show, tab it is on, button, what the button does (none = next), run when it opens] */
+    function guideFor(o) {
+      var l = linkOf(o), first = String(D(o).name || "the customer").split(" ")[0], pic = "Check the picture and the message below, then press Send proof to customer.";
+      if (o.status === "new") return [["Read the order", "See who it's for and where it's going. Does anything look wrong or missing?", "cust", "cust", "Looks fine"], ["Check the design", "Is the name spelt right and easy to read? You can change it here.", "art", "art", "Looks good"], ["Send " + first + " a picture to approve", pic, "proof", "msg", "", null, function () { if (!proofFile() && D(o).design) makeProof(); }]];
+      if (o.status === "proof sent" && o.change_request && resent[o.id] !== o.change_request) return [[first + " wants a change", "They said: \u201c" + o.change_request + "\u201d Press Change the design, then save it.", "art", "art", "Done, next"], ["Send the new picture", pic, "proof", "msg", "", null, function () { if (!proofFile() && D(o).design) makeProof(); }]];
+      if (o.status === "proof sent") return [["Wait for " + first + " to say yes", "Nothing to do. This moves on by itself when they press Approve in the email. If they told you yes some other way, press the button.", "", "ov", "They said yes", function () { setStatus("approved"); }]];
+      if (o.status === "approved") return [["Ask " + first + " to pay", "Check the message below, then press Send this email.", "mail", "msg", "I've sent it", null, mailStep("pay")], ["Wait for the money", "Look in Stripe or your bank. Only press this when the money is really there.", "", "ov", "The money is here", function () { if (window.confirm("Has the full payment arrived? The stand can't be cancelled after this.")) setStatus("paid"); }]];
+      if (o.status === "paid") return [["Download the print file", "Press Download print file and open it in Elegoo Slicer.", "print", "art", "I've got it"], ["Print it", "Check it against the picture when it comes off the printer.", "art", "art", "It's printed", function () { setStatus("printed"); }]];
+      if (o.status === "printed") return [l ? ["Put their link on the tag", "It will open " + linkUrl(l) + ". On an Android phone in Chrome, press the button and hold the tag to it. On anything else it copies the link for an NFC app.", "", "ov", "Put it on the tag", function () { writeTag(l); }, null, "Done, next"] : ["Set up their tap link", "This order has no tap link yet. Make it now, then come back here.", "", "ov", "Set up the link", function () { $("dmklink").click(); }], ["Stick it on and post it", "Stick the tag on the back, behind the ring symbol. Pack it, post it, and type the tracking number here.", "ship", "ov", "I've posted it", ship]];
+      if (o.status === "shipped") return [["Tell " + first + " it's on its way", "Check the message below, then press Send this email.", "mail", "msg", "All done", function () { go("orders"); }, mailStep("shipped")]];
+      return [["This order is cancelled", "Nothing more to do.", "", "ov", ""]];
+    }
     function renderNext(o) {
-      var N = {
-        "new": ["Send the customer a proof", "Check the order and design, then email them the picture to approve.", "Send a proof", function () { dtabShow("msg"); $("pmake").focus(); makeProof(); }],
-        "proof sent": o.change_request ? ["The customer asked for changes", "\u201c" + o.change_request + "\u201d", "Change the design", deOpen] : ["Waiting for the customer to approve", "The email has Approve and Change buttons and this order updates itself when they use them. If they replied some other way, mark it as approved yourself.", "Mark as approved", function () { setStatus("approved"); }],
-        "approved": ["Send the payment link", "Email the customer how to pay. Once the money has arrived (check Stripe or the bank), set the status above to paid.", "Write the payment email", function () { dtabShow("msg"); $("dtpl").value = "pay"; setTemplate(); }],
-        "paid": ["Print the stand", "Print it, then mark the order as printed.", "Open print", function () { dtabShow("art"); }],
-        "printed": ["Set the tap link and post it", "Create their tap link, add the tracking number on the Overview tab, post the stand, then mark as shipped.", "Mark as shipped", function () { if (window.confirm("Mark this order as shipped?")) setStatus("shipped"); }],
-        "shipped": ["Done. It is on its way", "Email the customer so they get the tracking number.", "Write the shipped email", function () { dtabShow("msg"); $("dtpl").value = "shipped"; setTemplate(); }],
-        "cancelled": ["This order is cancelled", "Nothing more to do.", "", null]
-      };
-      var n = N[o.status] || N["new"]; $("nxtT").textContent = n[0]; $("nxtD").textContent = n[1];
-      var b = $("nxtGo"); b.hidden = !n[2]; b.textContent = n[2]; b.onclick = n[3];
+      var L = guideFor(o), k = o.id + "|" + o.status + "|" + L.length, v = $("v-detail"), si = STATUSES.indexOf(o.status), dead = o.status === "cancelled";
+      if (gAt.k !== k) gAt = { k: k, i: 0 }; gAt.i = Math.min(gAt.i, L.length - 1); var n = L[gAt.i], b = $("nxtGo"), move = function (d) { return function () { gAt.i += d; say("dmsg", ""); renderNext(o); window.scrollTo(0, 0); }; };
+      $("nxtS").textContent = dead ? "Cancelled" : ["New order", "Waiting for a yes", "Getting paid", "Printing", "Posting", "On its way"][si] + (L.length > 1 ? ", step " + (gAt.i + 1) + " of " + L.length : ""); $("nxtT").textContent = n[0]; $("nxtD").textContent = n[1];
+      b.hidden = !n[4]; b.textContent = n[4]; b.onclick = n[5] || move(1); var bk = $("nxtBack"); bk.hidden = !gAt.i && !n[7]; bk.textContent = n[7] || "Back"; bk.onclick = n[7] ? move(1) : move(-1);
+      var g = clear($("gbar")); g.hidden = dead; STATUSES.slice(0, 6).forEach(function (x, i) { g.appendChild(el("li", null, i <= si ? "on" : "")); });
+      v.classList.toggle("guided", !gAll); v.setAttribute("data-g", n[2]); $("gall").textContent = gAll ? "Just guide me" : "Show everything about this order"; if (!gAll) { dtabShow(n[3]); if (n[6]) n[6](); }
     }
     function callMail(payload) {
       return fresh().then(function (tok) {
@@ -1147,7 +1160,7 @@
       fresh().then(function (tok) {
         return fetch(BASE + "/storage/v1/object/proofs/" + path, { method: "POST", headers: { "apikey": KEY, "Authorization": "Bearer " + tok, "Content-Type": f.type }, body: f });
       }).then(function (r) { if (!r.ok) throw new Error("Couldn't upload the picture (" + r.status + ")."); say("pout", "Sending…"); return callMail({ action: "send", number: o.number, kind: "proof", subject: templates(o).proof[0], body: $("pmsg").value, image_path: path }); })
-        .then(function () { toast("Proof emailed to the customer", "ok"); say("pout", "Sent to " + to + ".", "ok"); $("pfile").value = ""; madeProof = null; previewProof(); if (o.status === "new") setStatus("proof sent"); else loadHistory(o); })
+        .then(function () { toast("Proof emailed to the customer", "ok"); say("pout", "Sent to " + to + ".", "ok"); $("pfile").value = ""; madeProof = null; previewProof(); if (o.status === "new") setStatus("proof sent"); else { resent[o.id] = o.change_request; loadHistory(o); if (current === o) renderNext(o); } })
         .catch(function (e) { if (e.message !== "expired") say("pout", e.message, "err"); })
         .then(function () { b.disabled = false; });
     }
@@ -1158,7 +1171,7 @@
       if (!window.confirm("Email \"" + subj + "\" to " + to + " now?")) return;
       var b = $("dsendnow"); b.disabled = true; say("dmsg", "Sending…");
       callMail({ action: "send", number: o.number, kind: $("dtpl").value, subject: subj, body: body })
-        .then(function () { say("dmsg", ""); toast("Email sent", "ok"); loadHistory(o); })
+        .then(function () { say("dmsg", ""); toast("Email sent", "ok"); loadHistory(o); if (!gAll && current === o && o.status === "approved" && !gAt.i) { gAt.i = 1; renderNext(o); } })
         .catch(function (e) { if (e.message !== "expired") say("dmsg", e.message, "err"); })
         .then(function () { b.disabled = false; });
     }
@@ -1192,7 +1205,7 @@
         var o = el("td", null, "hide-sm"); o.style.overflowWrap = "anywhere"; o.style.maxWidth = "22rem"; o.style.minWidth = "13rem"; if (r.page) { o.appendChild(el("b", r.plan ? "Their page" : "Page off, no Plus+")); o.appendChild(el("div", TapPage.names(r.page), "note")); } else if (/^https?:\/\//i.test(r.destination)) { var a = el("a", r.destination); a.href = r.destination; a.target = "_blank"; a.rel = "noopener noreferrer"; o.appendChild(a); } else o.textContent = r.destination; tr.appendChild(o);
         var tp = el("td"); tp.appendChild(el("b", String(r.taps || 0))); var bar = el("div", null, "bar"), i = document.createElement("i"); i.style.width = Math.round(((r.taps || 0) / mx) * 100) + "%"; bar.appendChild(i); bar.style.flex = "none"; bar.style.width = "5rem"; bar.style.marginTop = "0.3rem"; tp.appendChild(bar); tr.appendChild(tp);
         var act = el("td"); act.style.lineHeight = "2.1";
-        [["Open", function () { openLink(r); }, "primary"], ["Copy link", function () { copy(tagUrl(r), "Link copied"); }]].forEach(function (x) { var b = el("button", x[0], "small" + (x[2] ? " " + x[2] : "")); b.type = "button"; b.addEventListener("click", x[1]); act.appendChild(b); act.appendChild(document.createTextNode(" ")); });
+        [["Open", function () { openLink(r); }, "primary"], ["Try a tap", function () { window.open(tagUrl(r), "_blank", "noopener"); }]].forEach(function (x) { var b = el("button", x[0], "small" + (x[2] ? " " + x[2] : "")); b.type = "button"; b.addEventListener("click", x[1]); act.appendChild(b); act.appendChild(document.createTextNode(" ")); });
         tr.appendChild(act); tb.appendChild(tr);
       });
       show("rempty", links.length === 0); if (view === "link") linkActs();
@@ -1200,28 +1213,36 @@
     /* one link on its own page: everything you can do with it, then its details */
     var curPath = null, timedFrom = "link";
     function openLink(r) {
-      pendingLinkOrder = null; curPath = r ? r.path : null; $("rf").reset(); say("rmsg", ""); go("link"); $("ltitle").textContent = r ? r.client_name || "/" + r.path : "Add a link"; $("rp").readOnly = !!r; $("rpnote").textContent = r ? "The path is on the printed tag, so it can't be changed." : "Lowercase letters, numbers and dashes only."; show("rclear", !r);
-      if (r) { $("rp").value = r.path; $("rn").value = r.client_name || ""; $("rm").value = r.contact_email || ""; $("rpl").checked = !!r.plan; $("rd").value = r.destination; }
-      pageLoad(r ? r.page : null, r); previewLink(); linkActs(); if (!r) $("rp").focus();
+      pendingLinkOrder = null; curPath = r ? r.path : null; $("rf").reset(); say("rmsg", ""); go("link"); $("ltitle").textContent = r ? r.client_name || "/" + r.path : "Add a link"; $("rp").readOnly = !!r; slugAuto = !r;
+      if (r) { $("rp").value = r.path; $("rn").value = r.client_name || ""; $("rm").value = r.contact_email || ""; $("rpl").checked = !!r.plan; }
+      pageLoad(r ? r.page || one(r.destination) : null, r); linkActs(); LG.start(!!r); if (r) LG.go(1, true); else $("rn").focus();
     }
     function linkActs() {
       var r = curPath && links.filter(function (x) { return x.path === curPath; })[0], box = clear($("lactb")); show("lacts", !!r); if (!r) return; var n = scheds.filter(function (x) { return x.path === r.path; }).length;
-      [["Copy link", function () { copy(tagUrl(r), "Link copied"); }], ["Write tag", function () { writeTag(r); }], ["Copy My stand link", function () { copy(standUrl(r), "My stand link copied. Send it to the shop."); }], ["Timed links" + (n ? " (" + n + ")" : ""), function () { openSched(r.path); }], [r.active ? "Turn off" : "Turn on", function () { setActive(r, !r.active); }], ["Delete", function () { removeLink(r); }, "danger"]].forEach(function (x) { var b = el("button", x[0], x[2] || ""); b.type = "button"; b.addEventListener("click", x[1]); box.appendChild(b); });
+      [["Put it on a tag", function () { writeTag(r); }], ["Try a tap", function () { window.open(tagUrl(r), "_blank", "noopener"); }]].concat(r.plan ? [["See the shop owner's page", function () { window.open(standUrl(r), "_blank", "noopener"); }], ["Copy the owner's page link", function () { copy(standUrl(r), "Copied. Send it to the shop owner."); }]] : [], [["Copy the tap link", function () { copy(tagUrl(r), "Link copied"); }], ["Timed links" + (n ? " (" + n + ")" : ""), function () { openSched(r.path); }], [r.active ? "Turn off" : "Turn on", function () { setActive(r, !r.active); }], ["Delete", function () { removeLink(r); }, "danger"]]).forEach(function (x) { var b = el("button", x[0], x[2] || ""); b.type = "button"; b.addEventListener("click", x[1]); box.appendChild(b); });
     }
     /* the "page of buttons" builder */
-    var PE = null, pageMode = "link", stLook = null, FRONT = location.origin + location.pathname.replace(/[^\/]*$/, "");
+    var PE = null, pageMode = "link", slugAuto = true, stLook = null, FRONT = location.origin + location.pathname.replace(/[^\/]*$/, "");
     function orderLook(r) { var o = r && orders.filter(function (x) { return x.number === r.order_number; })[0]; return o && D(o).design ? TapPage.lookOf(StickerArt.clean(D(o).design)) : null; }
-    function setMode(m) { pageMode = m; Array.prototype.forEach.call(document.querySelectorAll("#rmode button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-m") === m)); }); show("rone", m === "link"); show("rpage", m === "page"); if (m === "page") { if (!PE.count() && TapPage.guess($("rd").value.trim())) PE.set({ items: [TapPage.guess($("rd").value.trim())] }); pagePaint(); } previewLink(); }
+    function one(u) { var g = TapPage.guess(u || ""); return g ? { items: [g] } : null; }
+    function slug(t) { return String(t || "").toLowerCase().replace(/['\u2019]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40).replace(/-+$/, ""); }
+    function freeSlug(t, taken) { var b = slug(t) || "shop", x = b, n = 2; while (taken.indexOf(x) > -1) x = b + "-" + n++; return x; }
+    /* one button = a tap goes straight there, more = a page. Nobody has to choose which. */
+    function syncMode() {
+      var it = PE.get().items, n = PE.count(), first = TapPage.firstLink({ items: it }), plus = $("rpl").checked; pageMode = n > 1 || (it.length === 1 && !first) ? "page" : "link"; var pg = pageMode === "page";
+      show("rlookw", pg); show("rpv", pg); if (pg) pagePaint();
+      $("rwhat").textContent = !n ? "Pick a button to start." : pg ? plus ? "A tap opens this page:" : "This page needs Plus+. Until they have it, a tap goes to the first link instead." : first ? "A tap goes straight to " + first.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "") : "Fill in the box and you'll see what a tap does.";
+      var p = $("rp").value.trim().toLowerCase(); $("rpnote").textContent = $("rp").readOnly ? "This is on the printed tag, so it can't change." : p ? "The tag will open " + linkUrl({ path: p }) : "This fills itself in from the shop name.";
+    }
     function pageLoad(pg, r, look) {
-      if (!PE) PE = TapPage.editor($("rped"), { strict: true, onchange: function () { pagePaint(); previewLink(); } });
+      if (!PE) PE = TapPage.editor($("rped"), { strict: true, onchange: syncMode });
       PE.set(pg || { items: [] }); stLook = (pg && TapPage.clean(pg).look) || look || orderLook(r);
       var s = clear($("rlook")); if (stLook) { var o0 = el("option", "Same as their stand"); o0.value = "own"; s.appendChild(o0); } Object.keys(StickerArt.presets).forEach(function (k) { var o = el("option", k); o.value = k; s.appendChild(o); });
-      setMode(pg ? "page" : "link");
+      syncMode();
     }
     function pageLook() { var v = $("rlook").value; return v === "own" && stLook ? stLook : Object.assign({ font: "bold" }, TapPage.lookOf(StickerArt.presets[v] || StickerArt.presets["Black and yellow"]), { font: "bold" }); }
     function pageNow() { return { items: PE.get().items, look: pageLook() }; }
     function pagePaint() { clear($("rpv")).appendChild(TapPage.render(pageNow(), { shop: $("rn").value.trim() || "Their shop", preview: true, home: FRONT, brand: S.brand })); }
-    function previewLink() { var p = $("rp").value.trim().toLowerCase(), d = $("rd").value.trim(); $("rprev").textContent = p ? "Tapping the stand at " + linkUrl({ path: p }) + (pageMode === "page" ? " opens a page with: " + (TapPage.names(PE.get()) || "no buttons yet") : d ? " opens " + d : "") : ""; }
     function setActive(r, on) {
       api("redirects?path=eq." + encodeURIComponent(r.path), { method: "PATCH", body: { active: on } }).then(function (rows) { if (!rows || !rows.length) throw new Error("Nothing changed."); r.active = rows[0].active; renderLinks(); toast("/" + r.path + (on ? " is on" : " is off"), "ok"); })
         .catch(function (e) { if (e.message !== "expired") toast("Couldn't change it: " + e.message, "err"); });
@@ -1231,19 +1252,44 @@
       api("redirects?path=eq." + encodeURIComponent(r.path), { method: "DELETE" }).then(function () { links = links.filter(function (x) { return x.path !== r.path; }); if (view === "link") { curPath = null; go("links"); } renderLinks(); renderHome(); toast("Deleted /" + r.path, "ok"); })
         .catch(function (e) { if (e.message !== "expired") toast("Couldn't delete: " + e.message, "err"); });
     }
+    var LG = Guide($("rf"), { submit: $("rsave"), nextClass: "primary", onshow: function () { say("rmsg", ""); }, steps: [
+      { name: "The shop", els: [$("ls1")], check: function () {
+        var path = $("rp").value.trim().toLowerCase(), used = links.map(function (x) { return x.path; });
+        if (!/^[a-z0-9-]{1,60}$/.test(path)) { say("rmsg", path ? "The web address can only use lowercase letters, numbers and dashes." : "Type the shop name first.", "err"); return false; }
+        if (!curPath && used.indexOf(path) > -1) { say("rmsg", "Another shop already uses /" + path + ". Change the web address a little, like " + freeSlug(path, used) + ".", "err"); return false; } return true; } },
+      { name: "The tap", els: [$("ls2")], check: function () { if (PE.check()) return true; say("rmsg", PE.count() ? "Finish or remove the button marked in red." : "Add at least one button.", "err"); return false; } },
+      { name: "Plus+", els: [$("ls3")], check: function () { var em = $("rm").value.trim(); if (!em || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return true; say("rmsg", "That email doesn't look right.", "err"); return false; } }] });
     function saveLink(e) {
-      e.preventDefault(); var path = $("rp").value.trim().toLowerCase(), dest = $("rd").value.trim();
-      if (!/^[a-z0-9-]{1,60}$/.test(path)) return say("rmsg", "The path can only use lowercase letters, numbers and dashes.", "err");
-      var paged = pageMode === "page"; if (paged && !PE.check()) return say("rmsg", PE.count() ? "Finish or remove the button marked in red." : "Add at least one button.", "err");
-      if (paged && !$("rpl").checked && !window.confirm("Their own page only opens while they're on Plus+.\n\nPlus+ isn't ticked, so for now a tap will open the first button's link instead. Save anyway?")) return say("rmsg", "Not saved. Tick Plus+ below, or use one link.", "err");
-      if (paged) dest = TapPage.firstLink(PE.get()) || FRONT;   /* kept as a back-up in case the page can't load */
-      if (!/^https?:\/\//i.test(dest)) return say("rmsg", "The link must start with http:// or https://", "err");
-      var em = $("rm").value.trim(); if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return say("rmsg", "That email doesn't look right.", "err");
+      e.preventDefault(); var path = $("rp").value.trim().toLowerCase(), dest = "", isNew = !curPath; syncMode();
+      if (!LG.ready()) return;
+      var paged = pageMode === "page", em = $("rm").value.trim();
+      if (paged && !$("rpl").checked && !window.confirm("Only shops on Plus+ can have more than one button.\n\nPlus+ isn't ticked, so for now a tap will open the first link instead. Save anyway?")) return say("rmsg", "Not saved. Tick Plus+, or keep just one button.", "err");
+      dest = TapPage.firstLink(PE.get()) || FRONT;   /* kept as a back-up in case the page can't load */
       say("rmsg", "Saving…");
-      api("redirects?on_conflict=path", { method: "POST", prefer: "resolution=merge-duplicates,return=representation", body: (function () { var b = { path: path, destination: dest, client_name: $("rn").value.trim() || null, contact_email: em || null, plan: $("rpl").checked, page: paged ? pageNow() : null }; if (pendingLinkOrder) { b.order_number = pendingLinkOrder.number; b.active = pendingLinkOrder.status === "shipped"; } return b; })() }).then(function () {
-        pendingLinkOrder = null; curPath = null; $("rf").reset(); pageLoad(null); say("rmsg", ""); toast("Saved /" + path, "ok"); go("links");
+      api(isNew ? "redirects" : "redirects?on_conflict=path", { method: "POST", prefer: (isNew ? "" : "resolution=merge-duplicates,") + "return=representation", body: (function () { var b = { path: path, destination: dest, client_name: $("rn").value.trim() || null, contact_email: em || null, plan: $("rpl").checked, page: paged ? pageNow() : null }; if (pendingLinkOrder) { b.order_number = pendingLinkOrder.number; b.active = pendingLinkOrder.status === "shipped"; } return b; })() }).then(function () {
+        pendingLinkOrder = null; toast("Saved", "ok"); return loadLinks(true).then(function () { var n = links.filter(function (x) { return x.path === path; })[0]; if (n) openLink(n); else go("links"); window.scrollTo(0, 0); });
       }).catch(function (er) { if (er.message !== "expired") say("rmsg", "Couldn't save: " + er.message, "err"); });
     }
+
+    /* A paid order makes its own tap link, from what the customer asked for. It stays off until the order is shipped. */
+    function autoLink(list) {
+      list = (list || []).filter(function (o) { return ["paid", "printed", "shipped"].indexOf(o.status) > -1; }); if (!list.length) return Promise.resolve();
+      return api("redirects?select=path,order_number&limit=5000").then(function (have) {
+        have = have || []; var taken = have.map(function (x) { return x.path; }), made = [], stuck = [];
+        return list.filter(function (o) { return !have.some(function (x) { return x.order_number === o.number; }); }).reduce(function (p, o) {
+          return p.then(function () {
+            var d = D(o), pg = d.page ? TapPage.clean(d.page) : { items: [] }, all = d.page ? TapPage.clean(d.page, true).items.length : 0, dest = TapPage.firstLink(pg) || TapPage.kinds.website[3](String(d.link || ""));
+            if (!dest || pg.items.length < all) { stuck.push(o); return; }
+            var path = freeSlug(d.shop || d.name, taken), paged = !!d.plan && pg.items.length > 0; taken.push(path);
+            return api("redirects", { method: "POST", prefer: "return=representation", body: { path: path, destination: dest, client_name: d.shop || d.name || null, contact_email: d.email || null, plan: !!d.plan, page: paged ? { items: pg.items, look: d.design ? TapPage.lookOf(StickerArt.clean(d.design)) : pg.look } : null, order_number: o.number, active: o.status === "shipped" } }).then(function () { made.push(path); }, function (e) { if (e.message === "expired") throw e; stuck.push(o); });
+          });
+        }, Promise.resolve()).then(function () {
+          if (made.length || stuck.length) return loadLinks(true).then(function () { if (current) { linkBtn(current); if (view === "detail") renderNext(current); } toast((made.length ? "Tap link made: /" + made.join(", /") + ". It switches on when you ship the order." : "") + (stuck.length ? (made.length ? " " : "") + stuck.map(function (o) { return o.number; }).join(", ") + " needs you to add the link by hand. Open the order and press Set up their tap link." : ""), stuck.length ? "err" : "ok"); });
+        });
+      }).catch(function (e) { if (e.message !== "expired") toast("The order is saved, but its tap link couldn't be made: " + e.message, "err"); });
+    }
+    function linkOf(o) { return links.filter(function (x) { return x.order_number === o.number; })[0]; }
+    function linkBtn(o) { $("dmklink").textContent = linkOf(o) ? "Open their tap link" : "Set up their tap link"; }
 
     /* ---------- link requests and timed links ---------- */
     var reqs = [], scheds = [], schedPath = null, DAYN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -1440,6 +1486,7 @@
     $("oexport").addEventListener("click", exportCsv); $("bulkGo").addEventListener("click", bulkApply); $("bulkClear").addEventListener("click", function () { selected = {}; renderOrders(); });
     $("selAll").addEventListener("change", function () { var on = this.checked; visible.forEach(function (o) { if (on) selected[o.id] = 1; else delete selected[o.id]; }); renderOrders(); });
     $("dback").addEventListener("click", function () { go("orders"); });
+    $("gall").addEventListener("click", function () { gAll = !gAll; try { localStorage.setItem("tapgild_order_all", gAll ? "1" : "0"); } catch (e) {} renderNext(current); });
     $("dprev").addEventListener("click", function () { var i = visible.indexOf(current); if (i > 0) openOrder(visible[i - 1].id); });
     $("dnext").addEventListener("click", function () { var i = visible.indexOf(current); if (i > -1 && i < visible.length - 1) openOrder(visible[i + 1].id); });
     $("dtsave").addEventListener("click", function () {
@@ -1449,9 +1496,9 @@
       }).catch(function (e) { if (e.message !== "expired") say("dmsg", "Couldn't save: " + e.message, "err"); });
     });
     $("dmklink").addEventListener("click", function () {
-      var d = D(current), slug = String(d.shop || d.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
-      openLink(null); pendingLinkOrder = { number: current.number, status: current.status }; $("rp").value = slug; $("rn").value = d.shop || d.name || ""; $("rm").value = d.email || ""; $("rpl").checked = !!d.plan; $("rd").value = /^https?:\/\//i.test(d.link || "") ? d.link : ""; pageLoad(d.page && TapPage.clean(d.page, true).items.length ? d.page : null, null, d.design ? TapPage.lookOf(StickerArt.clean(d.design)) : null); previewLink();
-      toast("Check the details and press Save. It switches on by itself when you mark this order shipped.", "ok"); $("rp").focus();
+      var d = D(current), had = linkOf(current); if (had) return openLink(had); openLink(null); pendingLinkOrder = { number: current.number, status: current.status }; $("rn").value = d.shop || d.name || ""; $("rp").value = freeSlug(d.shop || d.name, links.map(function (x) { return x.path; })); $("rm").value = d.email || ""; $("rpl").checked = !!d.plan;
+      pageLoad(d.page && TapPage.clean(d.page, true).items.length ? d.page : one(TapPage.kinds.website[3](String(d.link || ""))), null, d.design ? TapPage.lookOf(StickerArt.clean(d.design)) : null);
+      toast("Filled in from the order. Check it and press Save.", "ok");
     });
     $("dedit").addEventListener("click", deOpen); $("dform").addEventListener("submit", deSave); $("dform").addEventListener("input", dePaint); $("decancel").addEventListener("click", function () { openOrder(current.id); });
     $("dsave").addEventListener("click", saveNote); Array.prototype.forEach.call(document.querySelectorAll("#dtabs button"), function (b) { b.addEventListener("click", function () { dtabShow(b.getAttribute("data-dt")); }); }); $("pfile").addEventListener("change", function () { madeProof = null; previewProof(); }); $("pmake").addEventListener("click", makeProof); $("psave").addEventListener("click", saveProof); $("psend").addEventListener("click", sendProof); $("dsendnow").addEventListener("click", sendNow); $("dtpl").addEventListener("change", function () { setTemplate(); }); ["dsubj", "dbody"].forEach(function (i) { $(i).addEventListener("input", function () { tplDirty = true; mailLinks(); }); });
@@ -1470,7 +1517,7 @@
       var url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)], { type: "image/svg+xml" })), a = document.createElement("a");
       a.href = url; a.download = (current.number || "stand") + ".svg"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
     });
-    $("rf").addEventListener("submit", saveLink); $("rclear").addEventListener("click", function () { pendingLinkOrder = null; $("rf").reset(); pageLoad(null); }); Array.prototype.forEach.call(document.querySelectorAll("#rmode button"), function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-m")); }); }); $("rlook").addEventListener("change", pagePaint); $("rn").addEventListener("input", function () { if (pageMode === "page") pagePaint(); }); pageLoad(null); $("rp").addEventListener("input", previewLink); $("rd").addEventListener("input", previewLink); $("lsearch").addEventListener("input", renderLinks);
+    $("rf").addEventListener("submit", saveLink); $("rlook").addEventListener("change", syncMode); $("rpl").addEventListener("change", syncMode); $("rn").addEventListener("input", function () { if (slugAuto) $("rp").value = this.value.trim() ? freeSlug(this.value, links.map(function (x) { return x.path; })) : ""; syncMode(); }); $("rp").addEventListener("input", function () { slugAuto = !this.value; syncMode(); }); pageLoad(null); $("lsearch").addEventListener("input", renderLinks);
     $("pf").addEventListener("submit", changePw);
     $("csearch").addEventListener("input", renderCust); $("qprint").addEventListener("click", printQueue); $("q3mf").addEventListener("click", queue3mf); $("qdone").addEventListener("click", queueDone);
     Array.prototype.forEach.call(document.querySelectorAll("#range button"), function (b) { b.addEventListener("click", function () { days = +b.getAttribute("data-d"); Array.prototype.forEach.call(document.querySelectorAll("#range button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); renderHome(); }); });

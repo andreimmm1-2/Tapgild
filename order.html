@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0b0b0b">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20x=%221%22%20y=%221%22%20width=%2262%22%20height=%2262%22%20rx=%2215%22%20fill=%22%23111%22%20stroke=%22%23E8B94A%22%20stroke-width=%222%22/%3E%3Cpath%20d=%22M18%2030H46M32%2030V52%22%20stroke=%22%23E8B94A%22%20stroke-width=%227%22%20stroke-linecap=%22round%22%20fill=%22none%22/%3E%3Cpath%20d=%22M24.21%2021.5%20A9%209%200%200%201%2039.79%2021.5%22%20stroke=%22%23E8B94A%22%20stroke-width=%223%22%20stroke-linecap=%22round%22%20fill=%22none%22/%3E%3Cpath%20d=%22M18.14%2018.0%20A16%2016%200%200%201%2045.86%2018.0%22%20stroke=%22%23E8B94A%22%20stroke-width=%222.4%22%20stroke-linecap=%22round%22%20fill=%22none%22%20opacity=%220.6%22/%3E%3C/svg%3E">
-  <meta name="description" content="Order your custom Tapgild tap stand in three steps: choose your pack, design your stand, then confirm.">
+  <meta name="description" content="Order your custom Tapgild tap stand one step at a time: choose your pack, design your stand, then confirm.">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
   <style>
@@ -42,6 +42,9 @@
     @media (max-width: 430px) { .prog .on button span { display: none; } .prog .on button { padding: .25rem; } .wm { font-size: 1.1rem; } .bar { gap: .35rem; padding: 0 .9rem; } .prog li + li::before { width: .55rem; } .back { padding: .3rem .55rem; } }
     @media (max-width: 430px) { .dock #bShuffle { padding: .45rem .6rem; } .dock .go { padding: .65rem .8rem !important; } .dock .go span { display: none; } }
 
+    .stepn { display: none; } @media (max-width: 1240px) { .prog li:not(.on) button span { display: none; } .prog li:not(.on) button { padding: .25rem; } .prog li + li::before { width: 1rem; } }
+    @media (max-width: 760px) { .prog { display: none; } .stepn { display: block; text-align: center; font: 700 .95rem var(--display); white-space: nowrap; } body[data-step="4"] .stepn { visibility: hidden; } }
+    .subn { display: flex; gap: .8rem; flex-wrap: wrap; } #p1 fieldset { margin-top: 1.6rem; } #p1 legend { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.05; }
     .pg { display: none; } body[data-step="1"] #p1, body[data-step="2"] #p2, body[data-step="3"] #p3, body[data-step="4"] #done { display: block; }
     h1 { font-family: var(--display); font-weight: 800; letter-spacing: -.05em; line-height: .95; font-size: clamp(2.4rem, 5vw, 4.4rem); }
     .lead { margin-top: .8rem; color: var(--muted); font-size: 1.3rem; max-width: 38rem; }
@@ -202,10 +205,14 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="bar">
     <a class="wm" href="index.html" aria-label="Tapgild home"><svg class="tgmark" aria-hidden="true" viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="15" fill="#111" stroke="#E8B94A" stroke-width="2"/><path d="M18 30H46M32 30V52" stroke="#E8B94A" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M24.21 21.5 A9 9 0 0 1 39.79 21.5" stroke="#E8B94A" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M19.01 18.5 A15 15 0 0 1 44.99 18.5" stroke="#E8B94A" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.6"/><path d="M13.81 15.5 A21 21 0 0 1 50.19 15.5" stroke="#E8B94A" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.3"/></svg>Tapgild</a>
+    <p class="stepn" id="stepn"></p>
     <ol class="prog" aria-label="Order steps">
-      <li id="pr1" class="on"><button type="button" aria-current="step"><i>1</i><span>Plan and details</span></button></li>
-      <li id="pr2"><button type="button" disabled><i>2</i><span>Design</span></button></li>
-      <li id="pr3"><button type="button" disabled><i>3</i><span>Payment</span></button></li>
+      <li id="pr1"><button type="button"><i>1</i><span>Pack</span></button></li>
+      <li id="pr2"><button type="button"><i>2</i><span>Your shop</span></button></li>
+      <li id="pr3"><button type="button"><i>3</i><span>Your tap</span></button></li>
+      <li id="pr4"><button type="button"><i>4</i><span>Delivery</span></button></li>
+      <li id="pr5"><button type="button"><i>5</i><span>Design</span></button></li>
+      <li id="pr6"><button type="button"><i>6</i><span>Confirm</span></button></li>
     </ol>
     <a class="back" href="index.html">← <span class="hd">Back to </span>site</a>
   </header>
@@ -217,9 +224,9 @@
         <div class="wrap">
           <div>
             <h1 id="h1">Order yours.</h1>
-            <p class="lead">Three quick steps: pick your pack and tell us about your shop, design your stand, then confirm. We send you a proof to approve before anything is printed.</p>
+            <p class="lead" id="lead1">Six quick steps, one thing at a time. We send you a proof to approve before anything is printed, and you pay nothing today.</p>
 
-            <fieldset>
+            <fieldset id="s1">
               <legend>Pick your pack</legend>
               <div class="packs" id="packCards">
                 <label><input type="radio" name="pack" value="stand" checked><span class="pack">
@@ -233,37 +240,21 @@
                 <div class="fld"><span>How many?</span>
                   <div class="qty"><button type="button" id="qm" aria-label="One fewer">−</button><output id="qv" aria-live="polite">1</output><button type="button" id="qp" aria-label="One more">+</button></div>
                   <input type="hidden" name="qty" value="1"></div>
-                <label class="toggle plusbox"><input type="checkbox" name="plan"><span><b class="plus">Plus+</b><small>£5 a month, first 30 days free. Your own page of buttons, timed links, your tap numbers, and changes made for you. <a href="stand.html?demo=1" target="_blank" rel="noopener" style="color:#B79BFF">See an example</a></small></span></label>
+                
               </div>
             </fieldset>
-
-            <fieldset>
-              <legend>About you</legend>
+            <fieldset id="s2" hidden>
+              <legend>Tell us about your shop</legend>
               <div class="row">
                 <label class="fld"><span>Your name <i>*</i></span><input type="text" name="name" autocomplete="name"><em class="err">Please enter your name.</em></label>
                 <label class="fld"><span>Shop or business name <i>*</i></span><input type="text" name="shop" autocomplete="organization"><em class="err">Please enter your shop name.</em></label>
               </div>
-              <div class="row">
-                <label class="fld"><span>Email <i>*</i></span><input type="email" name="email" autocomplete="email"><em class="err">Please enter a valid email.</em></label>
-                <label class="fld"><span>Phone number <i>*</i></span><input type="tel" name="phone" autocomplete="tel"><em class="err">Please enter a UK phone number.</em></label>
-              </div>
               <label class="fld"><span>What kind of business? <i>*</i></span>
                 <select name="trade"><option value="">Choose one</option><option>Barber</option><option>Hair or beauty salon</option><option>Café or restaurant</option><option>Takeaway</option><option>Garage or trades</option><option>Gym or fitness</option><option>Shop or retail</option><option>Other</option></select><em class="err">Please choose one.</em></label>
             </fieldset>
-
-            <fieldset>
-              <legend>Delivery address</legend>
-              <label class="fld"><span>Address line 1 <i>*</i></span><input type="text" name="addr1" autocomplete="address-line1"><em class="err">Please enter your address.</em></label>
-              <label class="fld"><span>Address line 2</span><input type="text" name="addr2" autocomplete="address-line2"></label>
-              <div class="row">
-                <label class="fld"><span>Town or city <i>*</i></span><input type="text" name="city" autocomplete="address-level2"><em class="err">Please enter your town or city.</em></label>
-                <label class="fld"><span>Postcode <i>*</i></span><input type="text" name="postcode" autocomplete="postal-code"><em class="err">Please enter a UK postcode.</em></label>
-              </div>
-            </fieldset>
-
-            <fieldset>
-              <legend>Your tap</legend>
-              <div class="fld" style="margin-bottom:.6rem"><span id="lkQ">What should a tap open?</span><div class="chips" id="lkKind" role="group" aria-labelledby="lkQ"></div></div>
+            <fieldset id="s3" hidden>
+              <legend>What should a tap open?</legend>
+              <div class="fld" style="margin-bottom:.6rem"><span id="lkQ">Pick one. You can change it later.</span><div class="chips" id="lkKind" role="group" aria-labelledby="lkQ"></div></div>
               <div id="lkPlus" class="lkplus" hidden>
                 <b>Your own page comes with <span class="plus">Plus+</span></b>
                 <p>One tap opens a page in your colours with a button for everything: menu, reviews, bookings, guest Wi-Fi. Plus+ is £5 a month, the first 30 days are free, and you can stop whenever you like.</p>
@@ -276,12 +267,26 @@
               </div>
               <label class="fld" id="lkOne"><span id="lkLab">Paste the link <i>*</i></span><input type="text" name="link" id="lkIn" placeholder="e.g. https://instagram.com/cornerbarbers" autocomplete="off" autocapitalize="none" spellcheck="false"><em class="err" id="lkErr">Please fill this in so your stand has somewhere to go.</em></label>
               <p class="hint" id="lkOut" role="status" style="margin:-.4rem 0 1rem;overflow-wrap:anywhere"></p>
+              <label class="toggle plusbox"><input type="checkbox" name="plan"><span><b class="plus">Plus+</b><small>£5 a month, first 30 days free. Your own page of buttons, timed links, your tap numbers, and changes made for you. <a href="stand.html?demo=1" target="_blank" rel="noopener" style="color:#B79BFF">See an example</a></small></span></label>
+            </fieldset>
+            <fieldset id="s4" hidden>
+              <legend>Where do we send it?</legend>
+              <div class="row">
+                <label class="fld"><span>Email <i>*</i></span><input type="email" name="email" autocomplete="email"><em class="err">Please enter a valid email.</em></label>
+                <label class="fld"><span>Phone number <i>*</i></span><input type="tel" name="phone" autocomplete="tel"><em class="err">Please enter a UK phone number.</em></label>
+              </div>
+              <label class="fld"><span>Address line 1 <i>*</i></span><input type="text" name="addr1" autocomplete="address-line1"><em class="err">Please enter your address.</em></label>
+              <label class="fld"><span>Address line 2</span><input type="text" name="addr2" autocomplete="address-line2"></label>
+              <div class="row">
+                <label class="fld"><span>Town or city <i>*</i></span><input type="text" name="city" autocomplete="address-level2"><em class="err">Please enter your town or city.</em></label>
+                <label class="fld"><span>Postcode <i>*</i></span><input type="text" name="postcode" autocomplete="postal-code"><em class="err">Please enter a UK postcode.</em></label>
+              </div>
               <label class="fld"><span>Anything else we should know?</span><textarea name="note" maxlength="1200" placeholder="Opening hours, questions, special requests"></textarea></label>
             </fieldset>
 
             <p class="formerr" id="e1" role="alert"></p>
             <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-            <button class="go" type="submit">Next: design your stand <span aria-hidden="true">→</span></button>
+            <div class="subn"><button class="go ghost" type="button" id="b1back">← Back</button><button class="go" type="submit" id="b1next">Next</button></div>
           </div>
 
           <aside class="sum" aria-label="Your order summary">
@@ -354,8 +359,8 @@
               <button type="button" class="mini" id="bReset">Reset</button>
               <span class="sp"></span>
               <span class="size">3D printed in PLA+</span>
-              <button type="button" class="go ghost" id="b2back">← Details</button>
-              <button type="submit" class="go">Next: payment <span aria-hidden="true">→</span></button>
+              <button type="button" class="go ghost" id="b2back">← Back</button>
+              <button type="submit" class="go" id="b2next">Next</button>
             </div>
           </div>
         </div>
@@ -368,9 +373,11 @@
             <h1>Check it, then confirm.</h1>
             <p class="lead">Read it over. You can change anything before you place the order, and you'll see a proof before any printing.</p>
             <div style="margin-top:2rem">
-              <div class="card"><h2>Your order <button type="button" class="lk" data-goto="1">Change</button></h2><dl id="rOrder"></dl></div>
-              <div class="card"><h2>You and delivery <button type="button" class="lk" data-goto="1">Change</button></h2><dl id="rYou"></dl></div>
-              <div class="card"><h2>Your stand <button type="button" class="lk" data-goto="2">Change</button></h2><dl id="rStk"></dl></div>
+              <div class="card"><h2>Your pack <button type="button" class="lk" data-goto="1">Change</button></h2><dl id="rOrder"></dl></div>
+              <div class="card"><h2>Your shop <button type="button" class="lk" data-goto="2">Change</button></h2><dl id="rYou"></dl></div>
+              <div class="card"><h2>Your tap <button type="button" class="lk" data-goto="3">Change</button></h2><dl id="rTap"></dl></div>
+              <div class="card"><h2>Delivery <button type="button" class="lk" data-goto="4">Change</button></h2><dl id="rDel"></dl></div>
+              <div class="card"><h2>Your stand <button type="button" class="lk" data-goto="5">Change</button></h2><dl id="rStk"></dl></div>
               <div class="card"><h2>How you'd like to pay</h2>
                 <div class="paychoice" id="payBox">
                   <label class="po"><input type="radio" name="pay" value="later" checked><span><b>Pay after I approve my proof</b><small>Nothing is charged now. Once you're happy with the proof, we email you a payment link.</small></span></label>
@@ -424,10 +431,10 @@
     </section>
   </main>
 
-  <script src="config.js?v=20261223j"></script>
-  <script src="sticker.js?v=20261223j"></script>
-  <script src="scene3d.js?v=20261223j"></script>
-  <script src="tappage.js?v=20261223j"></script>
+  <script src="config.js?v=20261223k"></script>
+  <script src="sticker.js?v=20261223k"></script>
+  <script src="scene3d.js?v=20261223k"></script>
+  <script src="tappage.js?v=20261223k"></script>
   <script>
   (function () {
     var S = window.SITE || {}, A = window.StickerArt, f = document.getElementById("f");
@@ -444,20 +451,28 @@
     var payOK = /^https:\/\//i.test(S.paymentLink || "");
 
     /* ---------- steps ---------- */
+    /* the customer sees six steps: 1 to 4 are the parts of step 1, 5 is the design, 6 is the check. "fix" = they came back from the check to change one thing */
+    var sub = 1, fix = false, FLAT = ["Pack", "Your shop", "Your tap", "Delivery", "Design", "Confirm"], TABS = ["look", "colour", "text", "finish"];
+    function flatNow() { return step === 1 ? sub : step + 3; }
+    function goFlat(i) { if (i < 5) { sub = i; goStep(1); } else { if (i === 5) setTab("look"); goStep(i - 3); } }
     function goStep(n) {
-      step = n; reached = Math.max(reached, Math.min(n, 3)); document.body.dataset.step = String(n);
-      [1, 2, 3].forEach(function (i) {
-        var li = $("pr" + i), b = li.querySelector("button"); li.className = n > 3 ? "ok" : i < n ? "ok" : i === n ? "on" : "";
-        b.disabled = !(i < n || (n > 3 && i <= 3)) && i !== n; if (i === n) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
-        b.style.cursor = (i < n && n <= 3) ? "pointer" : "default";
+      step = n; reached = Math.max(reached, Math.min(n, 3)); if (n > 2) fix = false; document.body.dataset.step = String(n); var at = flatNow();
+      FLAT.forEach(function (x, i) {
+        var li = $("pr" + (i + 1)), b = li.querySelector("button"), k = i + 1; li.className = n > 3 || k < at ? "ok" : k === at ? "on" : "";
+        b.disabled = n > 3 || k > at; if (k === at) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); b.style.cursor = k < at && n < 4 ? "pointer" : "default";
       });
+      $("stepn").textContent = "Step " + Math.min(at, 6) + " of 6";
+      if (n === 1) {
+        [1, 2, 3, 4].forEach(function (i) { $("s" + i).hidden = i !== sub; }); $("h1").hidden = $("lead1").hidden = sub !== 1; $("e1").textContent = ""; $("b1back").hidden = sub === 1 || fix; $("b1next").textContent = fix ? "Done" : sub === 4 ? "Next: design your stand" : "Next";
+        var h = sub === 1 ? $("h1") : $("s" + sub).querySelector("legend"); h.setAttribute("tabindex", "-1"); h.style.outline = "0"; h.focus({ preventScroll: true });
+      }
       window.scrollTo(0, 0);
-      if (n === 2) { enterStudio(); } if (n === 3) { buildReview(); }
-      var h = n === 1 ? $("h1") : null; if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+      if (n === 2) { enterStudio(); setTab(tabNow); } if (n === 3) { buildReview(); }
     }
-    [1, 2, 3].forEach(function (i) { $("pr" + i).querySelector("button").addEventListener("click", function () { if (i < step && step <= 3) goStep(i); }); });
-    Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"), function (b) { b.addEventListener("click", function () { goStep(+b.getAttribute("data-goto")); }); });
-    $("b2back").addEventListener("click", function () { goStep(1); }); $("b3back").addEventListener("click", function () { goStep(2); });
+    FLAT.forEach(function (x, i) { $("pr" + (i + 1)).querySelector("button").addEventListener("click", function () { if (step < 4 && i + 1 < flatNow()) { if (step === 3) fix = true; goFlat(i + 1); } }); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"), function (b) { b.addEventListener("click", function () { fix = true; goFlat(+b.getAttribute("data-goto")); }); });
+    $("b1back").addEventListener("click", function () { goFlat(sub - 1); });
+    $("b2back").addEventListener("click", function () { var i = TABS.indexOf(tabNow); if (i > 0) setTab(TABS[i - 1]); else if (fix) goStep(3); else goFlat(4); }); $("b3back").addEventListener("click", function () { goStep(2); });
 
     /* ---------- step 1: summary, qty, validation ---------- */
     function summary() {
@@ -479,7 +494,7 @@
       postcode: function (v) { return /^[A-Za-z]{1,2}\d[A-Za-z\d]?\s*\d[A-Za-z]{2}$/.test(v); },
       link: function (v) { return v.length > 3; }, headline: function (v) { return v.length > 1; }
     };
-    var STEP1 = ["name", "shop", "email", "phone", "trade", "addr1", "city", "postcode", "link"];
+    var ASK = [[], ["name", "shop", "trade"], ["link"], ["email", "phone", "addr1", "city", "postcode"]];
     function check(names) { var first = null; names.forEach(function (n) { var e = f.elements[n], ok = rules[n](val(n)); setBad(e, !ok); if (!ok && !first) first = e; }); return first; }
     Array.prototype.forEach.call(f.elements, function (e) { e.addEventListener("input", function () { if (rules[e.name] && rules[e.name](val(e.name))) setBad(e, false); }); });
 
@@ -651,7 +666,7 @@
     stage.addEventListener("pointerleave", function () { if (tiltEl) { tiltEl.classList.remove("live"); tiltEl.style.transform = ""; } });
     Array.prototype.forEach.call(document.querySelectorAll("[data-view]"), function (b) { b.addEventListener("click", function () { view = b.getAttribute("data-view"); Array.prototype.forEach.call(document.querySelectorAll("[data-view]"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); paintStage(); }); });
 
-    function setTab(t) { tabNow = t; Array.prototype.forEach.call(document.querySelectorAll(".ptabs button"), function (b) { b.setAttribute("aria-selected", b.getAttribute("data-tab") === t ? "true" : "false"); });
+    function setTab(t) { tabNow = t; $("b2next").textContent = fix ? "Done" : { look: "Next: colours", colour: "Next: words", text: "Next: finish", finish: "Next: check it" }[t]; Array.prototype.forEach.call(document.querySelectorAll(".ptabs button"), function (b) { b.setAttribute("aria-selected", b.getAttribute("data-tab") === t ? "true" : "false"); });
       ["look", "colour", "text", "finish"].forEach(function (k) { $("tab-" + k).hidden = k !== t; }); }
     Array.prototype.forEach.call(document.querySelectorAll(".ptabs button"), function (b) { b.addEventListener("click", function () { setTab(b.getAttribute("data-tab")); }); });
 
@@ -685,8 +700,8 @@
     function snapshot() { var o = {}; Array.prototype.forEach.call(f.elements, function (e) { if (e.name && e.type !== "radio") o[e.name] = e.type === "checkbox" ? e.checked : (e.value || "").trim(); }); o.pack = packNow(); o.qty = qtyNow(); if (lkKind === "page") { o.page = PE.get(); o.link = lkFull(); } return o; }
     function buildReview() {
       var o = snapshot(), d = A.clean(D), total = PRICE[o.pack] * o.qty;
-      dlRows($("rOrder"), [["Item", NAMES[o.pack]], ["Quantity", o.qty], ["Items total", gbp(total)], ["Plus+ plan", o.plan ? "Yes, £5 a month after 30 free days" : "No"]]);
-      dlRows($("rYou"), [["Name", o.name], ["Shop", o.shop], ["Business", o.trade], ["Email", o.email], ["Phone", o.phone], ["Deliver to", addrText(o)], ["A tap opens", opens(o)], ["Notes", o.note]]);
+      dlRows($("rOrder"), [["Item", NAMES[o.pack]], ["Quantity", o.qty], ["Items total", gbp(total)]]);
+      dlRows($("rYou"), [["Name", o.name], ["Shop", o.shop], ["Business", o.trade]]); dlRows($("rTap"), [["A tap opens", opens(o)], ["Plus+ plan", o.plan ? "Yes, £5 a month after 30 free days" : "No"]]); dlRows($("rDel"), [["Email", o.email], ["Phone", o.phone], ["Deliver to", addrText(o)], ["Notes", o.note]]);
       dlRows($("rStk"), [["Name", d.headline], ["Small line", d.sub], ["Button line", d.cta], ["Colours", A.colourName(d.bg) + " stand, " + A.colourName(d.accent) + " detail, " + A.colourName(d.text) + " text"], ["Style", d.font + ", " + d.border + " border, " + d.corners + " corners, symbol: " + d.icon]]);
       clear($("r3stk")).appendChild(A.render(d));
       dlRows($("r3dl"), [["Item", o.pack === "bundle" ? "Shop bundle" : "Stand"], ["Quantity", o.qty], ["Plus+ plan", o.plan ? "£5 a month after 30 free days" : "No"]]);
@@ -738,11 +753,11 @@
         .catch(function () { clearTimeout(t); setStatus(false, "Not sent yet", "We couldn't send your order just now. Please keep your order number" + (S.orderEmail ? " and email it to " + S.orderEmail : "") + ". To try again, press Edit my order, then Place my order."); });
     }
 
-    /* ---------- one submit handler for all three steps ---------- */
+    /* ---------- one submit handler for every step ---------- */
     f.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (step === 1) { var first = check(STEP1); if (first) { $("e1").textContent = "Please fill in the highlighted boxes."; $("lkPErr").style.display = lkKind === "page" && !pgOK() ? "block" : "none"; if (first === lkIn && lkKind === "page" && !plusOn()) { $("lkPlus").classList.add("bad"); $("e1").textContent = "Your own page needs Plus+. Add it, or use one link instead."; $("lkPlus").scrollIntoView({ block: "center" }); } else if (first === lkIn && lkKind === "page") { if (!PE.check() && !PE.count()) $("lkKind").scrollIntoView({ block: "center" }); } else first.focus(); return; } $("e1").textContent = ""; $("lkPErr").style.display = "none"; if (lkKind !== "page") { lkIn.value = lkFull(); lkShow(); } keep(); goStep(2); return; }
-      if (step === 2) { if (!rules.headline(D.headline.trim())) { setTab("text"); setBad($("iHead"), true); $("iHead").focus(); return; } keep(); goStep(3); return; }
+      if (step === 1) { var first = check(ASK[sub - 1]); if (first) { $("e1").textContent = "Please fill in the highlighted boxes."; $("lkPErr").style.display = lkKind === "page" && !pgOK() ? "block" : "none"; if (first === lkIn && lkKind === "page" && !plusOn()) { $("lkPlus").classList.add("bad"); $("e1").textContent = "Your own page needs Plus+. Add it, or use one link instead."; $("lkPlus").scrollIntoView({ block: "center" }); } else if (first === lkIn && lkKind === "page") { if (!PE.check() && !PE.count()) $("lkKind").scrollIntoView({ block: "center" }); } else first.focus(); return; } $("e1").textContent = ""; $("lkPErr").style.display = "none"; if (sub === 3 && lkKind !== "page") { lkIn.value = lkFull(); lkShow(); } keep(); if (fix) { for (var z = 1; z < 5; z++) if (check(ASK[z - 1])) { goFlat(z); check(ASK[z - 1]); return; } goStep(3); } else goFlat(sub + 1); return; }
+      if (step === 2) { var ti = TABS.indexOf(tabNow); if (tabNow !== "look" && tabNow !== "colour" && !rules.headline(D.headline.trim())) { setTab("text"); setBad($("iHead"), true); $("iHead").focus(); return; } keep(); if (fix && rules.headline(D.headline.trim()) || ti === 3) goStep(3); else setTab(TABS[ti + 1]); return; }
       if (step === 3) {
         var ok = f.elements.consent.checked; $("consentF").classList.toggle("bad", !ok); $("consentE").style.display = ok ? "none" : "block";
         if (!ok) { $("e3").textContent = "Please tick the box to confirm."; f.elements.consent.focus(); return; } $("e3").textContent = "";
