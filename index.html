@@ -199,6 +199,9 @@
     .pricing { background: radial-gradient(60rem 28rem at 15% 100%, rgba(232, 185, 74, 0.09), transparent 70%), var(--black); }
     .pgrid { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
     .pc { position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 26px; padding: 1.75rem; background: rgba(255, 255, 255, 0.025); }
+    .plus { color: #B79BFF; }
+    .pc.plusc { border-color: rgba(183, 155, 255, .5); background: linear-gradient(180deg, rgba(183, 155, 255, .15), rgba(255, 255, 255, .02)); } .pc.plusc li::before { background: #B79BFF; }
+    .pchip { display: inline-block; vertical-align: .18em; margin-left: .35rem; font: 700 .82rem/1 var(--display); letter-spacing: 0; color: #0b0b0b; background: #B79BFF; border-radius: 999px; padding: .32rem .65rem; }
     .pc.best { border-color: rgba(232, 185, 74, 0.51); background: linear-gradient(180deg, rgba(232, 185, 74, 0.136), rgba(255, 255, 255, 0.02)); }
     .pc .tag { position: absolute; top: -0.7rem; left: 1.5rem; background: var(--accent); color: var(--black); font-family: var(--mono); font-size: 0.72rem; padding: 0.25rem 0.7rem; border-radius: 999px; }
     .pc h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.03em; font-size: 1.3rem; }
@@ -351,6 +354,7 @@
     .mk3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     .mk-acts { position: absolute; z-index: 2; left: 0; right: 0; bottom: 1rem; display: flex; justify-content: center; gap: .5rem; }
     .mk-acts button, .mk-share { font: 700 .92rem var(--display); color: var(--ink); background: rgba(15,15,15,.8); border: 1.5px solid var(--line); border-radius: 999px; padding: .6rem 1.1rem; cursor: pointer; transition: border-color .2s; }
+    @media (max-width: 480px) { .mk-acts { gap: .35rem; } .mk-acts button { font-size: .84rem; padding: .6rem .8rem; } }
     .mk-acts button:hover, .mk-share:hover { border-color: var(--accent); } .mk-acts .main { background: var(--accent); border-color: var(--accent); color: #0b0b0b; }
     .mk-row { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; margin-top: 1.8rem; } .mk-row .mk-go { margin: 0; }
     .mk-row .mk-share { background: none; padding: 1rem 1.4rem; font-size: 1rem; }
@@ -483,7 +487,7 @@
               </div>
               <div class="pfoot"><span class="saved" id="saved">Saved. Live on your stand now.</span><div class="bar"><div class="fill" id="cfill"></div></div></div>
             </div>
-            <p class="cnote">Three examples of many. Send us the new link from your phone or laptop and we change it for you. Included with the £5 a month plan.</p>
+            <p class="cnote">Three examples of many. Send us the new link from your phone or laptop and we change it for you. Included with <span class="plus">Plus+</span>, £5 a month.</p>
           </div>
 
           <div class="cvis" aria-live="polite">
@@ -535,11 +539,11 @@
             </article>
             <article class="fp">
               <div class="fv v-link"><code class="old">instagram.com/cornerbarbers</code><code class="new">cornerbarbers.co.uk/summer-offer</code></div>
-              <h3>Change it any time</h3><p>New month, new link? Send it to us from your phone or laptop and we switch it for you. Nothing to reprint, nothing to stick back on.</p>
+              <h3>Change it any time <span class="pchip">Plus+</span></h3><p>New month, new link? Send it to us from your phone or laptop and we switch it for you. Nothing to reprint, nothing to stick back on.</p>
             </article>
             <article class="fp">
               <div class="fv v-bars"><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>128 taps this month</small></div>
-              <h3>See the taps</h3><p>With the plan you get a private page showing how many people tapped, and when, so you know it's working.</p>
+              <h3>See the taps <span class="pchip">Plus+</span></h3><p>With Plus+ you get a private page showing how many people tapped, and when, so you know it's working.</p>
             </article>
             <article class="fp">
               <div class="fv v-look"><span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span></div>
@@ -552,11 +556,11 @@
 
     <section class="pricing" id="pricing">
       <h2>Custom-made. Priced for it.</h2>
-      <p class="llead">You're paying for a design made for your shop, a proof you approve, and a print made to order, not a generic QR sign. Pay once for the stand. Keep the link free, or add the plan and we'll change it for you whenever you ask.</p>
+      <p class="llead">You're paying for a design made for your shop, a proof you approve, and a print made to order, not a generic QR sign. Pay once for the stand. Keep the link free, or add <span class="plus">Plus+</span> and we'll change it for you whenever you ask.</p>
       <div class="pgrid">
         <article class="pc"><h3>Stand</h3><div class="pr">£20<small> one-off</small></div><ul><li>3D printed stand with your name, colours and symbol</li><li>Proof for you to approve before printing</li><li>NFC tag fitted, made to order</li><li>Opens the link you choose</li><li>No monthly fee</li></ul><a class="cta js-order" href="order.html?pack=stand">Order yours</a></article>
         <article class="pc best"><span class="tag">Best value</span><h3>Shop bundle</h3><div class="pr">£35<small> one-off</small></div><ul><li>2 matching 3D printed stands, each with your name and colours</li><li>NFC tag fitted in both</li><li>Designed once, approved once</li><li>Same link on every one</li></ul><a class="cta js-order" href="order.html?pack=bundle">Order the bundle</a></article>
-        <article class="pc"><h3>Change-it plan</h3><div class="pr">£5<small> a month</small></div><ul><li>Ask us to change the link, any time</li><li>Your own page with your taps: this week, this month, busiest days and hours</li><li>Timed links, like a lunch menu or a weekend offer</li><li>A tap report by email each month</li><li>First 30 days free</li><li>Stop whenever you like. The stand keeps opening your last link.</li></ul><p class="pn">Optional. Add it to any stand.</p></article>
+        <article class="pc plusc"><h3 class="plus">Plus+</h3><div class="pr">£5<small> a month</small></div><ul><li>Ask us to change the link, any time</li><li>Your own page with your taps: this week, this month, busiest days and hours</li><li>Timed links, like a lunch menu or a weekend offer</li><li>A tap report by email each month</li><li>First 30 days free</li><li>Stop whenever you like. The stand keeps opening your last link.</li></ul><p class="pn">Optional. Add it to any stand.</p></article>
       </div>
     </section>
 
@@ -578,11 +582,11 @@
 <div class="qa" data-cat="customers"><button class="q" type="button" aria-expanded="false" aria-controls="a1" id="q1"><span class="qn">02</span><span class="qt">Which phones does it work with?</span><i aria-hidden="true"></i></button><div class="a" id="a1" role="region" aria-labelledby="q1"><div><p>iPhones from the XS and XR (2018) onwards, and most Android phones with NFC switched on. It's the same chip people use to pay with their phone, so if they can do that, they can almost always tap your stand.</p></div></div></div>
 <div class="qa" data-cat="customers"><button class="q" type="button" aria-expanded="false" aria-controls="a2" id="q2"><span class="qn">03</span><span class="qt">Does it need charging?</span><i aria-hidden="true"></i></button><div class="a" id="a2" role="region" aria-labelledby="q2"><div><p>No. There's no battery and nothing to plug in.</p></div></div></div>
 <div class="qa" data-cat="stand"><button class="q" type="button" aria-expanded="false" aria-controls="a3" id="q3"><span class="qn">04</span><span class="qt">What can I make it open?</span><i aria-hidden="true"></i></button><div class="a" id="a3" role="region" aria-labelledby="q3"><div><p>Any web link: your Instagram, a menu, a Wi-Fi details page, a Google review link, a booking form, an offer. You choose when you order.</p></div></div></div>
-<div class="qa" data-cat="stand"><button class="q" type="button" aria-expanded="false" aria-controls="a4" id="q4"><span class="qn">05</span><span class="qt">Can I change where it goes later?</span><i aria-hidden="true"></i></button><div class="a" id="a4" role="region" aria-labelledby="q4"><div><p>Yes. With the £5 a month plan, send us the new link from your private page, from your phone or laptop, and we change it for you. Without the plan, the stand keeps opening the link you started with.</p></div></div></div>
-<div class="qa" data-cat="stand"><button class="q" type="button" aria-expanded="false" aria-controls="a5" id="q5"><span class="qn">06</span><span class="qt">What if I stop paying the monthly plan?</span><i aria-hidden="true"></i></button><div class="a" id="a5" role="region" aria-labelledby="q5"><div><p>The stand carries on working and keeps opening the last link you set. You just can't ask for changes, or see your taps, until you restart the plan.</p></div></div></div>
+<div class="qa" data-cat="stand"><button class="q" type="button" aria-expanded="false" aria-controls="a4" id="q4"><span class="qn">05</span><span class="qt">Can I change where it goes later?</span><i aria-hidden="true"></i></button><div class="a" id="a4" role="region" aria-labelledby="q4"><div><p>Yes. With Plus+ (£5 a month), send us the new link from your private page, from your phone or laptop, and we change it for you. Without it, the stand keeps opening the link you started with.</p></div></div></div>
+<div class="qa" data-cat="stand"><button class="q" type="button" aria-expanded="false" aria-controls="a5" id="q5"><span class="qn">06</span><span class="qt">What if I stop paying for Plus+?</span><i aria-hidden="true"></i></button><div class="a" id="a5" role="region" aria-labelledby="q5"><div><p>The stand carries on working and keeps opening the last link you set. You just can't ask for changes, or see your taps, until you restart Plus+.</p></div></div></div>
 <div class="qa" data-cat="stand"><button class="q" type="button" aria-expanded="false" aria-controls="a6" id="q6"><span class="qn">07</span><span class="qt">Can I put my own logo on it?</span><i aria-hidden="true"></i></button><div class="a" id="a6" role="region" aria-labelledby="q6"><div><p>Not at the moment. Your stand is built from your shop name, your colours and a symbol, so every one prints clean and sharp. You can pick the lettering, border and corners in the designer.</p></div></div></div>
-<div class="qa" data-cat="ordering"><button class="q" type="button" aria-expanded="false" aria-controls="a9" id="q9"><span class="qn">08</span><span class="qt">Why does it cost more than a generic QR stand?</span><i aria-hidden="true"></i></button><div class="a" id="a9" role="region" aria-labelledby="q9"><div><p>Because it isn't generic. Your stand is designed around your brand, you approve a proof before anything is printed, and it's 3D printed to order. The tap link behind it can be changed whenever you like with the plan.</p></div></div></div>
-<div class="qa" data-cat="ordering"><button class="q" type="button" aria-expanded="false" aria-controls="a7" id="q7"><span class="qn">09</span><span class="qt">Is there a contract?</span><i aria-hidden="true"></i></button><div class="a" id="a7" role="region" aria-labelledby="q7"><div><p>No. The stand is a one-off price. The plan is optional, the first 30 days are free, and you can stop whenever you like.</p></div></div></div>
+<div class="qa" data-cat="ordering"><button class="q" type="button" aria-expanded="false" aria-controls="a9" id="q9"><span class="qn">08</span><span class="qt">Why does it cost more than a generic QR stand?</span><i aria-hidden="true"></i></button><div class="a" id="a9" role="region" aria-labelledby="q9"><div><p>Because it isn't generic. Your stand is designed around your brand, you approve a proof before anything is printed, and it's 3D printed to order. The tap link behind it can be changed whenever you like with Plus+.</p></div></div></div>
+<div class="qa" data-cat="ordering"><button class="q" type="button" aria-expanded="false" aria-controls="a7" id="q7"><span class="qn">09</span><span class="qt">Is there a contract?</span><i aria-hidden="true"></i></button><div class="a" id="a7" role="region" aria-labelledby="q7"><div><p>No. The stand is a one-off price. Plus+ is optional, the first 30 days are free, and you can stop whenever you like.</p></div></div></div>
 <div class="qa" data-cat="ordering"><button class="q" type="button" aria-expanded="false" aria-controls="a8" id="q8"><span class="qn">10</span><span class="qt">When will it arrive?</span><i aria-hidden="true"></i></button><div class="a" id="a8" role="region" aria-labelledby="q8"><div><p>We'll confirm delivery timing with you before anything is made.</p></div></div></div>
         </div>
       </div>
@@ -605,9 +609,9 @@
   </main>
 
   <!-- ============ EDIT THESE LATER ============ -->
-  <script src="config.js?v=20261223d"></script>
-  <script src="sticker.js?v=20261223d"></script>
-  <script src="scene3d.js?v=20261223d"></script>
+  <script src="config.js?v=20261223e"></script>
+  <script src="sticker.js?v=20261223e"></script>
+  <script src="scene3d.js?v=20261223e"></script>
 
   <script>
   (function () {
@@ -806,7 +810,7 @@
     if (G.personal) $("mkName").value = D.headline;
     var cv = document.createElement("canvas"); cv.className = "mk3d"; stage.insertBefore(cv, stage.firstChild);
     var v = window.Scene3D && Scene3D.create(cv, { name: "Corner Barbers", small: innerWidth < 821 }), wide = function () { return Math.max(1, .82 / (stage.clientWidth / stage.clientHeight)); };
-    if (v) { tilt.remove(); stage.querySelector(".mk-floor").remove(); $("mkActs").hidden = false; v.set({ yaw: -.45, pitch: .16, dist: 300 * wide(), sy: .06 }).dragSpin(stage); } else cv.remove();
+    if (v) { tilt.remove(); stage.querySelector(".mk-floor").remove(); $("mkActs").hidden = false; $("mkActs").appendChild(Scene3D.sound.button()); v.set({ yaw: -.45, pitch: .16, dist: 300 * wide(), sy: .06 }).dragSpin(stage); } else cv.remove();
     function back() { if (v && v.state.phone) { v.stop(); v.rest({ dist: 300 * wide(), yaw: -.35 }); } }
     function show() { back(); if (v) v.design(D).screen({ shop: D.headline || "Corner Barbers" }); else { tilt.textContent = ""; tilt.appendChild(A.render(Object.assign({}, D, { headline: D.headline || "Corner Barbers" }))); } }
     function chips(id, items, cur, set) { var c = $(id); c.textContent = ""; items.forEach(function (it) { var b = document.createElement("button"); b.type = "button"; b.textContent = it[1]; b.setAttribute("aria-pressed", cur === it[0] ? "true" : "false"); b.addEventListener("click", function () { set(it[0]); }); c.appendChild(b); }); }

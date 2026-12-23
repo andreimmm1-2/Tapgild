@@ -157,10 +157,11 @@
       to: function (o, ms, done) { var from = {}; Object.keys(o).forEach(function (k) { from[k] = st[k]; }); return api.animate(ms || 700, function (t) { Object.keys(o).forEach(function (k) { st[k] = lerp(from[k], o[k], t); }); }, done); },
       /* the whole tap, start to finish: phone comes in, rings, the page opens */
       tap: function (page, done) {
-        var y0 = st.yaw, x0 = st.tx, d0 = st.dist; screen.page = page || screen.page; screen.banner = screen.open = 0; scrDirty = true;
+        var y0 = st.yaw, x0 = st.tx, d0 = st.dist; screen.page = page || screen.page; screen.banner = screen.open = 0; scrDirty = true; var rung = false; sound.arm();
         return api.animate(3400, function (t) {
           var a = ease(Math.min(1, t / .3)), b = ease(Math.max(0, Math.min(1, (t - .56) / .3)));
           st.phone = mixPose(mixPose(PHONE.away, PHONE.tap, a), PHONE.show, b); st.ring = Math.max(0, Math.min(1, (t - .28) / .34)); if (st.ring >= 1) st.ring = 0;
+          if (!rung && t >= .32) { rung = true; sound.play(); }
           st.yaw = lerp(y0, .3, a); st.tx = lerp(x0, 27, b); st.ty = lerp(44, 60, b); st.dist = lerp(d0, Math.max(d0, 430 * (api.fit || 1)), a);
           api.screen({ banner: ease(Math.max(0, Math.min(1, (t - .38) / .12))), open: ease(Math.max(0, Math.min(1, (t - .72) / .18))) });
         }, done, true);
@@ -207,5 +208,23 @@
       return o;
     });
   }
-  window.Scene3D = { create: create, picture: picture, proof: proof, PHONE: PHONE, mix: mixPose, ease: ease };
+  /* One short, soft two-note chime (and a tiny buzz on Android) when a demo tap connects. Only ever after someone presses a button. */
+  var sound = (function () {
+    var ctx = null, off = false, KEY = "tg-sound"; try { off = localStorage.getItem(KEY) === "off"; } catch (e) {}
+    function arm() { if (off) return; try { var A = window.AudioContext || window.webkitAudioContext; if (A && !ctx) ctx = new A(); if (ctx && ctx.state === "suspended") ctx.resume(); } catch (e) {} }
+    function play() {
+      if (off) return; try { var ua = navigator.userActivation; if (navigator.vibrate && (!ua || ua.hasBeenActive)) navigator.vibrate(25); } catch (e) {}
+      if (!ctx || ctx.state !== "running") return;
+      var t = ctx.currentTime + .01; [[587.33, 0], [880, .11]].forEach(function (n) {
+        var o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine"; o.frequency.value = n[0]; g.gain.setValueAtTime(.0001, t + n[1]); g.gain.exponentialRampToValueAtTime(.07, t + n[1] + .015); g.gain.exponentialRampToValueAtTime(.0001, t + n[1] + .38); o.connect(g); g.connect(ctx.destination); o.start(t + n[1]); o.stop(t + n[1] + .4);
+      });
+    }
+    function button() {
+      var b = document.createElement("button"); b.type = "button";
+      function p() { b.textContent = off ? "Sound off" : "Sound on"; b.setAttribute("aria-label", off ? "Turn the tap sound on" : "Turn the tap sound off"); }
+      b.addEventListener("click", function () { off = !off; try { if (off) localStorage.setItem(KEY, "off"); else localStorage.removeItem(KEY); } catch (e) {} p(); if (!off) { arm(); setTimeout(play, 60); } }); p(); return b;
+    }
+    return { arm: arm, play: play, button: button, get off() { return off; } };
+  })();
+  window.Scene3D = { sound: sound, create: create, picture: picture, proof: proof, PHONE: PHONE, mix: mixPose, ease: ease };
 })();

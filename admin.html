@@ -34,6 +34,7 @@
     .msg { margin-top:0.8rem; font-size:0.9rem; min-height:1.2em; } .msg.err { color:var(--bad); } .msg.ok { color:var(--ok); }
     .card { background:var(--panel); border:1px solid var(--line); border-radius:1rem; padding:1.1rem 1.2rem; }
     .card h3 { font-size:1.05rem; margin-bottom:0.6rem; }
+    .plus { color:#6D45D9; font-weight:700; }
     .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; }
     .cols { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr); gap:1rem; align-items:start; }
     .stack { display:grid; gap:1rem; }
@@ -456,7 +457,7 @@
             <input id="rd" placeholder="https://instagram.com/cornerbarbers" autocapitalize="none" spellcheck="false">
             <div class="grid2">
               <div><label for="rm">Customer's email (for their monthly report)</label><input id="rm" type="email" maxlength="120" placeholder="owner@shop.co.uk" autocapitalize="none" spellcheck="false"></div>
-              <div><label class="keep"><input type="checkbox" id="rpl"> <span>On the Change-it plan. This switches on their My stand page.</span></label></div>
+              <div><label class="keep"><input type="checkbox" id="rpl"> <span>On the <span class="plus">Plus+</span> plan. This switches on their My stand page.</span></label></div>
             </div>
             <p class="note" id="rprev" style="margin:.5rem 0 0"></p>
             <p><button class="primary" type="submit">Save link</button> <button type="button" id="rclear">Clear</button></p>
@@ -542,7 +543,7 @@
             <div class="card"><h3>Automatic emails</h3>
               <label class="keep" style="margin-top:0"><input type="checkbox" id="setSummary"> <span>Send me a summary every morning (about 7:30) of orders that need something</span></label>
               <label class="keep"><input type="checkbox" id="setRemind"> <span>Remind customers who haven't approved their proof (after 2 days) or paid (after 3 days). At most two reminders each.</span></label>
-              <label class="keep"><input type="checkbox" id="setReports"> <span>Email shops on the Change-it plan their tap report on the 1st of each month (needs their email on the tap link)</span></label>
+              <label class="keep"><input type="checkbox" id="setReports"> <span>Email shops on the <span class="plus">Plus+</span> plan their tap report on the 1st of each month (needs their email on the tap link)</span></label>
               <p class="note" id="setMsg" style="margin:.6rem 0 0" role="status"></p>
               <p class="note" style="margin:.3rem 0 0">Reminders use fixed wording and only go to the customer's own email. They are off until you switch them on.</p>
             </div>
@@ -557,10 +558,10 @@
   <div id="pal" hidden role="dialog" aria-modal="true" aria-label="Search"><div class="box"><input id="palq" type="search" placeholder="Search orders, customers, tap links or pages" autocomplete="off" aria-label="Search"><ul id="pall" role="listbox"></ul></div></div>
   <div id="printArea" aria-hidden="true"></div>
 
-  <script src="config.js?v=20261223d"></script>
-  <script src="sticker.js?v=20261223d"></script>
-  <script src="stand3d.js?v=20261223d"></script>
-  <script src="scene3d.js?v=20261223d"></script>
+  <script src="config.js?v=20261223e"></script>
+  <script src="sticker.js?v=20261223e"></script>
+  <script src="stand3d.js?v=20261223e"></script>
+  <script src="scene3d.js?v=20261223e"></script>
   <script>
   (function () {
     var S = window.SITE || {}, BASE = (S.supabaseUrl || "").replace(/\/+$/, ""), KEY = S.supabaseAnonKey || "";
@@ -599,7 +600,7 @@
     function shop(o) { return D(o).shop || ""; }
     function qty(o) { return Math.max(1, Number(D(o).qty) || 1); }
     function value(o) { return (PRICE[D(o).pack] || 0) * qty(o); }
-    function itemText(o) { var d = D(o); return (d.pack === "bundle" ? "Shop bundle" : "Stand") + " × " + qty(o) + (d.plan ? " + plan" : ""); }
+    function itemText(o) { var d = D(o); return (d.pack === "bundle" ? "Shop bundle" : "Stand") + " × " + qty(o) + (d.plan ? " \u00b7 Plus+" : ""); }
     function addr(o) { var d = D(o); return [d.addr1, d.addr2, d.city, (d.postcode || "").toUpperCase()].filter(Boolean).join("\n"); }
     function copy(text, ok) { if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { toast(ok || "Copied", "ok"); }, function () { toast("Couldn't copy", "err"); }); else toast("Couldn't copy", "err"); }
 
@@ -756,7 +757,7 @@
     }
     function csvCell(v) { v = v == null ? "" : String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }
     function exportCsv() {
-      var head = ["Number", "Status", "Received", "Name", "Shop", "Email", "Phone", "Address", "Pack", "Qty", "Total", "Monthly plan", "Stand style", "Stand name", "First link", "Customer note", "Admin note"];
+      var head = ["Number", "Status", "Received", "Name", "Shop", "Email", "Phone", "Address", "Pack", "Qty", "Total", "Plus+ plan", "Stand style", "Stand name", "First link", "Customer note", "Admin note"];
       var rows = [head].concat(visible.map(function (o) { var d = D(o), g = d.design || {}; return [o.number, o.status, o.created_at, d.name, d.shop, d.email, d.phone, addr(o).replace(/\n/g, ", "), d.pack, qty(o), value(o), d.plan ? "yes" : "no", d.style, g.headline, d.link, d.note, o.admin_note]; }));
       var blob = new Blob(["\ufeff" + rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n")], { type: "text/csv" }), url = URL.createObjectURL(blob), a = document.createElement("a");
       a.href = url; a.download = "tapgild-orders-" + new Date().toISOString().slice(0, 10) + ".csv"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
@@ -820,7 +821,7 @@
       var tr = function (cur, prev, fmtf) { var d = cur - prev; if (!d) return ["same as last week", false]; return [(d > 0 ? "\u25B2 " : "\u25BC ") + fmtf(Math.abs(d)) + " vs last week", d < 0]; };
       K(c["new"] || 0, "New orders", C[3], go2("new"), [w1.n + " this week \u00B7 " + tr(w1.n, w0.n, String)[0], tr(w1.n, w0.n, String)[1]]); K(gbp(rev), "Order value", C[1], null, tr(w1.r, w0.r, gbp)); K(live.length ? gbp(Math.round(rev / live.length)) : "£0", "Average order", C[2]);
       K(c["paid"] || 0, "To print", C[4], function () { go("queue"); }); K(shipped, "Shipped", C[5], go2("shipped")); K(taps, "Taps so far", C[0], function () { go("links"); }, links.length + " links");
-      K(live.length ? Math.round(planN / live.length * 100) + "%" : "0%", "Took the monthly plan", C[3]);
+      K(live.length ? Math.round(planN / live.length * 100) + "%" : "0%", "Took Plus+", C[3]);
       if (reqs.length) K(reqs.length, "Link requests", C[0], function () { go("links"); }, "from shops");
       kpiAnimated = true;
       /* range */
@@ -967,7 +968,7 @@
       kvRow(c, "Email", d.email, d.email ? "mailto:" + d.email : null); kvRow(c, "Phone", d.phone, d.phone ? "tel:" + String(d.phone).replace(/[^\d+]/g, "") : null);
       c = clear($("dcust2")); kvRow(c, "Deliver to", addr(o)); kvRow(c, "First link", d.link, /^https?:\/\//i.test(d.link || "") ? d.link : null); kvRow(c, "Customer note", d.note);
       var od = clear($("dorder")); kvRow(od, "Received", fmt(o.created_at) + " (" + ago(o.created_at) + ")"); kvRow(od, "Item", d.pack === "bundle" ? "Shop bundle (2 stands)" : "3D printed stand");
-      kvRow(od, "Quantity", String(qty(o))); kvRow(od, "Items total", gbp(value(o))); kvRow(od, "Monthly plan", d.plan ? "Yes, £5 a month after 30 free days" : "No"); kvRow(od, "Payment", d.payment === "card" ? "Chose to pay by card now" : d.payment ? "Pay after proof approval" : "");
+      kvRow(od, "Quantity", String(qty(o))); kvRow(od, "Items total", gbp(value(o))); kvRow(od, "Plus+ plan", d.plan ? "Yes, £5 a month after 30 free days" : "No"); kvRow(od, "Payment", d.payment === "card" ? "Chose to pay by card now" : d.payment ? "Pay after proof approval" : "");
       var art = clear($("dsvg")), dd = clear($("ddesign")), hasD = d.design && typeof d.design === "object"; show("dart", !!hasD); show("dnoart", !hasD);
       if (hasD) { var cl = StickerArt.clean(d.design); art.appendChild(StickerArt.render(cl));
         kvRow(dd, "Name", cl.headline); kvRow(dd, "Small line", cl.sub); kvRow(dd, "Button line", cl.cta); kvRow(dd, "Stand colour", colourLabel(cl.bg)); kvRow(dd, "Detail colour", colourLabel(cl.accent)); kvRow(dd, "Text colour", colourLabel(cl.text)); kvRow(dd, "Style", cl.font + ", border " + cl.border + ", " + cl.corners + " corners, symbol " + cl.icon); }

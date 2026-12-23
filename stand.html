@@ -38,6 +38,7 @@
     [hidden] { display: none !important; }
     @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
     main { padding-top: clamp(1.6rem, 4vw, 3rem); }
+    .plus { color: #B79BFF; }
     .live { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--mono); font-size: .85rem; color: var(--muted); margin-top: 1rem; overflow-wrap: anywhere; }
     .dot { width: .6rem; height: .6rem; border-radius: 50%; background: #6fcf8f; flex: none; } .dot.off { background: #f0a79a; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin-top: 2rem; }
@@ -79,7 +80,7 @@
     <div id="live" class="live" hidden><span class="dot" id="dot"></span><span id="livet"></span></div>
     <div id="nop" class="card" hidden style="margin-top:2rem;max-width:46rem">
       <h2>Your stand is working</h2>
-      <p>Tapping it opens your link, as normal. This page is part of the Change-it plan: monthly tap counts, the busiest days and hours, timed links, and changes to your link made for you. It's &pound;5 a month with the first 30 days free, and you can stop whenever you like.</p>
+      <p>Tapping it opens your link, as normal. This page is part of the <span class="plus">Plus+</span> plan: monthly tap counts, the busiest days and hours, timed links, and changes to your link made for you. It's &pound;5 a month with the first 30 days free, and you can stop whenever you like.</p>
       <p>To start, just reply to any email from us and say so.</p>
     </div>
     <div id="pro" hidden>

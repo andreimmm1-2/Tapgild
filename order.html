@@ -80,7 +80,8 @@
     .tag { position: absolute; top: .9rem; right: .9rem; font-family: var(--mono); font-size: .68rem; color: #0b0b0b; background: var(--accent); border-radius: 999px; padding: .15rem .6rem; }
     .qty { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; } .qty button { width: 2.8rem; height: 2.8rem; background: transparent; border: 0; color: var(--ink); font-size: 1.4rem; cursor: pointer; } .qty button:hover { background: rgba(255,255,255,.08); } .qty output { min-width: 2.6rem; text-align: center; font-family: var(--mono); font-size: 1.1rem; }
     .toggle { display: flex; gap: 1rem; align-items: center; border: 1.5px solid var(--line); border-radius: 18px; padding: 1rem 1.2rem; cursor: pointer; transition: border-color .25s, background .25s; } .toggle:has(input:checked) { border-color: var(--accent); background: rgba(232,185,74,.1); }
-    .toggle input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); flex: none; } .toggle b { font-family: var(--display); } .toggle small { display: block; font-family: var(--mono); font-size: .74rem; color: var(--muted); }
+    .plus { color: #B79BFF; } .plusbox { border-color: rgba(183,155,255,.45); background: rgba(183,155,255,.06); } .plusbox:has(input:checked) { border-color: #B79BFF; background: rgba(183,155,255,.16); }
+    .toggle input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); flex: none; } .plusbox input { accent-color: #B79BFF; } .toggle b { font-family: var(--display); } .toggle small { display: block; font-family: var(--mono); font-size: .74rem; color: var(--muted); }
 
     .sum { position: sticky; top: calc(var(--hdr) + 1.3rem); border: 1px solid var(--line); border-radius: 26px; padding: 1.5rem; background: linear-gradient(180deg, rgba(232,185,74,.11), rgba(255,255,255,.02) 60%); }
     .sum h2, .card h2 { font-family: var(--display); font-weight: 800; letter-spacing: -.04em; font-size: 1.5rem; }
@@ -149,6 +150,7 @@
     .tapdemo.run .scr { opacity: 1; }
     @keyframes approach { 0% { transform: translate(0,0) rotate(10deg); } 40% { transform: translate(-96%,-110%) rotate(-4deg); } 62% { transform: translate(-96%,-110%) rotate(-4deg); } 100% { transform: translate(-30%,-8%) rotate(4deg) scale(1.08); } }
     @keyframes ripple { 0% { transform: scale(.3); opacity: .9; } 100% { transform: scale(3.6); opacity: 0; } }
+    .sndbtn.mini { position: absolute; left: .8rem; top: .8rem; z-index: 4; background: rgba(11,11,11,.85); }
     .tapbtn { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 4; }
     .dock { display: flex; align-items: center; gap: .5rem; padding: .85rem 1.3rem; border-top: 1px solid var(--line); background: rgba(12,12,12,.92); flex-wrap: nowrap; white-space: nowrap; }
     .dock .mini { padding: .45rem .75rem; } @media (max-width: 1500px) { .dock .size { display: none; } }
@@ -229,7 +231,7 @@
                 <div class="fld"><span>How many?</span>
                   <div class="qty"><button type="button" id="qm" aria-label="One fewer">−</button><output id="qv" aria-live="polite">1</output><button type="button" id="qp" aria-label="One more">+</button></div>
                   <input type="hidden" name="qty" value="1"></div>
-                <label class="toggle"><input type="checkbox" name="plan"><span><b>Change-it plan</b><small>£5 a month, first 30 days free. Ask us to change where your tap goes any time, and see your taps on your own page.</small></span></label>
+                <label class="toggle plusbox"><input type="checkbox" name="plan"><span><b class="plus">Plus+</b><small>£5 a month, first 30 days free. Ask us to change where your tap goes any time, and see your taps on your own page.</small></span></label>
               </div>
             </fieldset>
 
@@ -275,7 +277,7 @@
             <dl>
               <div><dt>Item</dt><dd id="sItem">Stand</dd></div>
               <div><dt>Quantity</dt><dd id="sQty">1</dd></div>
-              <div><dt>Monthly plan</dt><dd id="sPlan">No</dd></div>
+              <div><dt class="plus">Plus+ plan</dt><dd id="sPlan">No</dd></div>
             </dl>
             <div class="tot"><span>Items total</span><b id="sTot">£20</b></div>
             <p>Delivery cost and timing are confirmed with you before anything is made. Nothing is charged on this page.</p>
@@ -409,9 +411,9 @@
     </section>
   </main>
 
-  <script src="config.js?v=20261223d"></script>
-  <script src="sticker.js?v=20261223d"></script>
-  <script src="scene3d.js?v=20261223d"></script>
+  <script src="config.js?v=20261223e"></script>
+  <script src="sticker.js?v=20261223e"></script>
+  <script src="scene3d.js?v=20261223e"></script>
   <script>
   (function () {
     var S = window.SITE || {}, A = window.StickerArt, f = document.getElementById("f");
@@ -573,7 +575,7 @@
       } else if (view === "stand") {
         tiltEl = null; if (scene3d(sc)) { v3.rest({ dist: 300 * fit3() }); $("hintfloat").textContent = "Drag to spin it. Drawn to scale from the print file. Real plastic colours can look a little different."; } else { sc.appendChild(standScene()); $("hintfloat").textContent = "An illustration. Your real stand may look a little different."; }
       } else {
-        tiltEl = null; if (scene3d(sc)) { var again = function () { v3.rest({ yaw: -.4, dist: 300 * fit3() }); if (matchMedia("(prefers-reduced-motion: reduce)").matches) v3.set({ yaw: .3, tx: 27, ty: 60, dist: 430 * fit3(), phone: Scene3D.PHONE.show }).screen({ banner: 1, open: 1 }); else v3.tap(); }, tb = el("button", "Tap it again", "go tapbtn"); tb.type = "button"; tb.style.margin = "0"; tb.style.padding = ".6rem 1.4rem"; tb.addEventListener("click", again); sc.appendChild(tb); again(); $("hintfloat").textContent = ""; } else { sc.appendChild(tapScene()); $("hintfloat").textContent = ""; }
+        tiltEl = null; if (scene3d(sc)) { var again = function () { v3.rest({ yaw: -.4, dist: 300 * fit3() }); if (matchMedia("(prefers-reduced-motion: reduce)").matches) v3.set({ yaw: .3, tx: 27, ty: 60, dist: 430 * fit3(), phone: Scene3D.PHONE.show }).screen({ banner: 1, open: 1 }); else v3.tap(); }, tb = el("button", "Tap it again", "go tapbtn"); tb.type = "button"; tb.style.margin = "0"; tb.style.padding = ".6rem 1.4rem"; tb.addEventListener("click", again); sc.appendChild(tb); var sb = Scene3D.sound.button(); sb.className = "mini sndbtn"; sc.appendChild(sb); again(); $("hintfloat").textContent = ""; } else { sc.appendChild(tapScene()); $("hintfloat").textContent = ""; }
       }
     }
     /* one live 3D view, reused by "Spin in 3D" and "Tap test" */
@@ -658,11 +660,11 @@
     function snapshot() { var o = {}; Array.prototype.forEach.call(f.elements, function (e) { if (e.name && e.type !== "radio") o[e.name] = e.type === "checkbox" ? e.checked : (e.value || "").trim(); }); o.pack = packNow(); o.qty = qtyNow(); return o; }
     function buildReview() {
       var o = snapshot(), d = A.clean(D), total = PRICE[o.pack] * o.qty;
-      dlRows($("rOrder"), [["Item", NAMES[o.pack]], ["Quantity", o.qty], ["Items total", gbp(total)], ["Monthly plan", o.plan ? "Yes, £5 a month after 30 free days" : "No"]]);
+      dlRows($("rOrder"), [["Item", NAMES[o.pack]], ["Quantity", o.qty], ["Items total", gbp(total)], ["Plus+ plan", o.plan ? "Yes, £5 a month after 30 free days" : "No"]]);
       dlRows($("rYou"), [["Name", o.name], ["Shop", o.shop], ["Business", o.trade], ["Email", o.email], ["Phone", o.phone], ["Deliver to", addrText(o)], ["First link", o.link], ["Notes", o.note]]);
       dlRows($("rStk"), [["Name", d.headline], ["Small line", d.sub], ["Button line", d.cta], ["Colours", "Background " + d.bg + ", accent " + d.accent + ", text " + d.text], ["Style", d.font + ", " + d.border + " border, " + d.corners + " corners, symbol: " + d.icon]]);
       clear($("r3stk")).appendChild(A.render(d));
-      dlRows($("r3dl"), [["Item", o.pack === "bundle" ? "Shop bundle" : "Stand"], ["Quantity", o.qty], ["Monthly plan", o.plan ? "£5 a month after 30 free days" : "No"]]);
+      dlRows($("r3dl"), [["Item", o.pack === "bundle" ? "Shop bundle" : "Stand"], ["Quantity", o.qty], ["Plus+ plan", o.plan ? "£5 a month after 30 free days" : "No"]]);
       $("r3tot").textContent = gbp(total);
       var nowIn = f.elements.pay[1]; nowIn.disabled = !payOK; $("payNowS").textContent = payOK ? "You'll get a secure card payment page after we receive your order." : "Not switched on yet. For now we email you a payment link after you approve your proof.";
       if (!payOK && nowIn.checked) f.elements.pay[0].checked = true;
@@ -675,7 +677,7 @@
       return "TG-" + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + s;
     }
     function rowsFor(o) {
-      var rows = [["Item", NAMES[o.pack]], ["Quantity", o.qty], ["Items total", gbp(PRICE[o.pack] * o.qty)], ["Monthly plan", o.plan ? "Yes, £5 a month after 30 free days" : "No"], ["Payment", o.payment === "card" ? "Pay by card now" : "Pay after proof approval"],
+      var rows = [["Item", NAMES[o.pack]], ["Quantity", o.qty], ["Items total", gbp(PRICE[o.pack] * o.qty)], ["Plus+ plan", o.plan ? "Yes, £5 a month after 30 free days" : "No"], ["Payment", o.payment === "card" ? "Pay by card now" : "Pay after proof approval"],
         ["Name", o.name], ["Shop", o.shop], ["Business type", o.trade], ["Email", o.email], ["Phone", o.phone], ["Deliver to", addrText(o)],
         ["Stand design", o.style], ["Stand name", o.design.headline], ["Small line", o.design.sub || "(none)"], ["Button line", o.design.cta || "(none)"],
         ["Colours", "Background " + o.design.bg + ", accent " + o.design.accent + ", text " + o.design.text],
