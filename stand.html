@@ -66,6 +66,10 @@
     select, input[type=url], input[type=text] { font: inherit; font-family: var(--mono); font-size: .95rem; color: var(--ink); background: #141414; border: 1px solid var(--line); border-radius: .6rem; padding: .7rem .9rem; width: 100%; margin-top: .4rem; }
     select:focus, input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(232, 185, 74, .25); }
     .card textarea { min-height: 5.5rem; }
+    .kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: 1rem; } .kinds button, .days button { margin: 0; background: transparent; color: var(--ink); border: 1.5px solid var(--line); } .kinds button { border-radius: 1rem; padding: .85rem 1rem; text-align: left; font-size: 1rem; line-height: 1.2; } .kinds small { display: block; font-family: var(--serif); font-weight: 400; font-size: .98rem; color: var(--muted); margin-top: .25rem; }
+    .kinds button[aria-pressed="true"], .days button[aria-pressed="true"] { border-color: var(--accent); background: rgba(232, 185, 74, .13); } .days { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; } .days button { font-size: .88rem; padding: .5rem .8rem; } .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; } input[type=time], input[type=date] { font: inherit; font-family: var(--mono); font-size: 1rem; color: var(--ink); background: #141414; border: 1px solid var(--line); border-radius: .6rem; padding: .65rem .6rem; width: 100%; min-width: 0; margin-top: .4rem; }
+    .phone { width: min(100%, 21rem); height: 30rem; overflow: auto; margin-top: 1rem; border: 7px solid #1d1d1d; border-radius: 2.2rem; background: #141414; } #ed { margin-top: 1rem; } #fmsg { margin-top: .8rem; min-height: 1.4em; font-size: 1.05rem; color: #f0a79a; } #fmsg.ok { color: #6fcf8f; } .card .tpe button { margin-top: 0; }
+    @media (max-width: 420px) { .kinds { grid-template-columns: 1fr; } input[type=time], input[type=date] { font-size: .9rem; } }
     .fine { color: var(--muted); font-size: .95rem; margin-top: 1.4rem; max-width: 52rem; }
     #msg.ok { color: #6fcf8f; }
     @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
@@ -94,16 +98,23 @@
             <p class="sub" style="margin-top:1rem">Based on the last 90 days.</p></div>
         </div>
         <div>
-          <div class="card"><h3>What your stand opens</h3><p class="sub">Right now, unless a timed link below applies:</p><ul class="list"><li id="cur"></li></ul>
+          <div class="card"><h3>What your stand opens</h3><p class="sub">Right now, unless a timed link below applies:</p><ul class="list"><li id="cur"></li></ul><div class="phone" id="mypage" hidden></div>
             <div id="schedw" hidden><p class="sub" style="margin-top:1.2rem">Timed links</p><ul class="list" id="sched"></ul></div></div>
-          <div class="card"><h3>Ask us for a change</h3><p class="sub">Tell us what you want and we'll do it for you, then email you.</p>
+          <div class="card"><h3>Change something</h3><p class="sub">Pick what you want. We check it, make it live and email you.</p>
             <form id="rf" novalidate>
-              <label for="kind">What do you need?</label>
-              <select id="kind"><option value="change">Change my link</option><option value="schedule">Set a timed link (for example a lunch menu)</option><option value="other">Something else</option></select>
-              <div id="lw"><label for="dest">New link</label><input id="dest" type="url" inputmode="url" maxlength="500" placeholder="https://" autocapitalize="none" spellcheck="false"></div>
+              <div class="kinds" id="kinds" role="group" aria-label="What do you want to change?"></div>
+              <div id="w-page" hidden><div id="ed"></div><p class="sub" style="margin-top:1.2rem">How it will look</p><div class="phone" id="pv"></div></div>
+              <div id="w-link" hidden><label for="dest" id="dl2">New link</label><input id="dest" type="text" inputmode="url" maxlength="500" placeholder="yourshop.co.uk/menu" autocapitalize="none" spellcheck="false"></div>
+              <div id="w-when" hidden>
+                <label for="slabel">What is it?</label><input id="slabel" type="text" maxlength="60" placeholder="Lunch menu">
+                <label>Which days? (none picked = every day)</label><div class="days" id="sdays" role="group" aria-label="Days"></div>
+                <div class="two"><div><label for="sfrom">From</label><input id="sfrom" type="time"></div><div><label for="sto">Until</label><input id="sto" type="time"></div>
+                <div><label for="sstart">First day (optional)</label><input id="sstart" type="date"></div><div><label for="send1">Last day (optional)</label><input id="send1" type="date"></div></div>
+              </div>
               <label for="note" id="nl">Anything we should know? (optional)</label>
               <textarea id="note" maxlength="1000"></textarea>
-              <button id="send" type="submit">Send request</button>
+              <button id="send" type="submit">Send it to us</button>
+              <p id="fmsg" role="status"></p>
             </form>
             <ul class="list" id="reqs" style="margin-top:1.2rem"></ul></div>
         </div>
@@ -111,7 +122,8 @@
       <p class="fine">We count each tap and note the day and time. We don't record who tapped, and we keep these counts for 24 months. Times are UK time.</p>
     </div>
   </main>
-  <script src="config.js"></script>
+  <script src="config.js?v=20261223f"></script>
+  <script src="tappage.js?v=20261223f"></script>
   <script>
   (function () {
     var S = window.SITE || {}, $ = function (id) { return document.getElementById(id); };
@@ -144,9 +156,9 @@
     function stat(n, label, extra, down) { var s = el("div", null, "stat"); s.appendChild(el("b", String(n))); s.appendChild(el("span", label)); if (extra) s.appendChild(el("em", extra, down ? "down" : "")); return s; }
     function pct(a, b) { if (!b) return ""; var p = Math.round(Math.abs(a - b) / b * 100); return (a >= b ? "\u25B2 " : "\u25BC ") + p + "% on the " + "week before"; }
     function render(v) {
-      var st = v.stats || {}, shop = v.shop || "Your stand";
+      var st = v.stats || {}, shop = v.shop || "Your stand", pg = TapPage.clean(v.page); view = v;
       $("h").textContent = shop; $("lead").textContent = "Your tap stand, at a glance.";
-      $("live").hidden = false; $("dot").className = "dot" + (v.active ? "" : " off"); $("livet").textContent = (v.active ? "Live. " : "Switched off. ") + "tapping opens " + (v.destination || "");
+      $("live").hidden = false; $("dot").className = "dot" + (v.active ? "" : " off"); $("livet").textContent = (v.active ? "Live. " : "Switched off. ") + (pg.items.length ? "Tapping opens your page: " + TapPage.names(pg) : "Tapping opens " + (v.destination || ""));
       var sb = $("stats"); while (sb.firstChild) sb.removeChild(sb.firstChild);
       var pm = Number(st.prev_month) || 0, lm = Number(st.last_month) || 0;
       sb.appendChild(stat(st.month || 0, "Taps in " + (st.month_name || "this month")));
@@ -161,13 +173,15 @@
       var aw = $("aw"); while (aw.firstChild) aw.removeChild(aw.firstChild); DN.forEach(function (d) { aw.appendChild(el("span", d)); });
       bars($("ch"), hr, tot >= 10 ? bh : -1, function (i, n) { return hourName(i) + ": " + n; });
       $("ins").textContent = tot >= 10 ? "Your busiest day is " + DL[bd] + ", and your busiest hour is around " + hourName(bh) + "." : "Not enough taps yet to spot a pattern. It shows up after about 10 taps.";
-      $("cur").textContent = v.destination || "";
+      $("cur").textContent = pg.items.length ? "Your page: " + TapPage.names(pg) : v.destination || "";
+      $("mypage").hidden = !pg.items.length; if (pg.items.length) { $("mypage").textContent = ""; $("mypage").appendChild(TapPage.render(pg, { shop: v.shop, preview: true })); }
+      if (!PE.touched) { var g = TapPage.guess(v.destination); PE.set(pg.items.length ? pg : { items: g ? [g] : [] }); prev(); }
       var sc = (v.schedules || []).filter(function (s) { return s.active; }), sl = $("sched"); while (sl.firstChild) sl.removeChild(sl.firstChild);
       sc.forEach(function (s) { var li = el("li", s.destination); li.appendChild(el("small", (s.label ? s.label + ": " : "") + when(s))); sl.appendChild(li); });
       $("schedw").hidden = !sc.length;
       var rl = $("reqs"); while (rl.firstChild) rl.removeChild(rl.firstChild);
       (v.requests || []).forEach(function (r) {
-        var t = r.kind === "change" ? "Change link" : r.kind === "schedule" ? "Timed link" : "Request", li = el("li", t);
+        var t = r.kind === "change" ? "Change link" : r.kind === "schedule" ? "Timed link" : r.kind === "page" ? "New buttons" : "Request", li = el("li", t);
         li.appendChild(el("span", r.status === "done" ? "Done" : "Waiting", "tag " + (r.status === "done" ? "done" : "open")));
         var d = new Date(r.created_at); li.appendChild(el("small", (r.new_destination ? r.new_destination + " \u00B7 " : "") + d.getDate() + " " + MONTHS[d.getMonth()]));
         rl.appendChild(li);
@@ -183,28 +197,44 @@
         $("nop").hidden = true; $("pro").hidden = false; render(v); return v;
       });
     }
+    /* ---- the change form ---- */
+    var KINDS = [["page", "My buttons", "Add, change or reorder"], ["change", "Just one link", "A tap opens one thing"], ["schedule", "A timed link", "Like a lunch menu"], ["other", "Something else", "Tell us in your words"]], kind = "page", days = {}, view = null;
+    var PE = TapPage.editor($("ed"), { onchange: prev });
+    function prev() { var g = PE.get(), b = $("pv"), old = view && TapPage.clean(view.page).look; b.textContent = ""; b.appendChild(TapPage.render({ items: g.items.filter(function (i) { return i.u || i.k === "wifi"; }), look: old }, { shop: (view && view.shop) || "Your shop", preview: true })); }
+    function press(b, on) { b.setAttribute("aria-pressed", on ? "true" : "false"); }
+    function fsay(m, ok) { $("fmsg").textContent = m || ""; $("fmsg").className = ok ? "ok" : ""; }
+    KINDS.forEach(function (k) { var b = el("button", k[1]); b.type = "button"; b.appendChild(el("small", k[2])); b.addEventListener("click", function () { kind = k[0]; fsay(""); sync(); }); b.dataset.k = k[0]; $("kinds").appendChild(b); });
+    DN.forEach(function (n, i) { var b = el("button", n); b.type = "button"; press(b, false); b.addEventListener("click", function () { days[i + 1] = !days[i + 1]; press(b, days[i + 1]); }); $("sdays").appendChild(b); });
     function sync() {
-      var k = $("kind").value; $("lw").hidden = k === "other";
-      $("dest").placeholder = k === "change" ? "https://" : "https://  (optional, if you know it)";
-      $("nl").textContent = k === "schedule" ? "When should it switch? For example: lunch menu 12 to 3 every day, evening menu after" : k === "other" ? "What do you need?" : "Anything we should know? (optional)";
+      Array.prototype.forEach.call($("kinds").children, function (b) { press(b, b.dataset.k === kind); });
+      $("w-page").hidden = kind !== "page"; $("w-link").hidden = kind !== "change" && kind !== "schedule"; $("w-when").hidden = kind !== "schedule";
+      $("dl2").textContent = kind === "schedule" ? "What should a tap open then?" : "New link"; $("nl").textContent = kind === "other" ? "What do you need?" : "Anything we should know? (optional)";
     }
+    function fixLink(v) { v = v.trim(); return TapPage.kinds.website[3](v); }
     if (!P || T.length < 20 || !S.supabaseUrl || !S.supabaseAnonKey) { say("This link isn't complete. Please use the link in the email we sent you."); return; }
-    $("kind").addEventListener("change", sync); sync();
+    sync();
     $("rf").addEventListener("submit", function (e) {
-      e.preventDefault(); var k = $("kind").value, d = $("dest").value.trim(), n = $("note").value.trim(), b = $("send");
-      if (k === "change" && !/^https?:\/\/\S+$/i.test(d)) return say("Please add the new link. It should start with https://");
-      if (k !== "change" && d && !/^https?:\/\/\S+$/i.test(d)) return say("A link should start with https://");
-      if (k !== "change" && n.length < 3) return say("Please tell us what you'd like.");
-      b.disabled = true; b.textContent = "Sending\u2026"; say("");
-      rpc("stand_request", { p_path: P, p_token: T, p_kind: k, p_destination: d || null, p_note: n || null }).then(function (r) {
-        b.disabled = false; b.textContent = "Send request";
-        if (!r.ok) return say(/too many/i.test(JSON.stringify(r.j)) ? "Too many tries. Please wait ten minutes and try again." : "Something went wrong. Please try again in a minute.");
+      e.preventDefault(); var k = kind, d = null, det = null, n = $("note").value.trim(), b = $("send"); fsay("");
+      if (k === "page") { if (!PE.check()) return fsay(PE.count() ? "Finish or remove the button marked in red." : "Add at least one button."); var g = PE.get(); if (g.items.some(function (i) { return !i.u && i.k !== "wifi"; })) n = (n ? n + "\n" : "") + g.items.filter(function (i) { return i.v; }).map(function (i) { return i.l + ": please find our Google reviews for " + i.v; }).join("\n"); det = g; }
+      if (k === "change" || k === "schedule") { d = fixLink($("dest").value); if (!d) { $("dest").focus(); return fsay("Please check the link. It should look like yourshop.co.uk/menu"); } $("dest").value = d; }
+      if (k === "schedule") {
+        var dl = Object.keys(days).filter(function (x) { return days[x]; }).map(Number), f = $("sfrom").value, t = $("sto").value, a = $("sstart").value, z = $("send1").value;
+        if (!f !== !t || f && f === t) return fsay("Pick both a from and an until time, or leave both empty."); if (a && z && z < a) return fsay("The last day is before the first day.");
+        if (!dl.length && !f && !a && !z) return fsay("Pick when it should switch: some days, a time or a date.");
+        det = { label: $("slabel").value.trim(), days: dl.length < 7 ? dl : [], from: f, to: t, start: a, end: z }; n = (det.label || "Timed link") + ": " + when({ days: dl, from_time: f, to_time: t, starts_on: a, ends_on: z }) + (n ? "\n" + n : "");
+      }
+      if (k === "other" && n.length < 3) { $("note").focus(); return fsay("Please tell us what you'd like."); }
+      n = n.slice(0, 1000);
+      b.disabled = true; b.textContent = "Sending\u2026";
+      rpc("stand_request", { p_path: P, p_token: T, p_kind: k, p_destination: d || null, p_note: n || null, p_details: det }).then(function (r) {
+        b.disabled = false; b.textContent = "Send it to us";
+        if (!r.ok) return fsay(/too many/i.test(JSON.stringify(r.j)) ? "Too many tries. Please wait ten minutes and try again." : "Something went wrong. Please try again in a minute.");
         if (r.j === "ok") {
           try { fetch(S.supabaseUrl + "/functions/v1/mail", { method: "POST", headers: { "Content-Type": "application/json", apikey: S.supabaseAnonKey, Authorization: "Bearer " + S.supabaseAnonKey }, body: JSON.stringify({ action: "stand_notify", path: P, token: T }) }).catch(function () {}); } catch (x) {}
-          $("rf").reset(); sync(); say("Thanks. We've got your request and we'll make the change for you.", true); return load(true);
+          $("rf").reset(); days = {}; Array.prototype.forEach.call($("sdays").children, function (x) { press(x, false); }); sync(); fsay("Thanks. We've got your request and we'll check it and make it live.", true); return load(true);
         }
-        say(r.j === "full" ? "You already have five requests waiting. We'll get through them, then you can send more." : r.j === "badlink" ? "Please check the link. It should start with https://" : r.j === "plan" ? "Your plan isn't active right now. Reply to our email and we'll sort it." : "This link isn't valid. Please use the link in the latest email we sent you.");
-      }).catch(function () { b.disabled = false; b.textContent = "Send request"; say("Couldn't connect. Please check your internet and try again."); });
+        fsay(r.j === "full" ? "You already have five requests waiting. We'll get through them, then you can send more." : r.j === "badlink" ? "Please check the link. It should start with https://" : r.j === "plan" ? "Your plan isn't active right now. Reply to our email and we'll sort it." : "This link isn't valid. Please use the link in the latest email we sent you.");
+      }).catch(function () { b.disabled = false; b.textContent = "Send it to us"; fsay("Couldn't connect. Please check your internet and try again."); });
     });
     load().catch(function () { say("Couldn't connect. Please check your internet and try again."); });
   })();

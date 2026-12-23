@@ -105,6 +105,7 @@
     .thumb { border: 1.5px solid var(--line); border-radius: 14px; padding: .45rem; background: #111; cursor: pointer; transition: transform .2s, border-color .2s; text-align: center; font-family: var(--mono); font-size: .66rem; color: var(--muted); }
     .thumb:hover { transform: translateY(-3px) rotate(-1deg); border-color: rgba(244,241,234,.4); } .thumb[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); }
     .thumb svg { display: block; width: 100%; height: auto; margin-bottom: .3rem; }
+    .pgprev { width: min(100%, 21rem); height: 31rem; overflow: auto; border: 7px solid #1d1d1d; border-radius: 2.2rem; background: #141414; } #lkEd { --field: #101010; margin-bottom: 1rem; }
     .chips { display: flex; flex-wrap: wrap; gap: .45rem; }
     .chips button { font-family: var(--display); font-weight: 700; font-size: .88rem; color: var(--ink); background: transparent; border: 1.5px solid var(--line); border-radius: 999px; padding: .45rem .85rem; cursor: pointer; transition: border-color .2s, background .2s, transform .15s; }
     .chips button:hover { border-color: rgba(244,241,234,.4); transform: translateY(-1px); } .chips button[aria-pressed="true"] { border-color: var(--accent); background: rgba(232,185,74,.13); }
@@ -262,9 +263,14 @@
             <fieldset>
               <legend>Your tap</legend>
               <div class="fld" style="margin-bottom:.6rem"><span id="lkQ">What should a tap open?</span><div class="chips" id="lkKind" role="group" aria-labelledby="lkQ"></div></div>
-              <label class="fld"><span id="lkLab">Paste the link <i>*</i></span><input type="text" name="link" id="lkIn" placeholder="e.g. https://instagram.com/cornerbarbers" autocomplete="off" autocapitalize="none" spellcheck="false"><em class="err" id="lkErr">Please fill this in so your stand has somewhere to go.</em></label>
+              <div id="lkPage" hidden>
+                <p class="hint" style="margin:.2rem 0 1rem">One tap opens your own page, in your stand's colours, with a button for each thing. The top button is the big one.</p>
+                <div id="lkEd"></div><p class="err" id="lkPErr" style="margin-top:.7rem">Add at least one button, and finish any marked in red.</p>
+                <div id="lkPrev" hidden style="margin:1.2rem 0"><p class="hint" style="margin-bottom:.5rem">What your customers will see</p><div class="pgprev" id="lkPv"></div></div>
+              </div>
+              <label class="fld" id="lkOne"><span id="lkLab">Paste the link <i>*</i></span><input type="text" name="link" id="lkIn" placeholder="e.g. https://instagram.com/cornerbarbers" autocomplete="off" autocapitalize="none" spellcheck="false"><em class="err" id="lkErr">Please fill this in so your stand has somewhere to go.</em></label>
               <p class="hint" id="lkOut" role="status" style="margin:-.4rem 0 1rem;overflow-wrap:anywhere"></p>
-              <label class="fld"><span>Anything else we should know?</span><textarea name="note" placeholder="Opening hours, questions, special requests"></textarea></label>
+              <label class="fld"><span>Anything else we should know?</span><textarea name="note" maxlength="1200" placeholder="Opening hours, questions, special requests"></textarea></label>
             </fieldset>
 
             <p class="formerr" id="e1" role="alert"></p>
@@ -411,9 +417,10 @@
     </section>
   </main>
 
-  <script src="config.js?v=20261223e"></script>
-  <script src="sticker.js?v=20261223e"></script>
-  <script src="scene3d.js?v=20261223e"></script>
+  <script src="config.js?v=20261223f"></script>
+  <script src="sticker.js?v=20261223f"></script>
+  <script src="scene3d.js?v=20261223f"></script>
+  <script src="tappage.js?v=20261223f"></script>
   <script>
   (function () {
     var S = window.SITE || {}, A = window.StickerArt, f = document.getElementById("f");
@@ -471,15 +478,21 @@
 
     /* "What should a tap open?" turns a handle or a phone number into a working link */
     var LK = {
+      page: ["A page with all of these", "", "", function () { return ""; }],
       instagram: ["Instagram", "Your Instagram name", "@cornerbarbers", function (v) { v = v.replace(/^@/, "").trim(); return /^[A-Za-z0-9._]{1,30}$/.test(v) ? "https://instagram.com/" + v : ""; }],
       reviews: ["Google reviews", "Your business name on Google", "Corner Barbers, Oldbury", function (v) { return v.length > 2 ? "Google reviews for: " + v : ""; }],
       whatsapp: ["WhatsApp", "Your WhatsApp number", "07123 456789", function (v) { var d = v.replace(/[^\d]/g, "").replace(/^0044/, "44").replace(/^0/, "44"); return /^447\d{9}$/.test(d) ? "https://wa.me/" + d : ""; }],
       link: ["Menu, booking or website", "Paste the link", "yourshop.co.uk/menu", function (v) { return /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(v) ? "https://" + v : ""; }]
     }, lkKind = "link", lkIn = $("lkIn");
     function isUrl(v) { return /^https?:\/\/[^\s.]+\.\S+$/i.test(v); }
-    function lkFull() { var v = lkIn.value.trim(); return isUrl(v) || /^Google reviews for: /.test(v) ? v : LK[lkKind][3](v); }
+    var PE = TapPage.editor($("lkEd"), { onchange: function () { pgPaint(); if (pgOK()) $("lkPErr").style.display = "none"; } });
+    function pgOK() { var n = PE.get().items.length; return n > 0 && n === PE.count(); }
+    function pgPaint() { var g = PE.get(), it = TapPage.clean({ items: g.items.map(function (i) { return i.u || i.k === "wifi" ? i : { k: i.k, l: i.l, u: "https://www.google.com/search?q=" + encodeURIComponent(i.v).replace(/'/g, "%27") }; }) }).items; $("lkPrev").hidden = !it.length; if (it.length) clear($("lkPv")).appendChild(TapPage.render({ items: it, look: TapPage.lookOf(A.clean(D)) }, { shop: val("shop") || "Your shop", preview: true })); }
+    function opens(o) { return o.page ? "Your own page: " + TapPage.names(o.page) : o.link; }
+    function lkFull() { if (lkKind === "page") return pgOK() ? TapPage.firstLink(PE.get()) || "Page of buttons: " + TapPage.names(PE.get()) : ""; var v = lkIn.value.trim(); return isUrl(v) || /^Google reviews for: /.test(v) ? v : LK[lkKind][3](v); }
     function lkPaint() {
-      var box = clear($("lkKind")); Object.keys(LK).forEach(function (k) { var b = el("button", LK[k][0]); b.type = "button"; b.setAttribute("aria-pressed", k === lkKind ? "true" : "false"); b.addEventListener("click", function () { lkKind = k; lkPaint(); lkIn.focus(); }); box.appendChild(b); });
+      var box = clear($("lkKind")); Object.keys(LK).forEach(function (k) { var b = el("button", LK[k][0]); b.type = "button"; b.setAttribute("aria-pressed", k === lkKind ? "true" : "false"); b.addEventListener("click", function () { lkKind = k; lkPaint(); if (k !== "page") lkIn.focus(); }); box.appendChild(b); });
+      var pg = lkKind === "page"; $("lkPage").hidden = !pg; $("lkOne").hidden = pg; $("lkOut").hidden = pg; if (pg) { if (!PE.count() && TapPage.guess(lkIn.value.trim())) PE.set({ items: [TapPage.guess(lkIn.value.trim())] }); pgPaint(); return; }
       $("lkLab").firstChild.nodeValue = LK[lkKind][1] + " "; lkIn.placeholder = "e.g. " + LK[lkKind][2]; lkShow();
     }
     function lkShow() {
@@ -495,12 +508,13 @@
     lkPaint();
 
     /* keep what's typed if the page is refreshed (this tab only, gone when it's closed) */
+    if (qs.get("go") === "all") { lkKind = "page"; lkPaint(); }
     function keep() { try { var o = snapshot(); delete o.website; delete o.consent; sessionStorage.setItem("tg-order", JSON.stringify({ o: o, d: D, k: lkKind })); } catch (e) {} }
     function unkeep() { try { sessionStorage.removeItem("tg-order"); } catch (e) {} }
     function bringBack() {
       var s; try { s = JSON.parse(sessionStorage.getItem("tg-order")); } catch (e) {} if (!s || !s.o) return;
-      Object.keys(s.o).forEach(function (k) { var e = f.elements[k]; if (!e || k === "headline" || k === "website") return; if (k === "pack") { if (!qp && PRICE[s.o.pack]) e.value = s.o.pack; } else if (e.type === "checkbox") e.checked = !!s.o[k]; else if (!e.value || k === "qty") e.value = s.o[k]; });
-      if (LK[s.k]) lkKind = s.k; lkPaint(); summary();
+      Object.keys(s.o).forEach(function (k) { var e = f.elements[k]; if (!e || k === "headline" || k === "website" || k === "link" && s.k === "page") return; if (k === "pack") { if (!qp && PRICE[s.o.pack]) e.value = s.o.pack; } else if (e.type === "checkbox") e.checked = !!s.o[k]; else if (!e.value || k === "qty") e.value = s.o[k]; });
+      if (Object.prototype.hasOwnProperty.call(LK, s.k)) lkKind = s.k; if (s.k === "page") PE.set(s.o.page || {}); if (qs.get("go") === "all") lkKind = "page"; lkPaint(); summary();
       if (s.d && !qs.get("h") && !qs.get("bg")) { D = A.clean(s.d); if (D.headline) headTouched = true; syncInputs(); }
     }
 
@@ -581,12 +595,12 @@
     /* one live 3D view, reused by "Spin in 3D" and "Tap test" */
     var v3 = null, c3 = null, no3 = !window.Scene3D;
     function fit3() { var g = $("stage"); return Math.max(1, .92 / (g.clientWidth / Math.max(1, g.clientHeight))); }
-    function pageKind() { var l = (val("link") + " " + D.cta + " " + D.sub).toLowerCase(), u = val("link").toLowerCase(); return /instagram|facebook|tiktok/.test(u) ? "instagram" : /review|g\.page/.test(u) ? "reviews" : /menu|deliveroo|ubereats|just-?eat/.test(u) ? "menu" : /book|fresha|treatwell|calendly/.test(u) ? "booking" : /menu/.test(l) && /cafe|food|restaurant|takeaway/i.test(val("trade")) ? "menu" : "booking"; }
+    function pageKind() { if (lkKind === "page") return "all"; var l = (val("link") + " " + D.cta + " " + D.sub).toLowerCase(), u = val("link").toLowerCase(); return /instagram|facebook|tiktok/.test(u) ? "instagram" : /review|g\.page/.test(u) ? "reviews" : /menu|deliveroo|ubereats|just-?eat/.test(u) ? "menu" : /book|fresha|treatwell|calendly/.test(u) ? "booking" : /menu/.test(l) && /cafe|food|restaurant|takeaway/i.test(val("trade")) ? "menu" : "booking"; }
     function scene3d(sc) {
       if (no3) return false;
       if (!c3) { c3 = document.createElement("canvas"); c3.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block"; sc.appendChild(c3); v3 = Scene3D.create(c3, { small: innerWidth < 821 }); if (!v3) { no3 = true; c3.remove(); return false; } v3.set({ yaw: -.45, pitch: .16 }).dragSpin(c3); }
       else sc.appendChild(c3);
-      v3.stop(); v3.fit = fit3(); v3.design(D).screen({ shop: D.headline || "Your shop", page: pageKind(), note: host(val("link")) }); return true;
+      v3.stop(); v3.fit = fit3(); v3.design(D).screen({ shop: D.headline || "Your shop", page: pageKind(), note: lkKind === "page" ? "" : host(val("link")), items: lkKind === "page" ? PE.get().items.map(function (i) { return i.l; }) : null }); return true;
     }
     var NS = "http://www.w3.org/2000/svg";
     function sv(tag, attrs, text) { var e = document.createElementNS(NS, tag); Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); }); if (text != null) e.textContent = text; return e; }
@@ -657,12 +671,12 @@
     /* ---------- step 3: review ---------- */
     function dlRows(dl, rows) { clear(dl); rows.forEach(function (r) { if (r[1] == null || r[1] === "") return; var d = el("div"); d.appendChild(el("dt", r[0])); d.appendChild(el("dd", String(r[1]))); dl.appendChild(d); }); }
     function addrText(o) { return [o.addr1, o.addr2, o.city, (o.postcode || "").toUpperCase()].filter(Boolean).join(", "); }
-    function snapshot() { var o = {}; Array.prototype.forEach.call(f.elements, function (e) { if (e.name && e.type !== "radio") o[e.name] = e.type === "checkbox" ? e.checked : (e.value || "").trim(); }); o.pack = packNow(); o.qty = qtyNow(); return o; }
+    function snapshot() { var o = {}; Array.prototype.forEach.call(f.elements, function (e) { if (e.name && e.type !== "radio") o[e.name] = e.type === "checkbox" ? e.checked : (e.value || "").trim(); }); o.pack = packNow(); o.qty = qtyNow(); if (lkKind === "page") { o.page = PE.get(); o.link = lkFull(); } return o; }
     function buildReview() {
       var o = snapshot(), d = A.clean(D), total = PRICE[o.pack] * o.qty;
       dlRows($("rOrder"), [["Item", NAMES[o.pack]], ["Quantity", o.qty], ["Items total", gbp(total)], ["Plus+ plan", o.plan ? "Yes, £5 a month after 30 free days" : "No"]]);
-      dlRows($("rYou"), [["Name", o.name], ["Shop", o.shop], ["Business", o.trade], ["Email", o.email], ["Phone", o.phone], ["Deliver to", addrText(o)], ["First link", o.link], ["Notes", o.note]]);
-      dlRows($("rStk"), [["Name", d.headline], ["Small line", d.sub], ["Button line", d.cta], ["Colours", "Background " + d.bg + ", accent " + d.accent + ", text " + d.text], ["Style", d.font + ", " + d.border + " border, " + d.corners + " corners, symbol: " + d.icon]]);
+      dlRows($("rYou"), [["Name", o.name], ["Shop", o.shop], ["Business", o.trade], ["Email", o.email], ["Phone", o.phone], ["Deliver to", addrText(o)], ["A tap opens", opens(o)], ["Notes", o.note]]);
+      dlRows($("rStk"), [["Name", d.headline], ["Small line", d.sub], ["Button line", d.cta], ["Colours", A.colourName(d.bg) + " stand, " + A.colourName(d.accent) + " detail, " + A.colourName(d.text) + " text"], ["Style", d.font + ", " + d.border + " border, " + d.corners + " corners, symbol: " + d.icon]]);
       clear($("r3stk")).appendChild(A.render(d));
       dlRows($("r3dl"), [["Item", o.pack === "bundle" ? "Shop bundle" : "Stand"], ["Quantity", o.qty], ["Plus+ plan", o.plan ? "£5 a month after 30 free days" : "No"]]);
       $("r3tot").textContent = gbp(total);
@@ -680,8 +694,8 @@
       var rows = [["Item", NAMES[o.pack]], ["Quantity", o.qty], ["Items total", gbp(PRICE[o.pack] * o.qty)], ["Plus+ plan", o.plan ? "Yes, £5 a month after 30 free days" : "No"], ["Payment", o.payment === "card" ? "Pay by card now" : "Pay after proof approval"],
         ["Name", o.name], ["Shop", o.shop], ["Business type", o.trade], ["Email", o.email], ["Phone", o.phone], ["Deliver to", addrText(o)],
         ["Stand design", o.style], ["Stand name", o.design.headline], ["Small line", o.design.sub || "(none)"], ["Button line", o.design.cta || "(none)"],
-        ["Colours", "Background " + o.design.bg + ", accent " + o.design.accent + ", text " + o.design.text],
-        ["Lettering / border", o.design.font + " / " + o.design.border + ", " + o.design.corners + " corners, symbol: " + o.design.icon], ["First link", o.link]];
+        ["Colours", A.colourName(o.design.bg) + " stand, " + A.colourName(o.design.accent) + " detail, " + A.colourName(o.design.text) + " text"],
+        ["Lettering / border", o.design.font + " / " + o.design.border + ", " + o.design.corners + " corners, symbol: " + o.design.icon], ["A tap opens", opens(o)]];
       if (o.note) rows.push(["Notes", o.note]); return rows;
     }
     function setStatus(ok, text, note) { var c = $("oChip"); c.textContent = text; c.classList.toggle("ok", ok); $("oMsg").textContent = note || ""; }
@@ -716,7 +730,7 @@
     /* ---------- one submit handler for all three steps ---------- */
     f.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (step === 1) { var first = check(STEP1); if (first) { $("e1").textContent = "Please fill in the highlighted boxes."; first.focus(); return; } $("e1").textContent = ""; lkIn.value = lkFull(); lkShow(); keep(); goStep(2); return; }
+      if (step === 1) { var first = check(STEP1); if (first) { $("e1").textContent = "Please fill in the highlighted boxes."; $("lkPErr").style.display = lkKind === "page" && !pgOK() ? "block" : "none"; if (first === lkIn && lkKind === "page") { if (!PE.check() && !PE.count()) $("lkKind").scrollIntoView({ block: "center" }); } else first.focus(); return; } $("e1").textContent = ""; $("lkPErr").style.display = "none"; if (lkKind !== "page") { lkIn.value = lkFull(); lkShow(); } keep(); goStep(2); return; }
       if (step === 2) { if (!rules.headline(D.headline.trim())) { setTab("text"); setBad($("iHead"), true); $("iHead").focus(); return; } keep(); goStep(3); return; }
       if (step === 3) {
         var ok = f.elements.consent.checked; $("consentF").classList.toggle("bad", !ok); $("consentE").style.display = ok ? "none" : "block";

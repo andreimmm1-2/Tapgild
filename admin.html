@@ -35,6 +35,7 @@
     .card { background:var(--panel); border:1px solid var(--line); border-radius:1rem; padding:1.1rem 1.2rem; }
     .card h3 { font-size:1.05rem; margin-bottom:0.6rem; }
     .plus { color:#6D45D9; font-weight:700; }
+    .pgb { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:1.4rem; align-items:start; margin-top:1rem; } .pgv { max-width:22rem; height:34rem; overflow:auto; border-radius:1.6rem; border:6px solid #1b1b1b; background:#141414; } .pgv > .tp { min-height:100%; } @media (max-width:900px) { .pgb { grid-template-columns:1fr; } }
     .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; }
     .cols { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr); gap:1rem; align-items:start; }
     .stack { display:grid; gap:1rem; }
@@ -384,7 +385,18 @@
           </div>
           <div class="dpanel" data-p="art" hidden>
             <div id="dart" class="dpair" hidden>
-              <div class="card"><h3>Stand design</h3><div id="dsvg" style="margin:0 auto"></div><dl class="kv" id="ddesign" style="margin-top:0.8rem"></dl></div>
+              <div class="card"><h3>Stand design</h3><div id="dsvg" style="margin:0 auto"></div><dl class="kv" id="ddesign" style="margin-top:0.8rem"></dl>
+                <p id="dedp" style="margin:.8rem 0 0"><button type="button" id="dedit">Change the design</button></p>
+                <form id="dform" hidden novalidate>
+                  <label for="deh">Name on the stand</label><input id="deh" maxlength="28">
+                  <div class="grid2"><div><label for="des">Small line</label><input id="des" maxlength="40"></div><div><label for="dec">Button line</label><input id="dec" maxlength="28"></div>
+                  <div><label for="debg">Stand colour</label><select id="debg"></select></div><div><label for="deac">Detail colour</label><select id="deac"></select></div>
+                  <div><label for="detx">Text colour</label><select id="detx"></select></div><div><label for="defo">Lettering</label><select id="defo"></select></div>
+                  <div><label for="debo">Border</label><select id="debo"></select></div><div><label for="deco">Top corners</label><select id="deco"></select></div>
+                  <div><label for="deic">Symbol</label><select id="deic"></select></div></div>
+                  <p class="msg" id="demsg" role="status"></p>
+                  <p><button class="primary" type="submit">Save the design</button> <button type="button" id="decancel">Cancel</button></p>
+                </form></div>
               <div class="card"><h3>Print job</h3>
               <p class="note" style="margin:.4rem 0 0">A sheet for the printer: a picture of the stand, the colours to load, and the exact words. One page per stand in the order.</p>
               <p style="margin-top:.6rem"><button type="button" class="primary" id="d3mf">Download print file (3MF)</button> <button type="button" id="dprint">Print job sheet</button> <button type="button" id="ddl">Download SVG</button></p>
@@ -453,8 +465,15 @@
               <div><label for="rp">Path (what comes after the domain)</label><input id="rp" maxlength="60" placeholder="cornerbarbers" autocapitalize="none" spellcheck="false"></div>
               <div><label for="rn">Shop name (for you)</label><input id="rn" maxlength="80" placeholder="Corner Barbers"></div>
             </div>
-            <label for="rd">Opens this link</label>
-            <input id="rd" placeholder="https://instagram.com/cornerbarbers" autocapitalize="none" spellcheck="false">
+            <label>A tap opens</label>
+            <span class="seg" id="rmode" role="group" aria-label="What a tap opens"><button type="button" data-m="link" aria-pressed="true">One link</button><button type="button" data-m="page" aria-pressed="false">A page of buttons</button></span>
+            <div id="rone"><label for="rd">Opens this link</label>
+            <input id="rd" placeholder="https://instagram.com/cornerbarbers" autocapitalize="none" spellcheck="false"></div>
+            <div id="rpage" class="pgb" hidden>
+              <div><p class="note" style="margin:0 0 .8rem">Up to 8 buttons. The first one is the big one, so put what matters most at the top.</p><div id="rped"></div>
+                <label for="rlook">Colours of the page</label><select id="rlook"></select></div>
+              <div><p class="note" style="margin:0 0 .5rem">What customers see. Press the buttons to try them.</p><div class="pgv" id="rpv"></div></div>
+            </div>
             <div class="grid2">
               <div><label for="rm">Customer's email (for their monthly report)</label><input id="rm" type="email" maxlength="120" placeholder="owner@shop.co.uk" autocapitalize="none" spellcheck="false"></div>
               <div><label class="keep"><input type="checkbox" id="rpl"> <span>On the <span class="plus">Plus+</span> plan. This switches on their My stand page.</span></label></div>
@@ -511,7 +530,7 @@
         <div class="cols">
           <div class="card"><h3>Their stand</h3>
             <label for="wName">Shop name</label><input id="wName" maxlength="28" placeholder="Rosa's Cafe" autocomplete="off">
-            <div class="grid2"><div><label for="wLook">Colours</label><select id="wLook"></select></div><div><label for="wGo">A tap opens</label><select id="wGo"><option value="booking">Bookings</option><option value="menu">Menu</option><option value="reviews">Reviews</option><option value="instagram">Instagram</option></select></div></div>
+            <div class="grid2"><div><label for="wLook">Colours</label><select id="wLook"></select></div><div><label for="wGo">A tap opens</label><select id="wGo"><option value="all">Their own page of buttons</option><option value="booking">Bookings</option><option value="menu">Menu</option><option value="reviews">Reviews</option><option value="instagram">Instagram</option></select></div></div>
             <p><button class="primary" id="wCopy" type="button">Copy their link</button> <button id="wOpen" type="button">Open it</button> <button id="wPic" type="button">Save a picture</button></p>
             <p class="note" id="wLink" style="overflow-wrap:anywhere"></p>
             <label for="wMsg">What to say</label><textarea id="wMsg" rows="6"></textarea>
@@ -558,10 +577,11 @@
   <div id="pal" hidden role="dialog" aria-modal="true" aria-label="Search"><div class="box"><input id="palq" type="search" placeholder="Search orders, customers, tap links or pages" autocomplete="off" aria-label="Search"><ul id="pall" role="listbox"></ul></div></div>
   <div id="printArea" aria-hidden="true"></div>
 
-  <script src="config.js?v=20261223e"></script>
-  <script src="sticker.js?v=20261223e"></script>
-  <script src="stand3d.js?v=20261223e"></script>
-  <script src="scene3d.js?v=20261223e"></script>
+  <script src="config.js?v=20261223f"></script>
+  <script src="sticker.js?v=20261223f"></script>
+  <script src="stand3d.js?v=20261223f"></script>
+  <script src="scene3d.js?v=20261223f"></script>
+  <script src="tappage.js?v=20261223f"></script>
   <script>
   (function () {
     var S = window.SITE || {}, BASE = (S.supabaseUrl || "").replace(/\/+$/, ""), KEY = S.supabaseAnonKey || "";
@@ -892,7 +912,7 @@
     function wPaint() {
       var n = $("wName").value.trim(); if (w3) { if (w3.state.phone) { w3.stop(); w3.rest({ dist: 320, yaw: -.4 }); } w3.design(wDesign()).screen({ shop: n || "Their shop", page: $("wGo").value }); }
       $("wLink").textContent = n ? wUrl() : "";
-      var what = { booking: "your booking page", menu: "your menu", reviews: "your Google reviews", instagram: "your Instagram" }[$("wGo").value];
+      var what = { all: "one page with your Instagram, menu, reviews and Wi-Fi", booking: "your booking page", menu: "your menu", reviews: "your Google reviews", instagram: "your Instagram" }[$("wGo").value];
       $("wMsg").value = "Hi, I'm local and I make tap stands for shop counters. A customer holds their phone to it and " + what + " opens, with no app to download.\n\nI made one up for " + (n || "[shop name]") + " so you can see it:\n" + (n ? wUrl() : "[link]") + "\n\nIt's \u00a320, one-off. You approve the design before you pay anything. Want one?";
     }
 
@@ -966,13 +986,36 @@
       $("dnote").value = o.admin_note || ""; $("dtrack").value = o.tracking || ""; say("dmsg", "");
       var c = clear($("dcust")); kvRow(c, "Name", d.name); kvRow(c, "Shop", d.shop); kvRow(c, "Business type", d.trade);
       kvRow(c, "Email", d.email, d.email ? "mailto:" + d.email : null); kvRow(c, "Phone", d.phone, d.phone ? "tel:" + String(d.phone).replace(/[^\d+]/g, "") : null);
-      c = clear($("dcust2")); kvRow(c, "Deliver to", addr(o)); kvRow(c, "First link", d.link, /^https?:\/\//i.test(d.link || "") ? d.link : null); kvRow(c, "Customer note", d.note);
+      c = clear($("dcust2")); kvRow(c, "Deliver to", addr(o)); if (d.page) kvRow(c, "A tap opens", "A page with: " + TapPage.names(d.page)); else kvRow(c, "A tap opens", d.link, /^https?:\/\//i.test(d.link || "") ? d.link : null); kvRow(c, "Customer note", d.note);
       var od = clear($("dorder")); kvRow(od, "Received", fmt(o.created_at) + " (" + ago(o.created_at) + ")"); kvRow(od, "Item", d.pack === "bundle" ? "Shop bundle (2 stands)" : "3D printed stand");
       kvRow(od, "Quantity", String(qty(o))); kvRow(od, "Items total", gbp(value(o))); kvRow(od, "Plus+ plan", d.plan ? "Yes, £5 a month after 30 free days" : "No"); kvRow(od, "Payment", d.payment === "card" ? "Chose to pay by card now" : d.payment ? "Pay after proof approval" : "");
       var art = clear($("dsvg")), dd = clear($("ddesign")), hasD = d.design && typeof d.design === "object"; show("dart", !!hasD); show("dnoart", !hasD);
       if (hasD) { var cl = StickerArt.clean(d.design); art.appendChild(StickerArt.render(cl));
         kvRow(dd, "Name", cl.headline); kvRow(dd, "Small line", cl.sub); kvRow(dd, "Button line", cl.cta); kvRow(dd, "Stand colour", colourLabel(cl.bg)); kvRow(dd, "Detail colour", colourLabel(cl.accent)); kvRow(dd, "Text colour", colourLabel(cl.text)); kvRow(dd, "Style", cl.font + ", border " + cl.border + ", " + cl.corners + " corners, symbol " + cl.icon); }
+      show("dform", false); show("ddesign", true); show("dedp", ["new", "proof sent", "approved", "paid"].indexOf(o.status) > -1);
       setTemplate(true); fillProofMsg(o); loadHistory(o); if (lastOpenId !== o.id) { lastOpenId = o.id; dtabShow("ov"); } else dtabShow(dtab); renderNext(o); go("detail");
+    }
+    /* change the design after "make my name bigger": the proof, the 3D view and the print file all use this */
+    function deNow() { var d = Object.assign({}, D(current).design); [["headline", "deh"], ["sub", "des"], ["cta", "dec"]].forEach(function (x) { d[x[0]] = $(x[1]).value.trim(); }); [["bg", "debg"], ["accent", "deac"], ["text", "detx"], ["font", "defo"], ["border", "debo"], ["corners", "deco"], ["icon", "deic"]].forEach(function (x) { d[x[0]] = $(x[1]).value; }); return StickerArt.clean(d); }
+    function dePaint() {
+      var d = deNow(), bad = [d.bg, d.accent, d.text].filter(function (h) { return !StickerArt.inStock(h); }).map(StickerArt.colourName); clear($("dsvg")).appendChild(StickerArt.render(d));
+      say("demsg", StickerArt.contrast(d.bg, d.text) < 4.5 || StickerArt.contrast(d.bg, d.accent) < 3 ? "These colours are close together, so the stand may be hard to read." : bad.length ? "Not in stock: " + bad.join(", ") + "." : "", "err");
+    }
+    function deOpen() {
+      if (!current || !D(current).design) return; var c = StickerArt.clean(D(current).design);
+      function fill(id, list, cur) { var s = clear($(id)); if (!list.some(function (x) { return x[0] === cur; })) list = [[cur, cur]].concat(list); list.forEach(function (x) { var o = el("option", x[1]); o.value = x[0]; s.appendChild(o); }); s.value = cur; }
+      var cols = StickerArt.colours.map(function (x) { return [x.hex, x.name + (x.stock ? "" : " (not in stock)")]; }), same = function (a) { return a.map(function (x) { return [x, x.charAt(0).toUpperCase() + x.slice(1)]; }); };
+      $("deh").value = c.headline; $("des").value = c.sub; $("dec").value = c.cta; fill("debg", cols, c.bg.toLowerCase()); fill("deac", cols, c.accent.toLowerCase()); fill("detx", cols, c.text.toLowerCase());
+      fill("defo", Object.keys(StickerArt.fonts).map(function (k) { return [k, StickerArt.fonts[k].label]; }), c.font); fill("debo", same(StickerArt.borders), c.border); fill("deco", same(StickerArt.corners), c.corners); fill("deic", same(StickerArt.icons), c.icon);
+      dtabShow("art"); show("ddesign", false); show("dedp", false); show("dform", true); dePaint(); $("deh").focus();
+    }
+    function deSave(e) {
+      e.preventDefault(); var o = current, d = deNow(); if (d.headline.length < 2) return say("demsg", "Add the name for the stand.", "err");
+      if ((o.status === "approved" || o.status === "paid") && !window.confirm("The customer already approved the old design. If you change it, send them a new picture before you print. Carry on?")) return;
+      var hit = Object.keys(StickerArt.presets).filter(function (k) { var p = StickerArt.presets[k]; return p.bg === d.bg && p.accent === d.accent && p.text === d.text; })[0]; if (hit) d.preset = hit;
+      say("demsg", "Saving\u2026"); api("rpc/admin_set_design", { method: "POST", body: { p_id: o.id, p_design: d, p_style: hit || d.preset + " (customised)" } }).then(function (data) {
+        if (!data || !data.design) throw new Error("This order can't be changed any more."); o.data = data; if (current === o) openOrder(o.id); renderOrders(); renderQueue(); toast("Design saved. Send a new proof so the customer can check it.", "ok");
+      }).catch(function (er) { if (er.message !== "expired") say("demsg", "Couldn't save: " + er.message, "err"); });
     }
     function setStatus(s) {
       if (!current || s === current.status) return; if (s === "cancelled" && !window.confirm("Mark this order as cancelled?")) return;
@@ -993,7 +1036,7 @@
       var h = clear($("dhist")); h.appendChild(el("small", "Loading…"));
       api("admin_log?select=at,admin_email,action,detail&detail->>order=eq." + encodeURIComponent(o.number) + "&order=at.desc&limit=50").then(function (rows) {
         clear(h); h.appendChild((function () { var x = el("div"); x.appendChild(el("b", "Order received")); x.appendChild(el("small", fmt(o.created_at))); return x; })());
-        (rows || []).reverse().forEach(function (r) { var d = r.detail || {}, x = el("div"); if (r.action === "email sent") { x.appendChild(el("b", "Email sent: " + (d.kind || "message") + (d.image ? " + picture" : ""))); x.appendChild(el("small", fmt(r.at) + " · " + (r.admin_email || ""))); h.appendChild(x); return; } x.appendChild(el("b", d.status_to && d.status_from !== d.status_to ? "Status: " + d.status_from + " → " + d.status_to : "Note changed")); x.appendChild(el("small", fmt(r.at) + " · " + (r.admin_email || ""))); h.appendChild(x); });
+        (rows || []).reverse().forEach(function (r) { var d = r.detail || {}, x = el("div"); if (r.action === "email sent") { x.appendChild(el("b", "Email sent: " + (d.kind || "message") + (d.image ? " + picture" : ""))); x.appendChild(el("small", fmt(r.at) + " · " + (r.admin_email || ""))); h.appendChild(x); return; } x.appendChild(el("b", d.status_to && d.status_from !== d.status_to ? "Status: " + d.status_from + " → " + d.status_to : r.action === "design changed" ? "Design changed" : /^customer /.test(r.action) ? r.action.charAt(0).toUpperCase() + r.action.slice(1) : "Note changed")); x.appendChild(el("small", fmt(r.at) + " · " + (r.admin_email || ""))); h.appendChild(x); });
       }).catch(function () { clear(h).appendChild(el("small", "History isn't available.")); });
     }
     function templates(o) {
@@ -1034,7 +1077,7 @@
     function renderNext(o) {
       var N = {
         "new": ["Send the customer a proof", "Check the order and design, then email them the picture to approve.", "Send a proof", function () { dtabShow("msg"); $("pmake").focus(); makeProof(); }],
-        "proof sent": o.change_request ? ["The customer asked for changes", "\u201c" + o.change_request + "\u201d", "Send a new proof", function () { dtabShow("msg"); $("pmake").focus(); makeProof(); }] : ["Waiting for the customer to approve", "The email has Approve and Change buttons and this order updates itself when they use them. If they replied some other way, mark it as approved yourself.", "Mark as approved", function () { setStatus("approved"); }],
+        "proof sent": o.change_request ? ["The customer asked for changes", "\u201c" + o.change_request + "\u201d", "Change the design", deOpen] : ["Waiting for the customer to approve", "The email has Approve and Change buttons and this order updates itself when they use them. If they replied some other way, mark it as approved yourself.", "Mark as approved", function () { setStatus("approved"); }],
         "approved": ["Send the payment link", "Email the customer how to pay. Once the money has arrived (check Stripe or the bank), set the status above to paid.", "Write the payment email", function () { dtabShow("msg"); $("dtpl").value = "pay"; setTemplate(); }],
         "paid": ["Print the stand", "Print it, then mark the order as printed.", "Open print", function () { dtabShow("art"); }],
         "printed": ["Set the tap link and post it", "Create their tap link, add the tracking number on the Overview tab, post the stand, then mark as shipped.", "Mark as shipped", function () { if (window.confirm("Mark this order as shipped?")) setStatus("shipped"); }],
@@ -1101,7 +1144,7 @@
     function loadLinks(quiet) {
       if (!quiet) say("rmsg", "Loading…");
       var soft = function (p) { return api(p).then(function (r) { return r || []; }, function () { return []; }); };
-      return Promise.all([api("redirects?select=path,destination,client_name,taps,active,created_at,order_number,stand_token,contact_email,plan&order=created_at.desc&limit=1000"), soft("link_requests?select=*&status=eq.open&order=created_at.asc&limit=200"), soft("link_schedule?select=*&order=created_at.desc&limit=1000")]).then(function (res) { links = res[0] || []; reqs = res[1]; scheds = res[2]; say("rmsg", ""); renderLinks(); renderReqs(); renderSched(); renderHome(); })
+      return Promise.all([api("redirects?select=path,destination,client_name,taps,active,created_at,order_number,stand_token,contact_email,plan,page&order=created_at.desc&limit=1000"), soft("link_requests?select=*&status=eq.open&order=created_at.asc&limit=200"), soft("link_schedule?select=*&order=created_at.desc&limit=1000")]).then(function (res) { links = res[0] || []; reqs = res[1]; scheds = res[2]; say("rmsg", ""); renderLinks(); renderReqs(); renderSched(); renderHome(); })
         .catch(function (e) { if (e.message !== "expired") say("rmsg", "Couldn't load links: " + e.message, "err"); });
     }
     /* the address a tag should open: your own domain once it's live, the free address until then */
@@ -1117,22 +1160,35 @@
     function renderLinks() {
       var total = links.reduce(function (n, r) { return n + (Number(r.taps) || 0); }, 0), mx = Math.max(1, Math.max.apply(null, links.map(function (r) { return r.taps || 0; }).concat([0])));
       var st = clear($("lstats")); st.appendChild(kpi(links.length, "Tap links")); st.appendChild(kpi(links.filter(function (r) { return r.active; }).length, "Active")); st.appendChild(kpi(total, "Total taps"));
-      var q = $("lsearch").value.trim().toLowerCase(), rows = links.filter(function (r) { return !q || (r.path + " " + (r.client_name || "") + " " + r.destination).toLowerCase().indexOf(q) > -1; });
+      var q = $("lsearch").value.trim().toLowerCase(), rows = links.filter(function (r) { return !q || (r.path + " " + (r.client_name || "") + " " + r.destination + " " + TapPage.names(r.page)).toLowerCase().indexOf(q) > -1; });
       $("lcount").textContent = rows.length + " of " + links.length;
       var tb = clear($("rtable"));
       rows.forEach(function (r) {
         var tr = el("tr", null, r.active ? "" : "off"); var c = el("td"); c.appendChild(el("b", "/" + r.path)); c.appendChild(document.createElement("br")); c.appendChild(el("span", linkUrl(r), "note")); tr.appendChild(c);
         tr.appendChild(el("td", r.client_name || "", "hide-sm"));
-        var o = el("td", null, "hide-sm"); o.style.overflowWrap = "anywhere"; o.style.maxWidth = "18rem"; if (/^https?:\/\//i.test(r.destination)) { var a = el("a", r.destination); a.href = r.destination; a.target = "_blank"; a.rel = "noopener noreferrer"; o.appendChild(a); } else o.textContent = r.destination; tr.appendChild(o);
+        var o = el("td", null, "hide-sm"); o.style.overflowWrap = "anywhere"; o.style.maxWidth = "22rem"; o.style.minWidth = "13rem"; if (r.page) { o.appendChild(el("b", "Their page")); o.appendChild(el("div", TapPage.names(r.page), "note")); } else if (/^https?:\/\//i.test(r.destination)) { var a = el("a", r.destination); a.href = r.destination; a.target = "_blank"; a.rel = "noopener noreferrer"; o.appendChild(a); } else o.textContent = r.destination; tr.appendChild(o);
         var tp = el("td"); tp.appendChild(el("b", String(r.taps || 0))); var bar = el("div", null, "bar"), i = document.createElement("i"); i.style.width = Math.round(((r.taps || 0) / mx) * 100) + "%"; bar.appendChild(i); bar.style.flex = "none"; bar.style.width = "5rem"; bar.style.marginTop = "0.3rem"; tp.appendChild(bar); tr.appendChild(tp);
-        var act = el("td"); act.style.whiteSpace = "nowrap";
-        [["Copy", function () { copy(tagUrl(r), "Link copied"); }], ["Write tag", function () { writeTag(r); }], ["My stand", function () { copy(standUrl(r), "My stand link copied. Send it to the shop."); }], ["Timed" + (function () { var n = scheds.filter(function (x) { return x.path === r.path; }).length; return n ? " (" + n + ")" : ""; })(), function () { openSched(r.path); }], ["Edit", function () { $("rp").value = r.path; $("rn").value = r.client_name || ""; $("rm").value = r.contact_email || ""; $("rpl").checked = !!r.plan; $("rd").value = r.destination; previewLink(); window.scrollTo(0, 0); $("rd").focus(); }],
+        var act = el("td"); act.style.lineHeight = "2.1";
+        [["Copy", function () { copy(tagUrl(r), "Link copied"); }], ["Write tag", function () { writeTag(r); }], ["My stand", function () { copy(standUrl(r), "My stand link copied. Send it to the shop."); }], ["Timed" + (function () { var n = scheds.filter(function (x) { return x.path === r.path; }).length; return n ? " (" + n + ")" : ""; })(), function () { openSched(r.path); }], ["Edit", function () { $("rp").value = r.path; $("rn").value = r.client_name || ""; $("rm").value = r.contact_email || ""; $("rpl").checked = !!r.plan; $("rd").value = r.destination; pageLoad(r.page, r); previewLink(); window.scrollTo(0, 0); $("rp").focus(); }],
          [r.active ? "Turn off" : "Turn on", function () { setActive(r, !r.active); }], ["Delete", function () { removeLink(r); }, "danger"]].forEach(function (x) { var b = el("button", x[0], "small" + (x[2] ? " " + x[2] : "")); b.type = "button"; b.addEventListener("click", x[1]); act.appendChild(b); act.appendChild(document.createTextNode(" ")); });
         tr.appendChild(act); tb.appendChild(tr);
       });
       show("rempty", links.length === 0);
     }
-    function previewLink() { var p = $("rp").value.trim().toLowerCase(), d = $("rd").value.trim(); $("rprev").textContent = p ? "Tapping the stand at " + linkUrl({ path: p }) + (d ? " opens " + d : "") : ""; }
+    /* the "page of buttons" builder */
+    var PE = null, pageMode = "link", stLook = null, FRONT = location.origin + location.pathname.replace(/[^\/]*$/, "");
+    function orderLook(r) { var o = r && orders.filter(function (x) { return x.number === r.order_number; })[0]; return o && D(o).design ? TapPage.lookOf(StickerArt.clean(D(o).design)) : null; }
+    function setMode(m) { pageMode = m; Array.prototype.forEach.call(document.querySelectorAll("#rmode button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-m") === m)); }); show("rone", m === "link"); show("rpage", m === "page"); if (m === "page") { if (!PE.count() && TapPage.guess($("rd").value.trim())) PE.set({ items: [TapPage.guess($("rd").value.trim())] }); pagePaint(); } previewLink(); }
+    function pageLoad(pg, r, look) {
+      if (!PE) PE = TapPage.editor($("rped"), { strict: true, onchange: function () { pagePaint(); previewLink(); } });
+      PE.set(pg || { items: [] }); stLook = (pg && TapPage.clean(pg).look) || look || orderLook(r);
+      var s = clear($("rlook")); if (stLook) { var o0 = el("option", "Same as their stand"); o0.value = "own"; s.appendChild(o0); } Object.keys(StickerArt.presets).forEach(function (k) { var o = el("option", k); o.value = k; s.appendChild(o); });
+      setMode(pg ? "page" : "link");
+    }
+    function pageLook() { var v = $("rlook").value; return v === "own" && stLook ? stLook : Object.assign({ font: "bold" }, TapPage.lookOf(StickerArt.presets[v] || StickerArt.presets["Black and yellow"]), { font: "bold" }); }
+    function pageNow() { return { items: PE.get().items, look: pageLook() }; }
+    function pagePaint() { clear($("rpv")).appendChild(TapPage.render(pageNow(), { shop: $("rn").value.trim() || "Their shop", preview: true, home: FRONT, brand: S.brand })); }
+    function previewLink() { var p = $("rp").value.trim().toLowerCase(), d = $("rd").value.trim(); $("rprev").textContent = p ? "Tapping the stand at " + linkUrl({ path: p }) + (pageMode === "page" ? " opens a page with: " + (TapPage.names(PE.get()) || "no buttons yet") : d ? " opens " + d : "") : ""; }
     function setActive(r, on) {
       api("redirects?path=eq." + encodeURIComponent(r.path), { method: "PATCH", body: { active: on } }).then(function (rows) { if (!rows || !rows.length) throw new Error("Nothing changed."); r.active = rows[0].active; renderLinks(); toast("/" + r.path + (on ? " is on" : " is off"), "ok"); })
         .catch(function (e) { if (e.message !== "expired") toast("Couldn't change it: " + e.message, "err"); });
@@ -1145,11 +1201,13 @@
     function saveLink(e) {
       e.preventDefault(); var path = $("rp").value.trim().toLowerCase(), dest = $("rd").value.trim();
       if (!/^[a-z0-9-]{1,60}$/.test(path)) return say("rmsg", "The path can only use lowercase letters, numbers and dashes.", "err");
+      var paged = pageMode === "page"; if (paged && !PE.check()) return say("rmsg", PE.count() ? "Finish or remove the button marked in red." : "Add at least one button.", "err");
+      if (paged) dest = TapPage.firstLink(PE.get()) || FRONT;   /* kept as a back-up in case the page can't load */
       if (!/^https?:\/\//i.test(dest)) return say("rmsg", "The link must start with http:// or https://", "err");
       var em = $("rm").value.trim(); if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return say("rmsg", "That email doesn't look right.", "err");
       say("rmsg", "Saving…");
-      api("redirects?on_conflict=path", { method: "POST", prefer: "resolution=merge-duplicates,return=representation", body: (function () { var b = { path: path, destination: dest, client_name: $("rn").value.trim() || null, contact_email: em || null, plan: $("rpl").checked }; if (pendingLinkOrder) { b.order_number = pendingLinkOrder.number; b.active = pendingLinkOrder.status === "shipped"; } return b; })() }).then(function () {
-        pendingLinkOrder = null; $("rf").reset(); previewLink(); say("rmsg", ""); toast("Saved /" + path, "ok"); return loadLinks(true);
+      api("redirects?on_conflict=path", { method: "POST", prefer: "resolution=merge-duplicates,return=representation", body: (function () { var b = { path: path, destination: dest, client_name: $("rn").value.trim() || null, contact_email: em || null, plan: $("rpl").checked, page: paged ? pageNow() : null }; if (pendingLinkOrder) { b.order_number = pendingLinkOrder.number; b.active = pendingLinkOrder.status === "shipped"; } return b; })() }).then(function () {
+        pendingLinkOrder = null; $("rf").reset(); pageLoad(null); say("rmsg", ""); toast("Saved /" + path, "ok"); return loadLinks(true);
       }).catch(function (er) { if (er.message !== "expired") say("rmsg", "Couldn't save: " + er.message, "err"); });
     }
 
@@ -1160,13 +1218,15 @@
       var box = clear($("reqList")); show("reqCard", reqs.length > 0);
       reqs.forEach(function (q) {
         var l = links.filter(function (x) { return x.path === q.path; })[0] || {}, row = el("div"); row.style.cssText = "padding:.7rem 0;border-top:1px solid var(--line)";
-        var kind = q.kind === "change" ? "wants a new link" : q.kind === "schedule" ? "wants a timed link" : "has a request";
+        var kind = q.kind === "change" ? "wants a new link" : q.kind === "schedule" ? "wants a timed link" : q.kind === "page" ? "wants new buttons on their page" : "has a request", pgq = q.kind === "page" ? TapPage.clean(q.details) : null;
         var h = el("div"); h.appendChild(el("b", (l.client_name || "/" + q.path) + " ")); h.appendChild(el("span", kind + " \u00B7 " + ago(q.created_at), "note")); row.appendChild(h);
         if (q.new_destination) { var a = el("a", q.new_destination); a.href = q.new_destination; a.target = "_blank"; a.rel = "noopener noreferrer"; a.style.overflowWrap = "anywhere"; var w = el("div"); w.appendChild(a); row.appendChild(w); }
+        if (pgq) pgq.items.forEach(function (i) { var x = el("div", null, "note"); x.style.overflowWrap = "anywhere"; x.appendChild(el("b", i.l + ": ")); if (/^https?:/i.test(i.u || "")) { var xa = el("a", i.u); xa.href = i.u; xa.target = "_blank"; xa.rel = "noopener noreferrer"; x.appendChild(xa); } else x.appendChild(document.createTextNode(i.k === "wifi" ? i.n + (i.p ? ", password " + i.p : ", no password") : i.u.replace("tel:", ""))); row.appendChild(x); });
         if (q.message) { var m = el("div", "\u201C" + q.message + "\u201D", "note"); m.style.whiteSpace = "pre-wrap"; row.appendChild(m); }
         var bt = el("p"); bt.style.margin = ".5rem 0 0";
         if (q.kind === "change" && q.new_destination) { var ap = el("button", "Apply new link", "small primary"); ap.type = "button"; ap.addEventListener("click", function () { applyReq(q, l); }); bt.appendChild(ap); bt.appendChild(document.createTextNode(" ")); }
-        if (q.kind === "schedule") { var ts = el("button", "Set the timed link", "small"); ts.type = "button"; ts.addEventListener("click", function () { openSched(q.path); }); bt.appendChild(ts); bt.appendChild(document.createTextNode(" ")); }
+        if (pgq && pgq.items.length) { var pb = el("button", "Use these buttons", "small primary"); pb.type = "button"; pb.addEventListener("click", function () { applyPage(q, l, pgq); }); bt.appendChild(pb); bt.appendChild(document.createTextNode(" ")); }
+        if (q.kind === "schedule") { var ts = el("button", "Set the timed link", "small primary"); ts.type = "button"; ts.addEventListener("click", function () { openSched(q.path); fillSched(q); }); bt.appendChild(ts); bt.appendChild(document.createTextNode(" ")); }
         var dn = el("button", "Mark done", "small"); dn.type = "button"; dn.addEventListener("click", function () { doneReq(q, "Marked done"); }); bt.appendChild(dn);
         row.appendChild(bt); box.appendChild(row);
       });
@@ -1181,6 +1241,20 @@
       api("redirects?path=eq." + encodeURIComponent(q.path), { method: "PATCH", body: { destination: q.new_destination } }).then(function (rows) {
         if (!rows || !rows.length) throw new Error("Nothing changed."); l.destination = rows[0].destination; renderLinks(); return doneReq(q, "Link changed. Let the shop know it's done.");
       }).catch(function (e) { if (e.message !== "expired") toast("Couldn't change it: " + e.message, "err"); });
+    }
+    function applyPage(q, l, pg) {
+      if (!window.confirm("Change the buttons at /" + q.path + " to: " + TapPage.names(pg) + "?\n\nHave you opened each link to check it's really theirs?")) return;
+      var body = { page: { items: pg.items, look: (l.page && TapPage.clean(l.page).look) || orderLook(l) || Object.assign(TapPage.lookOf(StickerArt.presets["Black and yellow"]), { font: "bold" }) } }, f = TapPage.firstLink(pg); if (f) body.destination = f;
+      api("redirects?path=eq." + encodeURIComponent(q.path), { method: "PATCH", body: body }).then(function (rows) {
+        if (!rows || !rows.length) throw new Error("Nothing changed."); l.page = rows[0].page; l.destination = rows[0].destination; renderLinks(); return doneReq(q, "Buttons changed. Let the shop know it's done.");
+      }).catch(function (e) { if (e.message !== "expired") toast("Couldn't change it: " + e.message, "err"); });
+    }
+    /* put what the shop asked for into the timed link form, ready to check and add */
+    function fillSched(q) {
+      var d = q.details && typeof q.details === "object" ? q.details : {}, T = /^\d{2}:\d{2}$/, Y = /^\d{4}-\d{2}-\d{2}$/; $("sf").reset(); $("sl").value = String(d.label || "").slice(0, 60); $("sd").value = q.new_destination || "";
+      Array.prototype.forEach.call(document.querySelectorAll("#sdays input"), function (c, i) { c.checked = Array.isArray(d.days) && d.days.indexOf(i + 1) > -1; });
+      if (T.test(d.from)) $("sfrom").value = d.from; if (T.test(d.to)) $("sto").value = d.to; if (Y.test(d.start)) $("sstart").value = d.start; if (Y.test(d.end)) $("send").value = d.end;
+      say("smsg", "Filled in from their request. Check it, press Add timed link, then mark the request done.", "ok");
     }
     function schedWhen(s) {
       var p = [], d = s.days; if (d && d.length) { var a = d.slice().sort(function (x, y) { return x - y; }); p.push(a.length === 7 ? "every day" : a.map(function (n) { return DAYN[n - 1]; }).join(", ")); }
@@ -1324,9 +1398,10 @@
     });
     $("dmklink").addEventListener("click", function () {
       var d = D(current), slug = String(d.shop || d.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
-      pendingLinkOrder = { number: current.number, status: current.status }; go("links"); $("rp").value = slug; $("rn").value = d.shop || d.name || ""; $("rm").value = d.email || ""; $("rpl").checked = !!d.plan; $("rd").value = /^https?:\/\//i.test(d.link || "") ? d.link : ""; previewLink();
-      toast("Check the details and press Save. It switches on by itself when you mark this order shipped.", "ok"); $("rd").focus();
+      pendingLinkOrder = { number: current.number, status: current.status }; go("links"); $("rp").value = slug; $("rn").value = d.shop || d.name || ""; $("rm").value = d.email || ""; $("rpl").checked = !!d.plan; $("rd").value = /^https?:\/\//i.test(d.link || "") ? d.link : ""; pageLoad(d.page && TapPage.clean(d.page, true).items.length ? d.page : null, null, d.design ? TapPage.lookOf(StickerArt.clean(d.design)) : null); previewLink();
+      toast("Check the details and press Save. It switches on by itself when you mark this order shipped.", "ok"); $("rp").focus();
     });
+    $("dedit").addEventListener("click", deOpen); $("dform").addEventListener("submit", deSave); $("dform").addEventListener("input", dePaint); $("decancel").addEventListener("click", function () { openOrder(current.id); });
     $("dsave").addEventListener("click", saveNote); Array.prototype.forEach.call(document.querySelectorAll("#dtabs button"), function (b) { b.addEventListener("click", function () { dtabShow(b.getAttribute("data-dt")); }); }); $("pfile").addEventListener("change", function () { madeProof = null; previewProof(); }); $("pmake").addEventListener("click", makeProof); $("psave").addEventListener("click", saveProof); $("psend").addEventListener("click", sendProof); $("dsendnow").addEventListener("click", sendNow); $("dtpl").addEventListener("change", function () { setTemplate(); }); ["dsubj", "dbody"].forEach(function (i) { $(i).addEventListener("input", function () { tplDirty = true; mailLinks(); }); });
     $("dcopyaddr").addEventListener("click", function () { copy((D(current).name ? D(current).name + "\n" : "") + addr(current), "Address copied"); });
     $("dcopyall").addEventListener("click", function () { var d = D(current); copy([current.number, d.name, d.shop, d.email, d.phone, addr(current), itemText(current) + " · " + gbp(value(current))].filter(Boolean).join("\n"), "Details copied"); });
@@ -1343,7 +1418,7 @@
       var url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)], { type: "image/svg+xml" })), a = document.createElement("a");
       a.href = url; a.download = (current.number || "stand") + ".svg"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
     });
-    $("rf").addEventListener("submit", saveLink); $("rclear").addEventListener("click", function () { pendingLinkOrder = null; $("rf").reset(); previewLink(); }); $("rp").addEventListener("input", previewLink); $("rd").addEventListener("input", previewLink); $("lsearch").addEventListener("input", renderLinks);
+    $("rf").addEventListener("submit", saveLink); $("rclear").addEventListener("click", function () { pendingLinkOrder = null; $("rf").reset(); pageLoad(null); }); Array.prototype.forEach.call(document.querySelectorAll("#rmode button"), function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-m")); }); }); $("rlook").addEventListener("change", pagePaint); $("rn").addEventListener("input", function () { if (pageMode === "page") pagePaint(); }); pageLoad(null); $("rp").addEventListener("input", previewLink); $("rd").addEventListener("input", previewLink); $("lsearch").addEventListener("input", renderLinks);
     $("pf").addEventListener("submit", changePw);
     $("csearch").addEventListener("input", renderCust); $("qprint").addEventListener("click", printQueue); $("q3mf").addEventListener("click", queue3mf); $("qdone").addEventListener("click", queueDone);
     Array.prototype.forEach.call(document.querySelectorAll("#range button"), function (b) { b.addEventListener("click", function () { days = +b.getAttribute("data-d"); Array.prototype.forEach.call(document.querySelectorAll("#range button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); renderHome(); }); });
@@ -1377,7 +1452,7 @@
       PAGES.forEach(function (p) { if (!q || p[0].toLowerCase().indexOf(q) > -1) out.push({ t: p[0], s: "page", fn: function () { go(p[1]); } }); });
       if (q) {
         orders.forEach(function (o) { if ((o.number + " " + JSON.stringify(o.data || {})).toLowerCase().indexOf(q) > -1) out.push({ t: (shop(o) || who(o)) + " \u00B7 " + o.number, s: o.status, fn: function () { openOrder(o.id); } }); });
-        links.forEach(function (r) { if ((r.path + " " + (r.client_name || "") + " " + r.destination).toLowerCase().indexOf(q) > -1) out.push({ t: "/" + r.path + (r.client_name ? " \u00B7 " + r.client_name : ""), s: "tap link", fn: function () { go("links"); $("lsearch").value = r.path; $("lsearch").dispatchEvent(new Event("input")); } }); });
+        links.forEach(function (r) { if ((r.path + " " + (r.client_name || "") + " " + r.destination + " " + TapPage.names(r.page)).toLowerCase().indexOf(q) > -1) out.push({ t: "/" + r.path + (r.client_name ? " \u00B7 " + r.client_name : ""), s: "tap link", fn: function () { go("links"); $("lsearch").value = r.path; $("lsearch").dispatchEvent(new Event("input")); } }); });
       }
       palItems = out.slice(0, 40); palSel = 0; var ul = clear($("pall"));
       if (!palItems.length) { ul.appendChild(el("li", "Nothing found", "none")); return; }

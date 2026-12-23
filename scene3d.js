@@ -57,6 +57,7 @@
   var BR = '"Bricolage Grotesque",system-ui,sans-serif';
   function txt(c, s, x, y, size, weight, col, align, maxW) { c.fillStyle = col; c.textAlign = align || "left"; c.textBaseline = "alphabetic"; c.font = weight + " " + size + "px " + BR; while (maxW && size > 14 && c.measureText(s).width > maxW) { size -= 1; c.font = weight + " " + size + "px " + BR; } c.fillText(s, x, y); }
   var PAGES = {
+    all: { small: "Your page", line: "Open" },
     booking: { small: "Book online", line: "Book your visit" }, instagram: { small: "Instagram", line: "Follow us" },
     reviews: { small: "Google reviews", line: "Leave a review" }, menu: { small: "Menu", line: "See the menu" }, link: { small: "Your link", line: "Open" }
   };
@@ -67,7 +68,7 @@
     txt(c, "9:41", w / 2, 235, 112, 700, "#fff", "center"); txt(c, "Hold near the stand", w / 2, 118, 25, 700, "rgba(255,255,255,.75)", "center");
     if (b > 0) { c.save(); c.globalAlpha = b; c.translate(0, (1 - b) * -70); c.fillStyle = "#f7f4ec"; rr(c, 24, 292, w - 48, 122, 30); c.fill(); c.fillStyle = "#161616"; c.beginPath(); c.arc(82, 353, 31, 0, 7); c.fill(); txt(c, shop.charAt(0).toUpperCase(), 82, 364, 32, 800, "#E8B94A", "center"); txt(c, shop, 130, 346, 30, 800, "#161616", "left", 280); txt(c, "Tap to open", 130, 380, 22, 700, "#6b5f45"); c.restore(); }
     if (o > 0) {
-      c.save(); c.translate(0, (1 - o) * h); c.fillStyle = "#fff"; c.fillRect(0, 0, w, h);
+      c.save(); c.translate(0, (1 - o) * h); if (s.page === "all") { hub(); c.restore(); island(); return; } c.fillStyle = "#fff"; c.fillRect(0, 0, w, h);
       c.fillStyle = "#8A6A1F"; c.beginPath(); c.arc(66, 128, 36, 0, 7); c.fill(); txt(c, shop.charAt(0).toUpperCase(), 66, 141, 38, 800, "#fff", "center");
       txt(c, shop, 120, 124, 32, 800, "#161616", "left", 312); txt(c, s.note || pg.small, 120, 156, 21, 700, "#7a7468", "left", 312);
       var y = 215;
@@ -78,7 +79,16 @@
       else { btn(y + 20, "Open"); }
       c.restore();
     }
-    c.fillStyle = "#000"; rr(c, w / 2 - 62, 20, 124, 34, 17); c.fill();
+    island();
+    function island() { c.fillStyle = "#000"; rr(c, w / 2 - 62, 20, 124, 34, 17); c.fill(); }
+    /* the shop's own page: their colours, their name, all their buttons */
+    function hub() {
+      var k = s.look || {}, A = window.StickerArt, F = A.fonts[k.font] || A.fonts.bold, bg = k.bg || "#141414", ac = k.accent || "#f2c230", tx = k.text || "#f2f0ea", it = s.items && s.items.length ? s.items : ["Instagram", "Menu", "Leave a review", "Book now", "Guest Wi-Fi"], n = Math.min(it.length, 8), bh = n > 6 ? 76 : 88, y = 262;
+      c.fillStyle = bg; c.fillRect(0, 0, w, h); c.strokeStyle = ac; c.lineWidth = 3; c.beginPath(); c.moveTo(20, h - 24); c.lineTo(20, 120); c.arcTo(20, 76, 64, 76, 44); c.lineTo(w - 64, 76); c.arcTo(w - 20, 76, w - 20, 120, 44); c.lineTo(w - 20, h - 24); c.closePath(); c.stroke();
+      var fs = 58 * F.k; c.fillStyle = tx; c.textAlign = "center"; c.textBaseline = "alphabetic"; do { c.font = F.weight + " " + fs + "px " + F.family; fs -= 1; } while (fs > 18 && c.measureText(shop).width > w - 84); c.fillText(shop, w / 2, 178);
+      c.fillStyle = ac; c.fillRect(w / 2 - 32, 208, 64, 4);
+      for (var q = 0; q < n; q++) { rr(c, 40, y, w - 80, bh, 20); if (q === 0) { c.fillStyle = ac; c.fill(); } else { c.globalAlpha = .4; c.strokeStyle = tx; c.lineWidth = 2; c.stroke(); c.globalAlpha = 1; } txt(c, it[q], 68, y + bh / 2 + 10, 29, 800, q === 0 ? bg : tx, "left", w - 136); y += bh + 13; }
+    }
     function btn(yy, label) { c.fillStyle = "#8A6A1F"; rr(c, 28, yy, w - 56, 78, 39); c.fill(); txt(c, label, w / 2, yy + 50, 29, 800, "#fff", "center"); }
   }
 
@@ -120,7 +130,7 @@
       var dpr = Math.min(window.devicePixelRatio || 1, 2), w = opt.size ? opt.size[0] : Math.round(cv.clientWidth * dpr), h = opt.size ? opt.size[1] : Math.round(cv.clientHeight * dpr);
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
       if (faceDirty) { var fc = faceC.getContext("2d"); fc.fillStyle = design.bg; fc.fillRect(0, 0, faceC.width, faceC.height); A.draw(fc, design, 0, 0, faceC.width, faceC.height); upload(faceT, faceC); faceDirty = false; }
-      if (st.phone && scrDirty) { drawScreen(scrC, screen); upload(scrT, scrC); scrDirty = false; }
+      if (st.phone && scrDirty) { screen.look = design; drawScreen(scrC, screen); upload(scrT, scrC); scrDirty = false; }
       gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       var f = 1 / Math.tan(.24), asp = w / h, near = 90, far = 1500, P = new Float32Array([f / asp, 0, 0, 0, 0, f, 0, 0, -st.sx, -st.sy, (far + near) / (near - far), -1, 0, 0, 2 * far * near / (near - far), 0]);
       var V = mul(trans(0, 0, -st.dist), mul(rx(st.pitch), trans(-st.tx, -st.ty, -st.tz)));
@@ -150,7 +160,7 @@
     var api = {
       state: st, canvas: cv, dirty: dirty, draw: draw,
       set: function (o) { Object.keys(o).forEach(function (k) { st[k] = o[k]; }); dirty(); return api; },
-      design: function (d) { design = A.clean(d); if (!design.headline) design.headline = opt.name || "Your shop name"; faceDirty = true; dirty(); return api; },
+      design: function (d) { design = A.clean(d); if (!design.headline) design.headline = opt.name || "Your shop name"; faceDirty = scrDirty = true; dirty(); return api; },
       screen: function (o) { var ch = false; Object.keys(o).forEach(function (k) { if (screen[k] !== o[k]) { screen[k] = o[k]; ch = true; } }); if (ch) { scrDirty = true; dirty(); } return api; },
       animate: function (ms, fn, done, linear) { anim = { t0: performance.now(), ms: ms, fn: fn, done: done, linear: linear }; dirty(); return api; },
       stop: function () { anim = null; }, busy: function () { return !!anim; },

@@ -36,7 +36,12 @@
     .done { text-align: left; }
     .done h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
     [hidden] { display: none !important; }
-    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    main { padding-top: clamp(1.4rem, 3vw, 2.4rem); } .grid { margin-top: .4rem; }
+    .duo { display: grid; gap: 1.2rem; } .view { position: sticky; top: 1.2rem; display: grid; gap: 1rem; }
+    .stage3 { position: relative; height: min(34rem, 60vh); border: 1px solid var(--line); border-radius: 1.2rem; background: radial-gradient(circle at 50% 45%, rgba(232,185,74,.13), transparent 62%), #0e0e0e; overflow: hidden; } .stage3 canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .stage3 > svg { position: absolute; inset: 8% 0; width: 100%; height: 84%; }
+    .acts3 { position: absolute; left: 0; right: 0; bottom: 1rem; display: flex; justify-content: center; gap: .5rem; z-index: 2; } .acts3 button { margin: 0; font-size: .92rem; padding: .6rem 1.1rem; } .acts3 .ghost { background: rgba(11,11,11,.85); }
+    .facts { display: grid; gap: .5rem; } .facts div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: .55rem 0; border-bottom: 1px solid var(--line); } .facts dt { color: var(--muted); } .facts dd { overflow-wrap: anywhere; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .view { position: static; } .stage3 { height: 25rem; } .facts div { grid-template-columns: 7rem 1fr; } }
   </style>
 </head>
 <body>
@@ -46,6 +51,11 @@
     <p class="lead" id="lead">Check the picture in your email. If it's right, approve it and we'll make it. If you want something changed, tell us what.</p>
     <p id="msg" role="status"></p>
     <div class="grid" id="ask" hidden>
+      <div class="view" id="view" hidden>
+        <div class="stage3" id="stage" role="img" aria-label="Your stand in 3D"><div class="acts3" id="acts"></div></div>
+        <dl class="facts" id="facts"></dl>
+      </div>
+      <div class="duo">
       <div class="card">
         <h2>Looks good</h2>
         <p>Check the spelling, colours and link in the proof first. Once you approve, we print what you approved.</p>
@@ -57,10 +67,14 @@
         <textarea id="note" maxlength="1000" placeholder="For example: make the shop name bigger, or change the link."></textarea>
         <button class="ghost" id="no" type="button">Send my changes</button>
       </div>
+      </div>
     </div>
     <div class="card done" id="done" hidden style="margin-top:2.2rem;max-width:44rem"><h2 id="dh"></h2><p id="dp"></p><p><a id="dl" href="track.html">See where your order is</a></p></div>
   </main>
-  <script src="config.js"></script>
+  <script src="config.js?v=20261223f"></script>
+  <script src="sticker.js?v=20261223f"></script>
+  <script src="scene3d.js?v=20261223f"></script>
+  <script src="tappage.js?v=20261223f"></script>
   <script>
   (function () {
     var S = window.SITE || {}, $ = function (id) { return document.getElementById(id); };
@@ -89,6 +103,23 @@
     if (!/^T[HG]-[0-9]{6}-[A-Z2-9]{4}$/.test(N) || T.length < 20) { say("This link isn't complete. Please use the button in the email we sent you."); return; }
     $("ask").hidden = false; $("lead").textContent = "Order " + N + ". Check the picture in your email. If it's right, approve it. If not, tell us what to change.";
     if (q.get("c")) { $("note").focus(); }
+    /* show the real stand, from the same details we print from */
+    function fact(k, v) { if (!v) return; var d = document.createElement("div"), a = document.createElement("dt"), b = document.createElement("dd"); a.textContent = k; b.textContent = v; d.appendChild(a); d.appendChild(b); $("facts").appendChild(d); }
+    function button(t, cls, fn) { var b = document.createElement("button"); b.type = "button"; b.textContent = t; b.className = cls; b.addEventListener("click", fn); $("acts").appendChild(b); return b; }
+    function view(o) {
+      if (!o.design || !window.StickerArt) return; var A = window.StickerArt, d = A.clean(o.design), st = $("stage"), pg = TapPage.clean(o.page, true), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      $("view").hidden = false; $("lead").textContent = "Order " + N + ". This is what we'll print, and it should match the picture in your email. Spin it round, check it, then tell us yes or what to change.";
+      fact("Name", d.headline); fact("Small line", d.sub); fact("Button line", d.cta); fact("Colours", A.colourName(d.bg) + " stand, " + A.colourName(d.accent) + " detail, " + A.colourName(d.text) + " text"); fact("A tap opens", pg.items.length ? "Your page: " + TapPage.names(pg) : o.link); if (o.pack === "bundle" || Number(o.qty) > 1) fact("How many", String((o.pack === "bundle" ? 2 : 1) * (Number(o.qty) || 1)) + " matching stands");
+      var cv = document.createElement("canvas"); st.insertBefore(cv, st.firstChild); var v = window.Scene3D && Scene3D.create(cv, { small: innerWidth < 821, design: d }); if (!v) { cv.remove(); st.insertBefore(A.render(d), st.firstChild); return; }
+      var far = function () { return 300 * Math.max(1, .8 / (st.clientWidth / st.clientHeight)); }, u = String(o.link || "").toLowerCase();
+      v.design(d).screen({ shop: d.headline || o.shop || "Your shop", items: pg.items.map(function (i) { return i.l; }), page: pg.items.length ? "all" : /instagram|facebook|tiktok/.test(u) ? "instagram" : /review|g\.page/.test(u) ? "reviews" : /menu/.test(u) ? "menu" : /book|fresha/.test(u) ? "booking" : "link" }); v.set({ yaw: -.4, pitch: .16, dist: far(), sy: .05 }).dragSpin(st);
+      function rest() { v.stop(); v.rest({ dist: far(), yaw: Math.atan2(Math.sin(v.state.yaw), Math.cos(v.state.yaw)) }); }
+      button("Tap it", "", function () { rest(); if (reduce) return v.set({ yaw: .3, tx: 24, ty: 60, dist: far() * 1.43, phone: Scene3D.PHONE.show }).screen({ banner: 1, open: 1 }); v.fit = Math.max(1, .92 / (st.clientWidth / st.clientHeight)); v.tap(); });
+      button("See the back", "ghost", function () { rest(); var front = Math.cos(v.state.yaw) > 0; v.to({ yaw: front ? Math.PI - .5 : v.state.yaw > 0 ? Math.PI * 2 - .4 : -.4 }, reduce ? 1 : 900); this.textContent = front ? "See the front" : "See the back"; });
+      var sb = Scene3D.sound.button(); sb.className = "ghost"; $("acts").appendChild(sb);
+    }
+    if (S.supabaseUrl && S.supabaseAnonKey) fetch(S.supabaseUrl + "/rest/v1/rpc/proof_view", { method: "POST", headers: { "Content-Type": "application/json", apikey: S.supabaseAnonKey, Authorization: "Bearer " + S.supabaseAnonKey }, body: JSON.stringify({ p_number: N, p_token: T }) })
+      .then(function (r) { return r.ok ? r.json().then(function (o) { if (!o) { $("ask").hidden = true; $("lead").textContent = ""; return say("This link isn't valid. Please use the link in the latest email we sent you."); } if ($("done").hidden === false) return; if (o.status === "approved") return finish("approved"); if (o.status !== "proof sent") return finish("closed"); view(o); }) : null; }).catch(function () {});
     $("yes").addEventListener("click", function () { call("approve", "", $("yes"), "Approve my proof"); });
     $("no").addEventListener("click", function () { var t = $("note").value.trim(); if (t.length < 3) return say("Please tell us what to change."); call("changes", t, $("no"), "Send my changes"); });
   })();
