@@ -31,6 +31,7 @@
     code { font-family:var(--mono); font-size:0.85em; background:var(--field); padding:0.1em 0.35em; border-radius:4px; }
     [hidden] { display:none !important; }
     .note { color:var(--muted); font-size:0.88rem; }
+    .guide3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1rem; margin-top:1rem; } .guide3 h3 { margin:0 0 .35rem; font-size:1.05rem; } .guide3 p { margin:0; line-height:1.45; }
     .msg { margin-top:0.8rem; font-size:0.9rem; min-height:1.2em; } .msg.err { color:var(--bad); } .msg.ok { color:var(--ok); }
     .card { background:var(--panel); border:1px solid var(--line); border-radius:1rem; padding:1.1rem 1.2rem; }
     .card h3 { font-size:1.05rem; margin-bottom:0.6rem; }
@@ -486,6 +487,7 @@
         <div class="pagehead"><h2>Shop requests</h2></div>
         <div class="card" id="reqCard" hidden><div id="reqList"></div></div>
         <p id="reqNone" class="empty" hidden>Nothing waiting. When a shop asks for a change, it shows up here.</p>
+        <div class="guide3"><div class="card"><h3>Before you approve</h3><p class="note">Open the link yourself. Check it loads, it belongs to that shop, and it's something you're happy to have on your stand.</p></div><div class="card"><h3>Approve, or edit first</h3><p class="note">Approve switches the stand straight away. Use Edit first if the link has a typo or the times look wrong.</p></div><div class="card"><h3>Turn down</h3><p class="note">Write a short reason. The shop reads it on their private page, under Requests. They don't get an email about it.</p></div></div>
       </section>
 
       <!-- Timed links -->
@@ -524,6 +526,7 @@
           <p id="gempty" class="empty" hidden>Nothing has been changed yet.</p>
         </div>
         <p id="gmsg" class="msg" role="status"></p>
+        <div class="guide3"><div class="card"><h3>What gets recorded</h3><p class="note">Order status and note changes, and tap links that are added, changed or deleted.</p></div><div class="card"><h3>Deleted orders</h3><p class="note">If an order is deleted, its number, status and the login that did it are kept here.</p></div><div class="card"><h3>See something odd?</h3><p class="note">Change your password, then use "Sign out on every device" under You.</p></div></div>
       </section>
 
       <!-- Customers -->
@@ -565,7 +568,7 @@
       <section id="v-me" hidden>
         <div class="pagehead"><h2>You</h2></div>
         <div class="cols">
-          <div class="card">
+          <div class="stack"><div class="card">
             <h3>Change your password</h3>
             <form id="pf" autocomplete="off">
               <label for="np">New password</label><input id="np" type="password" autocomplete="new-password">
@@ -574,6 +577,8 @@
               <p><button class="primary" type="submit">Change password</button></p>
               <p class="msg" id="pwmsg" role="status"></p>
             </form>
+          </div>
+            <div class="card"><h3>Shortcuts</h3><dl class="kv"><dt><code>Ctrl K</code></dt><dd>Search everything</dd><dt><code>/</code></dt><dd>Search orders</dd><dt><code>Esc</code></dt><dd>Back to the list</dd></dl></div>
           </div>
           <div class="stack">
             <div class="card"><h3>This sign-in</h3><dl class="kv" id="mekv"></dl>
@@ -585,7 +590,6 @@
               <p class="note" id="setMsg" style="margin:.6rem 0 0" role="status"></p>
               <p class="note" style="margin:.3rem 0 0">Reminders use fixed wording and only go to the customer's own email. They are off until you switch them on.</p>
             </div>
-            <div class="card"><h3>Shortcuts</h3><dl class="kv"><dt><code>Ctrl K</code></dt><dd>Search everything</dd><dt><code>/</code></dt><dd>Search orders</dd><dt><code>Esc</code></dt><dd>Back to the list</dd></dl></div>
           </div>
         </div>
       </section>
@@ -596,11 +600,11 @@
   <div id="pal" hidden role="dialog" aria-modal="true" aria-label="Search"><div class="box"><input id="palq" type="search" placeholder="Search orders, customers, tap links or pages" autocomplete="off" aria-label="Search"><ul id="pall" role="listbox"></ul></div></div>
   <div id="printArea" aria-hidden="true"></div>
 
-  <script src="config.js?v=20261223i"></script>
-  <script src="sticker.js?v=20261223i"></script>
-  <script src="stand3d.js?v=20261223i"></script>
-  <script src="scene3d.js?v=20261223i"></script>
-  <script src="tappage.js?v=20261223i"></script>
+  <script src="config.js?v=20261223j"></script>
+  <script src="sticker.js?v=20261223j"></script>
+  <script src="stand3d.js?v=20261223j"></script>
+  <script src="scene3d.js?v=20261223j"></script>
+  <script src="tappage.js?v=20261223j"></script>
   <script>
   (function () {
     var S = window.SITE || {}, BASE = (S.supabaseUrl || "").replace(/\/+$/, ""), KEY = S.supabaseAnonKey || "";

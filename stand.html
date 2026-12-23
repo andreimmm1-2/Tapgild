@@ -19,7 +19,7 @@
     .wm { font-family: var(--display); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.03em; text-decoration: none; color: var(--ink); margin-right: auto; }
     .tgmark { width: 1.55em; height: 1.55em; vertical-align: -.36em; margin-right: .45em; flex: none; display: inline-block; }
     .bar a:not(.wm) { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); text-decoration: none; } .bar a:not(.wm):hover { color: var(--ink); }
-    main { max-width: none; margin: 0; padding: clamp(2rem, 6vw, 4.5rem) var(--pad) 6rem; }
+    main { max-width: none; margin: 0; padding: clamp(2rem, 6vw, 4.5rem) var(--pad) 1.5rem; }
     
     h1 { font-family: var(--display); font-weight: 800; letter-spacing: -0.05em; line-height: 0.95; font-size: clamp(2.4rem, 6vw, 4rem); }
     .lead { color: #d6d2c8; margin-top: 1rem; max-width: 44rem; }
@@ -72,7 +72,7 @@
     @media (max-width: 420px) { .kinds { grid-template-columns: 1fr; } input[type=time], input[type=date] { font-size: .9rem; } }
     .ctl { margin-top: 1rem; border-color: rgba(183, 155, 255, .45); background: linear-gradient(180deg, rgba(183, 155, 255, .1), rgba(20, 20, 20, .7) 40%); } .ctl .kinds { grid-template-columns: repeat(4, minmax(0, 1fr)); } #fbody { max-width: 46rem; }
     .kinds button[aria-pressed="true"], .days button[aria-pressed="true"] { border-color: #B79BFF; background: rgba(183, 155, 255, .16); }
-    .demo { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: center; justify-content: space-between; margin-top: 1.4rem; padding: 1rem 1.3rem; border: 1px solid rgba(183, 155, 255, .5); border-radius: 1rem; background: rgba(183, 155, 255, .12); } .demo p { max-width: 46rem; line-height: 1.35; } .demo a { font: 700 1rem var(--display); background: #B79BFF; color: #0b0b0b; text-decoration: none; padding: .75rem 1.4rem; border-radius: 999px; }
+    .demo { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: center; justify-content: space-between; margin-top: 1rem; padding: .6rem .7rem .6rem 1.2rem; border: 1px solid rgba(183, 155, 255, .5); border-radius: 1rem; background: rgba(183, 155, 255, .12); } .demo p { max-width: 62rem; line-height: 1.3; font-size: 1.12rem; flex: 1 1 18rem; } .demo a { font: 700 1rem var(--display); background: #B79BFF; color: #0b0b0b; text-decoration: none; padding: .6rem 1.2rem; border-radius: 999px; }
     .st3 { position: relative; height: 19rem; margin-top: .6rem; } .st3 canvas { width: 100%; height: 100%; display: block; } .tag.no { color: #f0a79a; border-color: rgba(240, 167, 154, .45); } .list li .rep { display: block; margin-top: .35rem; color: var(--ink); }
     @media (max-width: 900px) { .ctl .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     h1 { font-size: clamp(2rem, 4.5vw, 3rem); } .lead:empty, #msg:empty { display: none; } .snav { display: flex; gap: .4rem; margin-top: 1.4rem; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; } .snav a { font: 700 1.02rem var(--display); color: var(--muted); text-decoration: none; padding: .8rem 1rem; white-space: nowrap; border-bottom: 3px solid transparent; } .snav a:hover { color: var(--ink); } .snav a[aria-current] { color: var(--ink); border-color: #B79BFF; }
@@ -90,23 +90,36 @@
     .tcs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; } #tc-daily { grid-column: 1 / -1; --h: 11rem; } @media (max-width: 900px) { .tcs { grid-template-columns: minmax(0, 1fr); } }
     .th { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; } .th .seg2 { display: flex; gap: .3rem; } .th .seg2 button { margin: 0; padding: .4rem .8rem; font-size: .88rem; background: transparent; color: var(--ink); border: 1px solid var(--line); } .th .seg2 button[aria-pressed="true"] { background: var(--c); color: #0b0b0b; border-color: var(--c); }
     .stat em { color: #d6d2c8; } .stat em.down { color: #d6d2c8; }
+    .two-up { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 1.4rem clamp(1.5rem, 4vw, 4rem); align-items: start; } @media (max-width: 900px) { .two-up { grid-template-columns: minmax(0, 1fr); } }
+    .side { display: grid; gap: 1rem; } .nums { list-style: none; counter-reset: n; display: grid; gap: .9rem; margin-top: 1rem; } .nums li { counter-increment: n; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .8rem; line-height: 1.3; color: #d6d2c8; } .nums li::before { content: counter(n); font: 800 1rem/2rem var(--display); text-align: center; height: 2rem; border-radius: 50%; background: rgba(244, 241, 234, .1); color: var(--ink); } .nums b { display: block; font: 700 1.08rem/1.3 var(--display); color: var(--ink); }
+    .snav { margin-top: 1rem; } .hb { margin-top: 1rem; } .board { margin-top: 1rem; } .vh { margin-top: 1.5rem; }
+    .ideas { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; } .ideas button { margin: 0; background: transparent; color: var(--ink); border: 1px solid var(--line); font-size: .95rem; padding: .6rem 1rem; text-align: left; border-radius: .9rem; } .ideas button:hover { border-color: var(--accent); } .ideas small { display: block; font: 400 .95rem var(--serif); color: var(--muted); }
+    .two-up .phone { margin: 0 auto; height: 31rem; } .browse { display: grid; align-content: center; justify-items: center; gap: .8rem; text-align: center; padding: 1.5rem; } .browse svg { width: 5rem; height: 5rem; } .browse b { font: 800 1.4rem/1.1 var(--display); overflow-wrap: anywhere; } .browse span { color: var(--muted); font-size: 1.05rem; line-height: 1.3; }
+    .keys { list-style: none; display: grid; gap: .8rem; margin-top: 1rem; } .keys li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .8rem; align-items: baseline; line-height: 1.3; color: #d6d2c8; } .keys .tag { margin: 0; justify-self: start; } .tag.no { color: #f0a79a; border-color: rgba(240, 167, 154, .45); }
+    #tc-all { grid-column: 1 / -1; } .dd { list-style: none; columns: 3; column-gap: 2.5rem; margin-top: 1rem; } .dd li { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr) 2rem; gap: .8rem; align-items: center; padding: .3rem 0; break-inside: avoid; font-size: 1.05rem; color: #d6d2c8; } .dd i { height: .5rem; border-radius: 0 4px 4px 0; background: var(--cd); } .dd li.hi i { background: var(--c); } .dd b { font: 700 .98rem var(--display); color: var(--ink); text-align: right; } @media (max-width: 900px) { .dd { columns: 2; } } @media (max-width: 600px) { .dd { columns: 1; } }
+    .wd .st3 { height: 13.5rem; } .side .card { padding: 1.2rem 1.4rem; }
+    @media (min-width: 1000px) { main { padding-top: 1.8rem; } .hd { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; border-bottom: 1px solid var(--line); } .hd h1 { padding-bottom: .9rem; overflow-wrap: anywhere; } .hd .snav { margin: 0 0 -1px; border: 0; flex: none; } }
   </style>
-  <link rel="stylesheet" href="board.css?v=20261223i">
+  <link rel="stylesheet" href="board.css?v=20261223j">
 </head>
 <body>
   <header class="bar"><a class="wm" href="index.html"><svg class="tgmark" aria-hidden="true" viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="15" fill="#111" stroke="#E8B94A" stroke-width="2"/><path d="M18 30H46M32 30V52" stroke="#E8B94A" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M24.21 21.5 A9 9 0 0 1 39.79 21.5" stroke="#E8B94A" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M19.01 18.5 A15 15 0 0 1 44.99 18.5" stroke="#E8B94A" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.6"/><path d="M13.81 15.5 A21 21 0 0 1 50.19 15.5" stroke="#E8B94A" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.3"/></svg>Tapgild</a><a href="order.html">Order</a><a href="index.html">Back to site</a></header>
   <main>
-    <h1 id="h">My stand</h1>
+    <div class="hd"><h1 id="h">My stand</h1>
+    <nav class="snav" id="snav" aria-label="Your stand" hidden></nav>
+    </div>
     <p class="lead" id="lead"></p>
     <p id="msg" role="status"></p>
     <div id="demo" class="demo" hidden><p><b>This is an example.</b> The shop and the numbers are made up, and nothing you send here goes anywhere. Try the controls.</p><a href="order.html?go=all">Get yours</a></div>
-    <div id="nop" class="card" hidden style="margin-top:2rem;max-width:46rem">
+    <div id="nop" class="two-up" hidden style="margin-top:2rem"><div class="card">
       <h2>Your stand is working</h2>
       <p>Tapping it opens your link, as normal. This page is part of the <span class="plus">Plus+</span> plan: monthly tap counts, the busiest days and hours, timed links, and changes to your link made for you. It's &pound;5 a month with the first 30 days free, and you can stop whenever you like.</p>
       <p>You also get your own tap page, with up to 8 buttons in your stand's colours. <a href="stand.html?demo=1">Look around an example</a>.</p>
-      <p>To start, just reply to any email from us and say so.</p>
+      <p>To start, just reply to any email from us and say so.</p></div>
+      <div class="card"><h2>What Plus+ adds</h2><ol class="nums"><li><span><b>See your taps</b>This week, this month, and your busiest day and hour.</span></li><li><span><b>Your own tap page</b>Menu, bookings, reviews and more, behind one tap.</span></li><li><span><b>Timed links</b>A lunch menu from 12 to 3, then back to normal.</span></li><li><span><b>Changes made for you</b>Send the new link and we check it and switch it.</span></li></ol></div>
     </div>
-    <nav class="snav" id="snav" aria-label="Your stand" hidden></nav>
+    <div id="lost" class="two-up" hidden style="margin-top:2rem"><div class="card"><h2>Find your link</h2><ol class="nums"><li><span><b>Open the latest email we sent you</b>Search your inbox for Tapgild, and check your junk folder.</span></li><li><span><b>Press the link to your stand's page</b>It's long, and only your shop has it. If part of it got cut off, it won't open.</span></li><li><span><b>Still stuck?</b>Reply to that email and we'll send it again.</span></li></ol></div>
+      <div class="side"><div class="card"><h2>Waiting for an order?</h2><p>You can see where it is with your order number and email.</p><a class="btn" href="track.html">Track my order</a></div><div class="card"><h2>Just looking?</h2><p>See what a shop's private page is like, with made-up numbers.</p><a class="btn" style="background:#B79BFF" href="stand.html?demo=1">Look around an example</a></div></div></div>
     <div id="pro" hidden>
       <section data-v="home">
         <div class="hb"><div id="live" class="live" hidden><span class="dot" id="dot"></span><span id="livet"></span></div><button type="button" class="ghost" id="cz" aria-expanded="false" aria-controls="tray">Customise</button></div>
@@ -121,6 +134,7 @@
       </section>
       <section data-v="change" hidden>
         <h2 class="vh">Make a change</h2><p class="lead">Pick one. We check it, then switch it on your stand.</p>
+        <div class="two-up">
             <form id="rf" novalidate>
               <div class="kinds" id="kinds" role="group" aria-label="What do you want to change?"></div>
               <div id="fbody" hidden>
@@ -137,30 +151,35 @@
               <button id="send" type="submit">Send it to us</button>
               </div>
               <p id="fmsg" role="status"></p>
+              <div class="card" id="ideasw" style="margin-top:1.4rem"><h2>Need an idea?</h2><p class="sub">Press one and we fill in the times. You just add the link.</p><div class="ideas" id="ideas"></div></div>
             </form>
+            <div class="side" style="margin-top:1.4rem"><div class="card"><h2>What happens next</h2><ol class="nums"><li><span><b>You send it</b>Your stand stays as it is for now.</span></li><li><span><b>We check it</b>We open the link to make sure it works and it's safe.</span></li><li><span><b>We switch it</b>Same stand, nothing to reprint. The answer shows under Requests.</span></li></ol></div>
+            <div class="card"><h2>A tap opens now</h2><p id="cur2" style="overflow-wrap:anywhere"></p></div></div>
+        </div>
       </section>
       <section data-v="opens" hidden>
-        <h2 class="vh">What a tap opens</h2><p class="lead" id="openl"></p>
-        <div class="cols even"><div><div class="card"><h2>Right now</h2><ul class="list"><li id="cur"></li></ul></div><div class="card" id="schedw" hidden><h2>Timed links</h2><p class="sub">When one of these applies, a tap opens it instead.</p><ul class="list" id="sched"></ul></div></div>
-        <div class="phone" id="mypage" hidden></div></div>
+        <div class="two-up" style="margin-top:1.5rem"><div class="side"><div><h2 class="vh" style="margin-top:0">What a tap opens</h2><p class="lead" id="openl"></p></div><div class="card"><h2>Right now</h2><ul class="list"><li id="cur"></li></ul></div><div class="card"><h2>Timed links</h2><p class="sub" id="schedn"></p><ul class="list" id="sched"></ul><a class="btn" data-go="change">Change what opens</a></div></div>
+        <div class="phone" id="mypage" role="img" aria-label="What customers see after a tap"></div></div>
       </section>
       <section data-v="taps" hidden>
         <h2 class="vh">Your taps</h2><p class="lead" id="ins"></p>
         <div class="stats" id="stats2"></div>
-        <div class="tcs"><div class="card" id="tc-daily"></div><div class="card" id="tc-days"></div><div class="card" id="tc-hours"></div></div>
+        <div class="tcs"><div class="card" id="tc-daily"></div><div class="card" id="tc-days"></div><div class="card" id="tc-hours"></div><div class="card" id="tc-all"><h2>Day by day</h2><p class="sub">The same 30 days as numbers, newest first.</p><ul class="dd" id="dd"></ul></div></div>
       <p class="fine">We count each tap and note the day and time. We don't record who tapped, and we keep these counts for 24 months. Times are UK time.</p>
       </section>
       <section data-v="requests" hidden>
-        <h2 class="vh">Your requests</h2><p class="lead" id="rnone">Nothing yet. Ask for a change and the answer shows here.</p><p id="sent" class="sent" role="status"></p>
-        <ul class="list wide" id="reqs"></ul>
+        <h2 class="vh">Your requests</h2><p id="sent" class="sent" role="status"></p>
+        <div class="two-up" style="margin-top:1.2rem"><div><div class="card" id="rnone"><h2>Nothing yet</h2><p>Ask for a change and it shows here straight away, with our answer once we've checked it.</p></div><ul class="list wide" id="reqs" style="margin-top:0"></ul></div>
+        <div class="side"><div class="card"><h2>What the answers mean</h2><ul class="keys"><li><span class="tag open">Waiting</span><span>We've got it and we're checking it.</span></li><li><span class="tag done">Approved</span><span>It's switched on for your stand.</span></li><li><span class="tag no">Turned down</span><span>We couldn't do it. The reason is written underneath.</span></li></ul></div>
+        <div class="card"><h2>Want something else?</h2><p>You can have up to five requests waiting at once.</p><a class="btn" data-go="change">Make a change</a></div></div></div>
       </section>
     </div>
   </main>
-  <script src="config.js?v=20261223i"></script>
-  <script src="sticker.js?v=20261223i"></script>
-  <script src="scene3d.js?v=20261223i"></script>
-  <script src="board.js?v=20261223i"></script>
-  <script src="tappage.js?v=20261223i"></script>
+  <script src="config.js?v=20261223j"></script>
+  <script src="sticker.js?v=20261223j"></script>
+  <script src="scene3d.js?v=20261223j"></script>
+  <script src="board.js?v=20261223j"></script>
+  <script src="tappage.js?v=20261223j"></script>
   <script>
   (function () {
     var S = window.SITE || {}, $ = function (id) { return document.getElementById(id); };
@@ -219,11 +238,13 @@
       busy = busiest(st); $("ins").textContent = busy ? "You're busiest on " + DL[busy.d] + ", and around " + hourName(busy.h) + "." : "Not enough taps yet to spot a pattern. It shows up after about 10 taps.";
       $("openl").textContent = pg.items.length ? "Your own page, the way customers see it." : "Your stand opens one link.";
       $("cur").textContent = pg.items.length ? "Your page: " + TapPage.names(pg) : v.destination || "";
-      $("mypage").hidden = !pg.items.length; if (pg.items.length) { $("mypage").textContent = ""; $("mypage").appendChild(TapPage.render(pg, { shop: v.shop, preview: true })); }
+      $("cur2").textContent = $("cur").textContent; $("mypage").textContent = ""; $("mypage").className = "phone" + (pg.items.length ? "" : " browse");
+      if (pg.items.length) $("mypage").appendChild(TapPage.render(pg, { shop: v.shop, preview: true }));
+      else { var host = ""; try { host = new URL(v.destination).hostname.replace(/^www\./, ""); } catch (e) {} $("mypage").innerHTML = '<svg viewBox="0 0 48 48" fill="none" stroke="#E8B94A" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M20 28l8-8M17 23l-4 4a7 7 0 0 0 10 10l4-4M31 25l4-4a7 7 0 0 0-10-10l-4 4"/></svg>'; $("mypage").appendChild(el("b", host || "Your link")); $("mypage").appendChild(el("span", "A tap goes straight here. Want a page with up to 8 buttons instead? Ask for it under Change.")); }
       if (!PE.touched) { var g = TapPage.guess(v.destination); PE.set(pg.items.length ? pg : { items: g ? [g] : [] }); prev(); }
       var sc = (v.schedules || []).filter(function (s) { return s.active; }), sl = $("sched"); while (sl.firstChild) sl.removeChild(sl.firstChild);
       sc.forEach(function (s) { var li = el("li", s.destination); li.appendChild(el("small", (s.label ? s.label + ": " : "") + when(s))); sl.appendChild(li); });
-      $("schedw").hidden = !sc.length;
+      $("schedn").textContent = sc.length ? "When one of these applies, a tap opens it instead." : "None yet. A timed link opens something else at certain times, like a lunch menu from 12 to 3.";
       var rl = $("reqs"); while (rl.firstChild) rl.removeChild(rl.firstChild);
       (v.requests || []).forEach(function (r) {
         var t = r.kind === "change" ? "Change link" : r.kind === "schedule" ? "Timed link" : r.kind === "page" ? "New buttons" : "Request", li = el("li", t);
@@ -247,7 +268,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (a) { a.href = addr(a.dataset.go); a.addEventListener("click", function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(a.dataset.go); }); });
     addEventListener("popstate", function () { go(new URLSearchParams(location.search).get("view") || "home", true); });
     /* ---- the Overview is the shop's own: colours, chart styles, and cards in any order ---- */
-    var B = window.Board, busy = null, editing = false, tour = null, saveT = 0, KEY = "tg-look-" + (DEMO ? "demo" : P), DEF = { c: "gold", w: ["month", "week", "busy", "total", "daily", "stand", "days", "change"], t: { daily: "bars", days: "bars", hours: "bars" } }, prefs = JSON.parse(JSON.stringify(DEF));
+    var B = window.Board, busy = null, editing = false, tour = null, saveT = 0, KEY = "tg-look-" + (DEMO ? "demo" : P), DEF = { c: "gold", w: ["month", "week", "busy", "total", "daily", "stand"], t: { daily: "bars", days: "bars", hours: "bars" } }, prefs = JSON.parse(JSON.stringify(DEF));
     var CARDS = { month: ["This month", 1], week: ["Last 7 days", 1], lastm: ["Last month", 1], total: ["All taps", 1], busy: ["Busiest time", 1], daily: ["Last 30 days", 2], days: ["Days of the week", 2], hours: ["Time of day", 2], stand: ["My stand in 3D", 2], opens: ["What a tap opens", 2], last: ["My last request", 2], change: ["Make a change", 2] };
     var TYPES = { daily: ["bars", "line"], days: ["bars", "pie"], hours: ["bars", "line", "pie"] }, TN = { bars: "Bars", line: "Line", pie: "Pie" };
     function cleanPrefs(p) {
@@ -277,6 +298,8 @@
     }
     function drawTaps() {
       [["daily", "Taps in the last 30 days"], ["days", "By day of the week"], ["hours", "By time of day"]].forEach(function (x) { var c = $("tc-" + x[0]), h = el("div", null, "th"), g = el("div", null, "cht"); c.textContent = ""; c.dataset.g = x[0]; h.appendChild(el("h2", x[1])); h.appendChild(seg(x[0])); c.appendChild(h); c.appendChild(el("p", x[0] === "daily" ? (view.stats.daily || []).reduce(function (a, b) { return a + b; }, 0) + " taps" : "Last 90 days, UK time", "sub")); g.style.marginTop = "1rem"; c.appendChild(g); graph(x[0], g, true); });
+      var dl = (view.stats.daily || []), mx = Math.max.apply(null, dl.concat([1])), box = $("dd"); box.textContent = "";
+      dl.map(function (n, i) { var d = new Date(Date.now() - (dl.length - 1 - i) * 864e5); return [n, i === dl.length - 1 ? "Today" : DN[(d.getDay() + 6) % 7] + " " + d.getDate() + " " + MONTHS[d.getMonth()].slice(0, 3)]; }).reverse().forEach(function (x) { var li = el("li", null, x[0] === mx ? "hi" : ""), b = el("i"); b.style.width = x[0] ? Math.max(3, x[0] / mx * 100) + "%" : "0"; li.appendChild(el("span", x[1])); li.appendChild(b); li.appendChild(el("b", String(x[0]))); box.appendChild(li); });
     }
     function card(k) {
       var c = el("div", null, "wd" + (CARDS[k][1] === 1 ? " s1" : "")), st = view.stats || {}, bar = el("div", null, "wd-t"), g = el("button", null, "grip"), x = el("button", "Remove"); c.dataset.k = k;
@@ -330,7 +353,7 @@
       return rpc("stand_view", { p_path: P, p_token: T }).then(function (r) {
         if (!r.ok) { say(/too many/i.test(JSON.stringify(r.j)) ? "Too many tries. Please wait ten minutes and try again." : "Something went wrong. Please try again in a minute."); return null; }
         var v = r.j;
-        if (!v || !v.ok) { say("This link isn't valid. Please use the link in the latest email we sent you."); return null; }
+        if (!v || !v.ok) { $("lost").hidden = false; say("This link isn't valid. Please use the link in the latest email we sent you."); return null; }
         if (!keep) say("");
         if (!v.plan) { $("h").textContent = v.shop || "My stand"; $("lead").textContent = ""; $("nop").hidden = false; $("pro").hidden = true; return v; }
         $("nop").hidden = true; $("pro").hidden = false; render(v); return v;
@@ -346,12 +369,16 @@
     DN.forEach(function (n, i) { var b = el("button", n); b.type = "button"; press(b, false); b.addEventListener("click", function () { days[i + 1] = !days[i + 1]; press(b, days[i + 1]); }); $("sdays").appendChild(b); });
     function sync() {
       Array.prototype.forEach.call($("kinds").children, function (b) { press(b, b.dataset.k === kind); });
-      $("fbody").hidden = !kind; $("w-page").hidden = kind !== "page"; $("w-link").hidden = kind !== "change" && kind !== "schedule"; $("w-when").hidden = kind !== "schedule";
+      $("fbody").hidden = !kind; $("ideasw").hidden = !!kind; $("w-page").hidden = kind !== "page"; $("w-link").hidden = kind !== "change" && kind !== "schedule"; $("w-when").hidden = kind !== "schedule";
       $("dl2").textContent = kind === "schedule" ? "What should a tap open then?" : "New link"; $("nl").textContent = kind === "other" ? "What do you need?" : "Anything we should know? (optional)";
     }
+    [["Lunch menu", "Weekdays, 12 to 3", [1, 2, 3, 4, 5], "12:00", "15:00"], ["Happy hour", "Fridays, 5 to 7", [5], "17:00", "19:00"], ["Weekend offer", "Saturday and Sunday", [6, 7], "", ""], ["Book when we're shut", "Every night, 6pm to 9am", [], "18:00", "09:00"]].forEach(function (x) {
+      var b = el("button", x[0]); b.type = "button"; b.appendChild(el("small", x[1])); $("ideas").appendChild(b);
+      b.addEventListener("click", function () { kind = "schedule"; days = {}; x[2].forEach(function (d) { days[d] = true; }); Array.prototype.forEach.call($("sdays").children, function (c, i) { press(c, days[i + 1]); }); $("slabel").value = x[0]; $("sfrom").value = x[3]; $("sto").value = x[4]; $("sstart").value = $("send1").value = ""; fsay(""); sync(); $("dest").focus(); });
+    });
     function fixLink(v) { v = v.trim(); return TapPage.kinds.website[3](v); }
     if (DEMO) { $("demo").hidden = false; document.title = "Example private page"; }
-    if (!DEMO && (!P || T.length < 20 || !S.supabaseUrl || !S.supabaseAnonKey)) { say("This link isn't complete. Please use the link in the email we sent you."); return; }
+    if (!DEMO && (!P || T.length < 20 || !S.supabaseUrl || !S.supabaseAnonKey)) { say("This link isn't complete. Please use the link in the email we sent you."); $("lost").hidden = false; return; }
     sync();
     $("rf").addEventListener("submit", function (e) {
       e.preventDefault(); var k = kind, d = null, det = null, n = $("note").value.trim(), b = $("send"); fsay("");
