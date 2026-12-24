@@ -48,7 +48,7 @@
       var nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || {}, fresh = nav.type !== "reload" && nav.type !== "back_forward";
       function leave(to) { if (typeof to === "string" && /^https?:\/\//i.test(to)) location.replace(to); else fail(); }   /* only ever send people to http(s) addresses */
       function open(r) {
-        var s = document.createElement("script"); s.src = TG_BASE + "tappage.js?v=20261224a"; s.onerror = function () { leave(r.to); };
+        var s = document.createElement("script"); s.src = TG_BASE + "tappage.js?v=20261224b"; s.onerror = function () { leave(r.to); };
         s.onload = function () {
           var p = TapPage.clean(r.page); if (!p.items.length) return leave(r.to);
           var f = document.createElement("link"); f.rel = "stylesheet"; f.href = "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif&family=JetBrains+Mono:wght@500&display=swap"; document.head.appendChild(f);

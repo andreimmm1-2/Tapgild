@@ -3,7 +3,7 @@
    A page is { items: [{k,l,u}], look: {bg,accent,text,font} }. Everything is checked here and only ever set as text, so a page can't inject anything. */
 (function () {
   "use strict";
-  var MAX = 8, HEX = /^#[0-9a-fA-F]{6}$/, HTTP = /^https?:\/\/[^\s"'<>\\]{3,300}$/i, TEL = /^tel:\+?\d{6,15}$/;
+  var MAX = 30, HEX = /^#[0-9a-fA-F]{6}$/, HTTP = /^https?:\/\/[^\s"'<>\\]{3,300}$/i, TEL = /^tel:\+?\d{6,15}$/;
   var FAM = { bold: "'Bricolage Grotesque','Arial Black',system-ui,sans-serif", classic: "'Instrument Serif',Georgia,serif", mono: "'JetBrains Mono',Consolas,monospace" };
 
   function web(v) { v = v.trim(); if (/^https?:\/\//i.test(v)) return HTTP.test(v) && /^https?:\/\/[^\s\/.]+\.[^\s]+/i.test(v) ? v : ""; return /^[a-z0-9-]+(\.[a-z0-9-]+)+([\/?#]\S*)?$/i.test(v) && HTTP.test("https://" + v) ? "https://" + v : ""; }
@@ -56,7 +56,7 @@
   function el(t, x, c) { var e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; }
 
   /* .tp is a container, so the same page fits a phone, a wide screen and the small previews */
-  var CSS = ".tp,.tp *{box-sizing:border-box;margin:0}.tp{--b:#141414;--a:#f2c230;--t:#f2f0ea;container-type:inline-size;position:relative;overflow:hidden;width:100%;min-height:100%;background:var(--b);color:var(--t);font:400 16px/1.4 " + FAM.bold + ";display:flex;text-align:left}" +
+  var CSS = ".tp,.tp *{box-sizing:border-box;margin:0}.tp{--b:#141414;--a:#f2c230;--t:#f2f0ea;container-type:inline-size;position:relative;overflow:hidden;overflow:clip;width:100%;min-height:100%;background:var(--b);color:var(--t);font:400 16px/1.4 " + FAM.bold + ";display:flex;text-align:left}" +
     ".tp-in{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:26px;padding:24px 18px 16px}" +
     ".tp-top{position:relative;flex:1;min-height:200px;display:grid;place-items:center;text-align:center;padding:20px 6px}" +
     ".tp .tp-n{position:relative;margin:0;max-width:100%;font-family:var(--f);font-weight:var(--w);font-size:var(--s);font-size:clamp(30px,calc((100cqi - 48px)/var(--n)),84px);line-height:1;letter-spacing:-.035em;color:var(--t);overflow-wrap:anywhere;text-wrap:balance}" +
@@ -67,7 +67,7 @@
     ".tp svg{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.tp ul.tp-2{grid-auto-flow:dense;grid-template-columns:repeat(2,minmax(0,1fr))}.tp-2 li:first-child,.tp-2 li.tp-o,.tp-2:not(.tp-op) li:last-child:nth-child(even),.tp-2.tp-op li:last-child:nth-child(odd){grid-column:1/-1}.tp-2 li:not(:first-child) .tp-b{padding:13px 14px;gap:11px;font-size:16px}" +
     ".tp-w{padding:2px 18px 6px;font-size:16px}.tp-w[hidden]{display:none}.tp-w p{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1px 10px;margin:0 0 12px;color:inherit}.tp-w span{grid-column:1/-1;opacity:.82;font-size:14px}.tp-w b{font-family:" + FAM.mono + ";font-weight:500;font-size:18px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}" +
     ".tp-w button{font:700 15px/1 " + FAM.bold + ";color:var(--b);background:var(--a);border:0;border-radius:99px;margin:0;padding:12px 18px;cursor:pointer;flex:none}.tp li:first-child .tp-w button{color:var(--a);background:var(--b)}.tp-f{margin:0;text-align:center;font-size:13px}.tp .tp-f a{color:var(--t);opacity:.75;text-underline-offset:3px}" +
-    "@container (min-width:760px){.tp-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:1fr auto;align-items:center;gap:20px clamp(32px,6cqi,110px);max-width:1240px;margin:0 auto;padding:32px clamp(32px,5cqi,72px) 22px}.tp-top{height:100%}.tp .tp-n{font-size:clamp(34px,calc(min(38cqi,500px)/var(--n)),136px)}.tp-g{--z:1.6}.tp ul{gap:12px;width:100%;max-width:28rem}.tp-f{grid-column:1/-1}}" +
+    "@container (min-width:760px){.tp-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:1fr auto;align-items:center;gap:20px clamp(32px,6cqi,110px);max-width:1240px;margin:0 auto;padding:32px clamp(32px,5cqi,72px) 22px}.tp-top{align-self:start;height:min(100%,calc(100vh - 110px));position:sticky;top:0}.tp .tp-n{font-size:clamp(34px,calc(min(38cqi,500px)/var(--n)),136px)}.tp-g{--z:1.6}.tp ul{gap:12px;width:100%;max-width:28rem}.tp-f{grid-column:1/-1}}" +
     "@media (prefers-reduced-motion:reduce){.tp *{transition:none!important;animation:none!important}}" +
     ".tpe{display:grid;gap:12px}.tpe-add{display:flex;flex-wrap:wrap;gap:7px}.tpe button{font:700 14px/1 " + FAM.bold + ";color:inherit;background:transparent;border:1.5px solid var(--line,#8885);border-radius:99px;padding:9px 13px;margin:0;cursor:pointer;display:inline-flex;align-items:center;gap:7px;width:auto}.tpe button:hover:not(:disabled){border-color:var(--accent,var(--gold,#e8b94a))}.tpe button:disabled{opacity:.35;cursor:default}" +
     ".tpe svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.tpe-row{border:1.5px solid var(--line,#8885);border-radius:16px;padding:12px 14px}.tpe-row.bad{border-color:#e8745a}.tpe-h{display:flex;align-items:center;gap:6px;font:800 16px/1.2 " + FAM.bold + "}.tpe-h>span{flex:1;display:flex;align-items:center;gap:9px}.tpe-h button{padding:8px;min-width:34px;min-height:34px;justify-content:center}" +
@@ -90,7 +90,7 @@
     var top = el("div", null, "tp-top"), rings = el("div", null, "tp-g"), h = el(info.preview ? "div" : "h1", name, "tp-n"); if (info.preview) { h.setAttribute("role", "heading"); h.setAttribute("aria-level", "2"); }
     rings.setAttribute("aria-hidden", "true"); [[230, .34], [370, .22], [530, .13], [710, .07], [910, .04]].forEach(function (r, n) { var c = el("i"); c.style.cssText = "--d:calc(" + r[0] + "px*var(--z,1));--o:" + r[1] + ";--e:" + n * 90 + "ms"; rings.appendChild(c); });
     top.appendChild(rings); top.appendChild(h); box.appendChild(top); if (p.items.length > 4) ul.className = "tp-2";
-    function face(b, i) { var x = el("span", null, "tp-x"), d = under(i); x.appendChild(el("span", i.l, "tp-l")); if (d) x.appendChild(el("small", d)); b.appendChild(icon(i.k)); b.appendChild(x); }
+    function face(b, i) { var x = el("span", null, "tp-x"), d = under(i); x.appendChild(el("span", i.l, "tp-l")); if (d && d !== i.l) x.appendChild(el("small", d)); b.appendChild(icon(i.k)); b.appendChild(x); }
     p.items.forEach(function (i) {
       var li = el("li"), b;
       if (i.k === "wifi") {
@@ -123,7 +123,7 @@
     function item(r) {
       var o = { k: r.k, l: str(r.l, 28) || KINDS[r.k][0] }, v = str(r.v, 300);
       if (r.k === "wifi") { if (!v) return null; o.n = str(v, 32); o.p = str(r.p, 63); return o; }
-      if (!v) return null; o.u = KINDS[r.k][3](v); if (o.u && !(HTTP.test(o.u) || TEL.test(o.u))) o.u = ""; if (o.u) return o;
+      if (!v) return null; o.u = KINDS[r.k][3](v); if (o.u && !(HTTP.test(o.u) || TEL.test(o.u))) o.u = ""; if (o.u) { if (!str(r.l, 28) && rows.some(function (x) { return x !== r && x.k === r.k && rows.indexOf(x) < rows.indexOf(r); })) o.l = str(under(o), 28) || o.l; return o; }   /* a second website with no words of its own says its address, not "Website" twice */
       if (r.k === "reviews" && !opt.strict && v.length > 2 && !/^https?:/i.test(v)) return { k: r.k, l: o.l, v: str(v, 120) }; return null;
     }
     function status(r) {
@@ -142,7 +142,7 @@
         g.appendChild(field(r, "v", K[1], "e.g. " + K[2], 300)); g.appendChild(r.k === "wifi" ? field(r, "p", "Password (empty if none)", "", 63) : field(r, "l", "Words on the button", K[0], 28));
         r.sm = el("small"); r.sm.setAttribute("role", "status"); b.appendChild(h); b.appendChild(g); b.appendChild(r.sm); list.appendChild(b); status(r);
       });
-      add.textContent = ""; Object.keys(KINDS).forEach(function (k) { if (rows.some(function (r) { return r.k === k; })) return; var b = el("button"); b.type = "button"; b.appendChild(icon(k)); b.appendChild(document.createTextNode("Add " + KINDS[k][0])); b.disabled = rows.length >= MAX; b.addEventListener("click", function () { var r = { k: k, l: "", v: "", p: "" }; rows.push(r); paint(); change(); r.inp.focus({ preventScroll: false }); }); add.appendChild(b); });
+      add.textContent = ""; Object.keys(KINDS).forEach(function (k) { var b = el("button"); b.type = "button"; b.appendChild(icon(k)); b.appendChild(document.createTextNode((rows.some(function (r) { return r.k === k; }) ? "Another " : "Add ") + KINDS[k][0])); b.disabled = rows.length >= MAX; b.addEventListener("click", function () { var r = { k: k, l: "", v: "", p: "" }; rows.push(r); paint(); change(); r.inp.focus({ preventScroll: false }); }); add.appendChild(b); }); if (rows.length >= MAX) add.appendChild(el("small", "That's " + MAX + " buttons, the most a page can hold."));
     }
     var api = {
       set: function (page) { rows = clean(page, true).items.map(function (i) { return { k: i.k, l: i.l === KINDS[i.k][0] ? "" : i.l, v: i.k === "wifi" ? i.n : typed(i), p: i.p || "" }; }); paint(); touched = false; return api; },
