@@ -20,8 +20,8 @@
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="site.css?v=20261224b">
-  <link rel="stylesheet" href="board.css?v=20261224b">
+  <link rel="stylesheet" href="site.css?v=20261224d">
+  <link rel="stylesheet" href="board.css?v=20261224d">
   <style>
     .osw { display: flex; gap: .5rem; } .ot .osw i { width: 1.15rem; height: 1.15rem; border-radius: 50%; transition: box-shadow .2s; } .ot .osw i.on { box-shadow: 0 0 0 2px #121014, 0 0 0 4px #F4F1EA; }
     .board.mini { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; gap: .8rem; min-height: 25rem; align-content: start; } .mini .wd { padding: 1rem 1.1rem; border-radius: 16px; } .mini .n { font-size: 2.2rem; } .mini .wd p { margin-top: .2rem; } .mini .cht { height: 12.5rem; --h: 10.8rem; margin-top: .8rem; } .mini .ch-p svg { height: 12.5rem; margin: 0 auto; } .mini .ch-p { display: block; }
@@ -38,8 +38,9 @@
       <a href="faq.html">Questions</a>
       <a href="track.html">Track order</a>
     </nav>
+    <a class="login" href="stand.html">Log in</a>
     <a class="cta js-order" href="order.html">Order yours</a>
-    <details class="mnav"><summary>Menu</summary><div><a href="plus.html" aria-current="page">Plus+</a><a href="pricing.html">Pricing</a><a href="faq.html">Questions</a><a href="track.html">Track order</a></div></details>
+    <details class="mnav"><summary>Menu</summary><div><a class="mlogin" href="stand.html">Log in to Plus+</a><a href="plus.html" aria-current="page">Plus+</a><a href="pricing.html">Pricing</a><a href="faq.html">Questions</a><a href="track.html">Track order</a></div></details>
   </header>
 
   <main id="main" class="page">
@@ -49,13 +50,14 @@
           <h1>Run it from your own private page.</h1>
           <p class="llead">With <span class="plus">Plus+</span> your stand gets its own private page, and only people with your link can open it. See how many people tap and when, then tell us what to switch.</p>
           <ul>
-            <li><b>Your own tap page.</b> Up to 8 buttons, in your stand's colours.</li>
+            <li><b>Your own tap page.</b> Up to 30 buttons, in your stand's colours.</li>
             <li><b>Change it any time.</b> Pick the new link and send it. We check it and put it live.</li>
             <li><b>Time it.</b> Lunch menu from 12 to 3, happy hour on Fridays, a sale that ends on Sunday.</li>
             <li><b>Make it yours.</b> Pick the colour, switch between bars, lines and pies, and drag the cards where you want them.</li>
             <li><b>See it working.</b> Taps this week, this month, and your busiest day and hour.</li>
           </ul>
           <div class="ownb"><a class="cta pcta" href="stand.html?demo=1">Look around an example</a><span>£5 a month. First 30 days free.</span></div>
+          <p style="margin-top:1rem">Already on Plus+? <a href="stand.html">Log in</a></p>
         </div>
         <a class="ownv" href="stand.html?demo=1" aria-label="Open the example private page">
           <span class="ot"><b>Corner Barbers</b><span class="osw" id="osw" aria-hidden="true"><i data-c="gold"></i><i data-c="violet"></i><i data-c="blue"></i><i data-c="coral"></i></span></span>
@@ -82,16 +84,16 @@
     <footer class="foot">
       <div class="fcols">
         <div><b class="fw"><svg class="tgmark" aria-hidden="true" viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="15" fill="#111" stroke="#E8B94A" stroke-width="2"/><path d="M18 30H46M32 30V52" stroke="#E8B94A" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M24.21 21.5 A9 9 0 0 1 39.79 21.5" stroke="#E8B94A" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M19.01 18.5 A15 15 0 0 1 44.99 18.5" stroke="#E8B94A" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.6"/><path d="M13.81 15.5 A21 21 0 0 1 50.19 15.5" stroke="#E8B94A" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.3"/></svg>Tapgild</b><p>One tap from your counter to your page.</p></div>
-        <nav aria-label="Footer"><a href="index.html">Home</a><a href="plus.html">Plus+</a><a href="pricing.html">Pricing</a><a href="faq.html">Questions</a><a class="js-order" href="order.html">Order</a><a href="track.html">Track order</a></nav>
+        <nav aria-label="Footer"><a href="index.html">Home</a><a href="plus.html">Plus+</a><a href="pricing.html">Pricing</a><a href="faq.html">Questions</a><a class="js-order" href="order.html">Order</a><a href="track.html">Track order</a><a href="stand.html">Log in to Plus+</a></nav>
         <nav aria-label="Legal"><a href="privacy.html">Privacy notice</a><a href="terms.html">Terms of sale</a></nav>
       </div>
       <p class="fco" id="fco">[Company name] · Registered in England and Wales, company number [number] · Registered office: [address] · [contact email]</p>
     </footer>
   </main>
 
-  <script src="config.js?v=20261224b"></script>
-  <script src="site.js?v=20261224b"></script>
-  <script src="board.js?v=20261224b"></script>
+  <script src="config.js?v=20261224d"></script>
+  <script src="site.js?v=20261224d"></script>
+  <script src="board.js?v=20261224d"></script>
   <script>
   /* the example page being set up by a cursor: drag a card, switch the chart, pick a colour, then round again */
   (function () {

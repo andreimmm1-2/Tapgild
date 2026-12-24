@@ -324,7 +324,8 @@
               <div class="fld"><span>Text colour</span><div class="pal" id="gText"></div></div>
               <div><span class="lbl">Readability</span><div class="meter" aria-hidden="true"><i id="mBar"></i></div></div>
               <p class="hint" id="hContrast" role="status"></p>
-              <p class="hint">Your stand is 3D printed in PLA+, so colours can look a little different from your screen. Colours marked as coming soon aren't in stock yet. You approve a proof before anything is printed.</p>
+              <button type="button" class="mini" id="bFix" hidden style="justify-self:start">Fix it for me</button>
+              <p class="hint">We 3D print every stand to order, just for your shop. The real colours can look slightly different from your screen, and up close you can see fine lines from the printing. You see and approve a picture before we make it.</p>
             </div>
             <div class="pbody" id="tab-text" hidden>
               <label class="fld"><span>Main name <i style="color:#ff9aa6;font-style:normal">*</i> <b class="cnt" id="cHead">0/28</b></span><input type="text" name="headline" id="iHead" maxlength="28" placeholder="Corner Barbers" autocomplete="off"><em class="err">Please enter the name for your stand.</em></label>
@@ -358,7 +359,7 @@
               <button type="button" class="mini" id="bShuffle">Surprise me</button>
               <button type="button" class="mini" id="bReset">Reset</button>
               <span class="sp"></span>
-              <span class="size">3D printed in PLA+</span>
+              <span class="size">3D printed to order</span>
               <button type="button" class="go ghost" id="b2back">← Back</button>
               <button type="submit" class="go" id="b2next">Next</button>
             </div>
@@ -416,6 +417,7 @@
             <li><b>1</b><span id="n1">Send this order to us with the button below.</span></li>
             <li><b>2</b><span>We check your details and design your stand, then send you a proof.</span></li>
             <li><b>3</b><span id="n3">You approve the proof. Only then do we print it and send your stand.</span></li>
+            <li id="n4" hidden><b>4</b><span>When it's posted, we email you the way into your own <span class="plus">Plus+</span> page. You can also open it any time from Track my order.</span></li>
           </ol>
         </div>
       </div>
@@ -431,10 +433,10 @@
     </section>
   </main>
 
-  <script src="config.js?v=20261224b"></script>
-  <script src="sticker.js?v=20261224b"></script>
-  <script src="scene3d.js?v=20261224b"></script>
-  <script src="tappage.js?v=20261224b"></script>
+  <script src="config.js?v=20261224d"></script>
+  <script src="sticker.js?v=20261224d"></script>
+  <script src="scene3d.js?v=20261224d"></script>
+  <script src="tappage.js?v=20261224d"></script>
   <script>
   (function () {
     var S = window.SITE || {}, A = window.StickerArt, f = document.getElementById("f");
@@ -598,10 +600,15 @@
       chipRow($("qCta"), CTAS.map(function (s) { return [s, s]; }), D.cta, function (s) { D.cta = s; syncInputs(); changed(); });
       var c1 = A.contrast(D.bg, D.text), c2 = A.contrast(D.bg, D.accent), h = $("hContrast"), m = $("mBar"), score = Math.max(0, Math.min(1, (Math.min(c1, 7) - 1) / 6));
       m.style.width = Math.round(score * 100) + "%"; m.style.background = c1 < 3 ? "#ff7a8a" : c1 < 4.5 ? "#ffcf7a" : "#8fcf8f";
-      h.className = "hint" + (c1 < 3 || c2 < 2 ? " warn" : "");
-      h.textContent = c1 < 3 ? "The text is hard to read on this background. Try a lighter or darker text colour." : c2 < 2 ? "The accent colour is close to the background, so it may fade out when printed." : "Easy to read.";
+var bad = unreadable();
+      h.className = "hint" + (c1 < 3 || c2 < 3 ? " warn" : ""); $("bFix").hidden = !bad;
+      h.textContent = bad === "text" ? "Nobody could read this. The words are almost the same colour as the stand, so it would look blank." : bad ? "The button and symbol are almost the same colour as the stand, so they wouldn't show up." : c1 < 3 ? "This text is a bit hard to read. A lighter or darker colour would be clearer." : c2 < 3 ? "The details are a bit faint on this stand colour. It works, but a stronger colour would be clearer." : "Easy to read.";
     }
     function fields() { counts(); $("urlpill").textContent = ""; var b = el("b", S.domain || "yourdomain"); $("urlpill").appendChild(b); $("urlpill").appendChild(document.createTextNode("/" + slug())); }
+
+    /* the words and details are printed flat, so if they match the stand it looks blank. Those designs can't be ordered. */
+    function unreadable() { return A.contrast(D.bg, D.text) < 2.5 ? "text" : A.contrast(D.bg, D.accent) < 2.5 ? "accent" : ""; }
+    $("bFix").addEventListener("click", function () { ["text", "accent"].forEach(function (k) { if (A.contrast(D.bg, D[k]) >= 2.5) return; D[k] = A.colours.filter(function (c) { return c.stock; }).map(function (c) { return c.hex; }).sort(function (a, b) { return A.contrast(D.bg, b) - A.contrast(D.bg, a); })[0]; }); modified = true; changed(); });
 
     /* stage scenes */
     var tiltEl = null;
@@ -729,7 +736,7 @@
       unkeep(); goStep(4); $("dh").textContent = "Your order is ready to send."; $("oNum").textContent = o.number;
       $("n1").textContent = live ? "Your order is being sent to us." : "Send this order to us with the button below.";
       clear($("oSticker")).appendChild(A.render(o.design)); var rows = rowsFor(o); dlRows($("oDl"), rows);
-      var send = $("oSend"), pay = $("oPay"); pay.hidden = true;
+      $("n4").hidden = !o.plan; var send = $("oSend"), pay = $("oPay"); pay.hidden = true;
       if (S.orderEmail) { var body = "Order number: " + o.number + "\n\n" + rows.map(function (r) { return r[0] + ": " + r[1]; }).join("\n");
         send.href = "mailto:" + S.orderEmail + "?subject=" + encodeURIComponent((S.brand || "Tapgild") + " order " + o.number + " - " + o.shop) + "&body=" + encodeURIComponent(body); send.style.display = ""; send.style.opacity = ""; $("oMsg").textContent = "";
       } else if (live) { send.style.display = "none"; $("oMsg").textContent = ""; }
@@ -757,7 +764,7 @@
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       if (step === 1) { var first = check(ASK[sub - 1]); if (first) { $("e1").textContent = "Please fill in the highlighted boxes."; $("lkPErr").style.display = lkKind === "page" && !pgOK() ? "block" : "none"; if (first === lkIn && lkKind === "page" && !plusOn()) { $("lkPlus").classList.add("bad"); $("e1").textContent = "Your own page needs Plus+. Add it, or use one link instead."; $("lkPlus").scrollIntoView({ block: "center" }); } else if (first === lkIn && lkKind === "page") { if (!PE.check() && !PE.count()) $("lkKind").scrollIntoView({ block: "center" }); } else first.focus(); return; } $("e1").textContent = ""; $("lkPErr").style.display = "none"; if (sub === 3 && lkKind !== "page") { lkIn.value = lkFull(); lkShow(); } keep(); if (fix) { for (var z = 1; z < 5; z++) if (check(ASK[z - 1])) { goFlat(z); check(ASK[z - 1]); return; } goStep(3); } else goFlat(sub + 1); return; }
-      if (step === 2) { var ti = TABS.indexOf(tabNow); if (tabNow !== "look" && tabNow !== "colour" && !rules.headline(D.headline.trim())) { setTab("text"); setBad($("iHead"), true); $("iHead").focus(); return; } keep(); if (fix && rules.headline(D.headline.trim()) || ti === 3) goStep(3); else setTab(TABS[ti + 1]); return; }
+      if (step === 2) { var ti = TABS.indexOf(tabNow); if ((ti > 0 || fix) && unreadable()) { setTab("colour"); $("bFix").focus(); return; } if (tabNow !== "look" && tabNow !== "colour" && !rules.headline(D.headline.trim())) { setTab("text"); setBad($("iHead"), true); $("iHead").focus(); return; } keep(); if (fix && rules.headline(D.headline.trim()) || ti === 3) goStep(3); else setTab(TABS[ti + 1]); return; }
       if (step === 3) {
         var ok = f.elements.consent.checked; $("consentF").classList.toggle("bad", !ok); $("consentE").style.display = ok ? "none" : "block";
         if (!ok) { $("e3").textContent = "Please tick the box to confirm."; f.elements.consent.focus(); return; } $("e3").textContent = "";

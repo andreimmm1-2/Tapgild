@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="site.css?v=20261224b">
+  <link rel="stylesheet" href="site.css?v=20261224d">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -32,8 +32,9 @@
       <a href="faq.html" aria-current="page">Questions</a>
       <a href="track.html">Track order</a>
     </nav>
+    <a class="login" href="stand.html">Log in</a>
     <a class="cta js-order" href="order.html">Order yours</a>
-    <details class="mnav"><summary>Menu</summary><div><a href="plus.html">Plus+</a><a href="pricing.html">Pricing</a><a href="faq.html" aria-current="page">Questions</a><a href="track.html">Track order</a></div></details>
+    <details class="mnav"><summary>Menu</summary><div><a class="mlogin" href="stand.html">Log in to Plus+</a><a href="plus.html">Plus+</a><a href="pricing.html">Pricing</a><a href="faq.html" aria-current="page">Questions</a><a href="track.html">Track order</a></div></details>
   </header>
 
   <main id="main" class="page">
@@ -53,7 +54,7 @@
 <div class="qa" data-cat="customers"><button class="q" type="button" aria-expanded="false" aria-controls="a0" id="q0"><span class="qn">01</span><span class="qt">Do my customers need an app?</span><i aria-hidden="true"></i></button><div class="a" id="a0" role="region" aria-labelledby="q0"><div><p>No. They hold their phone to the stand and the page opens in their normal browser. Nothing to download and nothing to sign up for.</p></div></div></div>
 <div class="qa" data-cat="customers"><button class="q" type="button" aria-expanded="false" aria-controls="a1" id="q1"><span class="qn">02</span><span class="qt">Which phones does it work with?</span><i aria-hidden="true"></i></button><div class="a" id="a1" role="region" aria-labelledby="q1"><div><p>iPhones from the XS and XR (2018) onwards, and most Android phones with NFC switched on. It's the same chip people use to pay with their phone, so if they can do that, they can almost always tap your stand.</p></div></div></div>
 <div class="qa" data-cat="customers"><button class="q" type="button" aria-expanded="false" aria-controls="a2" id="q2"><span class="qn">03</span><span class="qt">Does it need charging?</span><i aria-hidden="true"></i></button><div class="a" id="a2" role="region" aria-labelledby="q2"><div><p>No. There's no battery and nothing to plug in.</p></div></div></div>
-<div class="qa" data-cat="stand"><button class="q" type="button" aria-expanded="false" aria-controls="a3" id="q3"><span class="qn">04</span><span class="qt">What can I make it open?</span><i aria-hidden="true"></i></button><div class="a" id="a3" role="region" aria-labelledby="q3"><div><p>Any one web link, such as your Instagram, a menu or a booking form. With Plus+ (£5 a month) a tap can open your own page in your colours instead, with up to eight buttons: menu, reviews, bookings, WhatsApp, directions, even your guest Wi-Fi.</p></div></div></div>
+<div class="qa" data-cat="stand"><button class="q" type="button" aria-expanded="false" aria-controls="a3" id="q3"><span class="qn">04</span><span class="qt">What can I make it open?</span><i aria-hidden="true"></i></button><div class="a" id="a3" role="region" aria-labelledby="q3"><div><p>Any one web link, such as your Instagram, a menu or a booking form. With Plus+ (£5 a month) a tap can open your own page in your colours instead, with up to 30 buttons: menu, reviews, bookings, WhatsApp, directions, even your guest Wi-Fi.</p></div></div></div>
 <div class="qa" data-cat="stand"><button class="q" type="button" aria-expanded="false" aria-controls="a4" id="q4"><span class="qn">05</span><span class="qt">Can I change where it goes later?</span><i aria-hidden="true"></i></button><div class="a" id="a4" role="region" aria-labelledby="q4"><div><p>Yes. With Plus+ (£5 a month), send us the new link from your private page, from your phone or laptop, and we change it for you. Without it, the stand keeps opening the link you started with.</p></div></div></div>
 <div class="qa" data-cat="stand"><button class="q" type="button" aria-expanded="false" aria-controls="a5" id="q5"><span class="qn">06</span><span class="qt">What if I stop paying for Plus+?</span><i aria-hidden="true"></i></button><div class="a" id="a5" role="region" aria-labelledby="q5"><div><p>The stand carries on working and opens one link. If you had your own page, a tap opens the link on your top button instead. Your page, your taps and changes come back if you restart Plus+.</p></div></div></div>
 <div class="qa" data-cat="stand"><button class="q" type="button" aria-expanded="false" aria-controls="a6" id="q6"><span class="qn">07</span><span class="qt">Can I put my own logo on it?</span><i aria-hidden="true"></i></button><div class="a" id="a6" role="region" aria-labelledby="q6"><div><p>Not at the moment. Your stand is built from your shop name, your colours and a symbol, so every one prints clean and sharp. You can pick the lettering, border and corners in the designer.</p></div></div></div>
@@ -68,15 +69,15 @@
     <footer class="foot">
       <div class="fcols">
         <div><b class="fw"><svg class="tgmark" aria-hidden="true" viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="15" fill="#111" stroke="#E8B94A" stroke-width="2"/><path d="M18 30H46M32 30V52" stroke="#E8B94A" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M24.21 21.5 A9 9 0 0 1 39.79 21.5" stroke="#E8B94A" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M19.01 18.5 A15 15 0 0 1 44.99 18.5" stroke="#E8B94A" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.6"/><path d="M13.81 15.5 A21 21 0 0 1 50.19 15.5" stroke="#E8B94A" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.3"/></svg>Tapgild</b><p>One tap from your counter to your page.</p></div>
-        <nav aria-label="Footer"><a href="index.html">Home</a><a href="plus.html">Plus+</a><a href="pricing.html">Pricing</a><a href="faq.html">Questions</a><a class="js-order" href="order.html">Order</a><a href="track.html">Track order</a></nav>
+        <nav aria-label="Footer"><a href="index.html">Home</a><a href="plus.html">Plus+</a><a href="pricing.html">Pricing</a><a href="faq.html">Questions</a><a class="js-order" href="order.html">Order</a><a href="track.html">Track order</a><a href="stand.html">Log in to Plus+</a></nav>
         <nav aria-label="Legal"><a href="privacy.html">Privacy notice</a><a href="terms.html">Terms of sale</a></nav>
       </div>
       <p class="fco" id="fco">[Company name] · Registered in England and Wales, company number [number] · Registered office: [address] · [contact email]</p>
     </footer>
   </main>
 
-  <script src="config.js?v=20261224b"></script>
-  <script src="site.js?v=20261224b"></script>
+  <script src="config.js?v=20261224d"></script>
+  <script src="site.js?v=20261224d"></script>
   <script src="brand.js"></script>
 </body>
 </html>

@@ -75,6 +75,7 @@
       <label>Email<input id="e" type="email" autocomplete="email" placeholder="you@example.com" required></label>
       <button id="go" type="submit">Track order</button>
     </form></div>
+    <p class="fine">On Plus+? <a href="stand.html" style="color:#CDB8FF;font-weight:700">Log in to your page</a></p>
     <p id="msg" role="alert"></p>
     <section class="next" id="next"><h2>What happens after you order</h2><ol><li><b>You order</b>Free to ask. You don't pay anything yet.</li><li><b>We send your proof</b>A picture and a 3D view of your stand, by email.</li><li><b>You approve it</b>Ask for as many changes as you need first.</li><li><b>You pay</b>We email you a link once you've approved it.</li><li><b>We print it</b>3D printed for your shop, with the tap chip fitted.</li><li><b>It's on its way</b>We email you when it's posted.</li></ol><p>Can't find your order number? It's in the confirmation email. Look for Tapgild, and check your junk folder.</p></section>
     <section id="res" hidden aria-live="polite">
@@ -96,13 +97,14 @@
         <g id="truck" style="transform:translate(90px,96px)"><g id="bob"><rect x="0" y="-30" width="40" height="24" rx="3" fill="#E8B94A" stroke="#0b0b0b" stroke-width="1"/><rect x="40" y="-23" width="16" height="17" rx="3" fill="#BA7517" stroke="#0b0b0b" stroke-width="1"/><rect x="44" y="-19" width="8" height="7" rx="1" fill="#E6F1FB"/><circle cx="10" cy="-5" r="5" fill="#0b0b0b"/><circle cx="47" cy="-5" r="5" fill="#0b0b0b"/><circle cx="10" cy="-5" r="1.8" fill="#F4F1EA"/><circle cx="47" cy="-5" r="1.8" fill="#F4F1EA"/></g></g>
       </svg></div>
       <div class="tk"><ol class="steps" id="steps"></ol><figure class="mine" id="mine" hidden><div id="mst"></div><figcaption>Your stand. Drag to spin it.</figcaption></figure></div>
+      <div id="pp" hidden style="margin:1.6rem 0 .4rem;padding:1.2rem 1.4rem;border:1px solid rgba(183,155,255,.5);border-radius:1rem;background:rgba(183,155,255,.1)"><b id="ppt" style="font-family:var(--display);font-size:1.25rem"></b><p id="ppd" style="margin:.3rem 0 0"></p><a id="ppa" hidden style="display:inline-block;margin-top:.9rem;background:#B79BFF;color:#0b0b0b;font-family:var(--display);font-weight:700;text-decoration:none;border-radius:999px;padding:.8rem 1.5rem">Open my Plus+ page</a></div>
       <p class="fine" id="trk" hidden></p>
       <p class="fine">If something looks wrong, reply to the email we sent you and quote your order number.</p>
     </section>
   </main>
-  <script src="config.js?v=20261224b"></script>
-  <script src="sticker.js?v=20261224b"></script>
-  <script src="scene3d.js?v=20261224b"></script>
+  <script src="config.js?v=20261224d"></script>
+  <script src="sticker.js?v=20261224d"></script>
+  <script src="scene3d.js?v=20261224d"></script>
   <script>
   (function () {
     var $ = function (i) { return document.getElementById(i); };
@@ -131,6 +133,9 @@
       $("on").textContent = "Order " + o.number + (o.shop ? " · " + o.shop : "");
       $("st").textContent = t[0]; $("sd").textContent = t[1];
       var tk = $("trk"); if (o.tracking && !cancelled) { tk.textContent = "Tracking number: " + o.tracking; tk.style.color = "var(--ink)"; tk.style.fontFamily = "var(--mono)"; tk.hidden = false; } else { tk.hidden = true; }
+      var go = o.stand && o.stand.p && o.stand.t, wait = o.plan && !cancelled && !go && o.status !== "shipped"; $("pp").hidden = cancelled || !go && !wait; $("ppa").hidden = !go;
+      $("ppt").textContent = go ? "Your Plus+ page is ready" : "You're getting a Plus+ page"; $("ppd").textContent = go ? "See your taps and change what your stand opens. Save it to your bookmarks so it's easy to find." : "Come back here once your stand is posted and you can open it from this spot.";
+      if (go) $("ppa").href = "stand.html?p=" + encodeURIComponent(o.stand.p) + "&t=" + encodeURIComponent(o.stand.t);
       var ol = $("steps"); ol.textContent = "";
       STEPS.forEach(function (s, i) {
         var li = document.createElement("li"); li.textContent = s[1];

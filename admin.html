@@ -597,12 +597,12 @@
   <div id="pal" hidden role="dialog" aria-modal="true" aria-label="Search"><div class="box"><input id="palq" type="search" placeholder="Search orders, customers, tap links or pages" autocomplete="off" aria-label="Search"><ul id="pall" role="listbox"></ul></div></div>
   <div id="printArea" aria-hidden="true"></div>
 
-  <script src="config.js?v=20261224b"></script>
-  <script src="sticker.js?v=20261224b"></script>
-  <script src="stand3d.js?v=20261224b"></script>
-  <script src="scene3d.js?v=20261224b"></script>
-  <script src="tappage.js?v=20261224b"></script>
-  <script src="guide.js?v=20261224b"></script>
+  <script src="config.js?v=20261224d"></script>
+  <script src="sticker.js?v=20261224d"></script>
+  <script src="stand3d.js?v=20261224d"></script>
+  <script src="scene3d.js?v=20261224d"></script>
+  <script src="tappage.js?v=20261224d"></script>
+  <script src="guide.js?v=20261224d"></script>
   <script>
   (function () {
     var S = window.SITE || {}, BASE = (S.supabaseUrl || "").replace(/\/+$/, ""), KEY = S.supabaseAnonKey || "";
@@ -1065,7 +1065,7 @@
       return { hello: ["We've got your order " + o.number, "Hi " + first + ",\n\nThanks for your order (" + o.number + "). We'll check your details and design your stand, then send you a proof to approve before anything is printed." + sig],
         proof: ["Your proof for order " + o.number, "Hi " + first + ",\n\nYour stand proof is ready, the picture is below. Use the buttons below to approve it or ask for a change. We only print once you've said yes." + sig],
         pay: ["Payment for order " + o.number, "Hi " + first + ",\n\nThanks for approving your proof. The total is " + gbp(value(o)) + ".\n\n" + (/^https:\/\//i.test(S.paymentLink || "") ? "You can pay securely here: " + S.paymentLink : "We'll send you a secure payment link in a moment.") + "\n\nWe print and post your stand as soon as the payment arrives." + sig],
-        shipped: ["Your order " + o.number + " is on its way", "Hi " + first + ",\n\nYour stand is on its way to " + (d.postcode || "you").toUpperCase() + ". " + (o.tracking ? "Tracking number: " + o.tracking + ".\n\n" : "") + "Tap it with your phone once it arrives to check it opens the right page. You can also see where your order is here: " + (location.origin + location.pathname.replace(/[^\/]*$/, "")) + "track.html?n=" + o.number + sig],
+        shipped: ["Your order " + o.number + " is on its way", "Hi " + first + ",\n\nYour stand is on its way to " + (d.postcode || "you").toUpperCase() + ". " + (o.tracking ? "Tracking number: " + o.tracking + ".\n\n" : "") + "Tap it with your phone once it arrives to check it opens the right page. You can also see where your order is here: " + (location.origin + location.pathname.replace(/[^\/]*$/, "")) + "track.html?n=" + o.number + (function () { var l = linkOf(o); return l && l.plan && l.stand_token ? "\n\nYou're on Plus+, so you also have your own private page. See your taps and change what your stand opens here:\n\n" + standUrl(l) + "\n\nSave it to your bookmarks. Please don't share it, it's just for you." : ""; })() + sig],
         mystand: ["Your " + (S.brand || "Tapgild") + " My stand page", (function () { var l = links.filter(function (x) { return x.order_number === o.number; })[0]; return "Hi " + first + ",\n\nHere's your private page for your stand. It shows how many people tap it, when they tap, and lets you ask us to change your link or set a timed one (like a lunch menu):\n\n" + (l && l.stand_token ? standUrl(l) : "[Create the tap link for this order first, then come back]") + "\n\nKeep this email, the link is just for you." + sig; })()],
         remind_proof: ["Your proof for order " + o.number + " is waiting", "Hi " + first + ",\n\nA quick nudge: your stand proof is waiting for you. We only print once you've said yes. Use the buttons in the email we sent earlier to approve it or ask for a change, or just reply to this email." + sig],
         remind_pay: ["Payment for order " + o.number, "Hi " + first + ",\n\nThanks for approving your proof. We haven't received payment for order " + o.number + " yet (" + gbp(value(o)) + ").\n\n" + (/^https:\/\//i.test(S.paymentLink || "") ? "You can pay securely here: " + S.paymentLink : "Reply to this email and we'll send you a payment link.") + "\n\nWe print and post your stand as soon as it arrives." + sig],
@@ -1112,7 +1112,7 @@
       if (o.status === "approved") return [["Ask " + first + " to pay", "Check the message below, then press Send this email.", "mail", "msg", "I've sent it", null, mailStep("pay")], ["Wait for the money", "Look in Stripe or your bank. Only press this when the money is really there.", "", "ov", "The money is here", function () { if (window.confirm("Has the full payment arrived? The stand can't be cancelled after this.")) setStatus("paid"); }]];
       if (o.status === "paid") return [["Download the print file", "Press Download print file and open it in Elegoo Slicer.", "print", "art", "I've got it"], ["Print it", "Check it against the picture when it comes off the printer.", "art", "art", "It's printed", function () { setStatus("printed"); }]];
       if (o.status === "printed") return [l ? ["Put their link on the tag", "It will open " + linkUrl(l) + ". On an Android phone in Chrome, press the button and hold the tag to it. On anything else it copies the link for an NFC app.", "", "ov", "Put it on the tag", function () { writeTag(l); }, null, "Done, next"] : ["Set up their tap link", "This order has no tap link yet. Make it now, then come back here.", "", "ov", "Set up the link", function () { $("dmklink").click(); }], ["Stick it on and post it", "Stick the tag on the back, behind the ring symbol. Pack it, post it, and type the tracking number here.", "ship", "ov", "I've posted it", ship]];
-      if (o.status === "shipped") return [["Tell " + first + " it's on its way", "Check the message below, then press Send this email.", "mail", "msg", "All done", function () { go("orders"); }, mailStep("shipped")]];
+      if (o.status === "shipped") return [["Tell " + first + " it's on its way", (l && l.plan ? "The link to their Plus+ page is already in the message. " : "") + "Check it below, then press Send this email.", "mail", "msg", "All done", function () { go("orders"); }, mailStep("shipped")]];
       return [["This order is cancelled", "Nothing more to do.", "", "ov", ""]];
     }
     function renderNext(o) {

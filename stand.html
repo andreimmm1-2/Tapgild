@@ -101,7 +101,7 @@
     .wd .st3 { height: 13.5rem; } .side .card { padding: 1.2rem 1.4rem; }
     @media (min-width: 1000px) { main { padding-top: 1.8rem; } .hd { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; border-bottom: 1px solid var(--line); } .hd h1 { padding-bottom: .9rem; overflow-wrap: anywhere; } .hd .snav { margin: 0 0 -1px; border: 0; flex: none; } }
   </style>
-  <link rel="stylesheet" href="board.css?v=20261224b">
+  <link rel="stylesheet" href="board.css?v=20261224d">
 </head>
 <body>
   <header class="bar"><a class="wm" href="index.html"><svg class="tgmark" aria-hidden="true" viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="15" fill="#111" stroke="#E8B94A" stroke-width="2"/><path d="M18 30H46M32 30V52" stroke="#E8B94A" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M24.21 21.5 A9 9 0 0 1 39.79 21.5" stroke="#E8B94A" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M19.01 18.5 A15 15 0 0 1 44.99 18.5" stroke="#E8B94A" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.6"/><path d="M13.81 15.5 A21 21 0 0 1 50.19 15.5" stroke="#E8B94A" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.3"/></svg>Tapgild</a><a href="order.html">Order</a><a href="index.html">Back to site</a></header>
@@ -115,11 +115,13 @@
     <div id="nop" class="two-up" hidden style="margin-top:2rem"><div class="card">
       <h2>Your stand is working</h2>
       <p>Tapping it opens your link, as normal. This page is part of the <span class="plus">Plus+</span> plan: monthly tap counts, the busiest days and hours, timed links, and changes to your link made for you. It's &pound;5 a month with the first 30 days free, and you can stop whenever you like.</p>
-      <p>You also get your own tap page, with up to 8 buttons in your stand's colours. <a href="stand.html?demo=1">Look around an example</a>.</p>
+      <p>You also get your own tap page, with up to 30 buttons in your stand's colours. <a href="stand.html?demo=1">Look around an example</a>.</p>
       <p>To start, just reply to any email from us and say so.</p></div>
       <div class="card"><h2>What Plus+ adds</h2><ol class="nums"><li><span><b>See your taps</b>This week, this month, and your busiest day and hour.</span></li><li><span><b>Your own tap page</b>Menu, bookings, reviews and more, behind one tap.</span></li><li><span><b>Timed links</b>A lunch menu from 12 to 3, then back to normal.</span></li><li><span><b>Changes made for you</b>Send the new link and we check it and switch it.</span></li></ol></div>
     </div>
-    <div id="lost" class="two-up" hidden style="margin-top:2rem"><div class="card"><h2>Find your link</h2><ol class="nums"><li><span><b>Open the latest email we sent you</b>Search your inbox for Tapgild, and check your junk folder.</span></li><li><span><b>Press the link to your stand's page</b>It's long, and only your shop has it. If part of it got cut off, it won't open.</span></li><li><span><b>Still stuck?</b>Reply to that email and we'll send it again.</span></li></ol></div>
+    <div id="lost" class="two-up" hidden style="margin-top:2rem"><div class="card"><h2>Log in</h2><p>No password needed. Use the order number from your emails and the email address you ordered with.</p>
+      <form id="lf" novalidate style="max-width:28rem"><label for="ln">Order number</label><input id="ln" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="TG-261222-AB3K"><label for="le">Email</label><input id="le" type="text" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="you@yourshop.co.uk"><button type="submit" id="lb">Log in</button><p id="lm" role="alert" style="min-height:1.4em"></p></form>
+      <p>No order number? Search your inbox for Tapgild and press the link to your page, or reply to any email from us and we'll send it again.</p></div>
       <div class="side"><div class="card"><h2>Waiting for an order?</h2><p>You can see where it is with your order number and email.</p><a class="btn" href="track.html">Track my order</a></div><div class="card"><h2>Just looking?</h2><p>See what a shop's private page is like, with made-up numbers.</p><a class="btn" style="background:#B79BFF" href="stand.html?demo=1">Look around an example</a></div></div></div>
     <div id="pro" hidden>
       <section data-v="home">
@@ -180,12 +182,12 @@
       </section>
     </div>
   </main>
-  <script src="config.js?v=20261224b"></script>
-  <script src="sticker.js?v=20261224b"></script>
-  <script src="scene3d.js?v=20261224b"></script>
-  <script src="board.js?v=20261224b"></script>
-  <script src="tappage.js?v=20261224b"></script>
-  <script src="guide.js?v=20261224b"></script>
+  <script src="config.js?v=20261224d"></script>
+  <script src="sticker.js?v=20261224d"></script>
+  <script src="scene3d.js?v=20261224d"></script>
+  <script src="board.js?v=20261224d"></script>
+  <script src="tappage.js?v=20261224d"></script>
+  <script src="guide.js?v=20261224d"></script>
   <script>
   (function () {
     var S = window.SITE || {}, $ = function (id) { return document.getElementById(id); };
@@ -246,7 +248,7 @@
       $("cur").textContent = pg.items.length ? "Your page: " + TapPage.names(pg) : v.destination || "";
       $("cur2").textContent = $("cur").textContent; $("mypage").textContent = ""; $("mypage").className = "phone" + (pg.items.length ? "" : " browse");
       if (pg.items.length) $("mypage").appendChild(TapPage.render(pg, { shop: v.shop, preview: true }));
-      else { var host = ""; try { host = new URL(v.destination).hostname.replace(/^www\./, ""); } catch (e) {} $("mypage").innerHTML = '<svg viewBox="0 0 48 48" fill="none" stroke="#E8B94A" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M20 28l8-8M17 23l-4 4a7 7 0 0 0 10 10l4-4M31 25l4-4a7 7 0 0 0-10-10l-4 4"/></svg>'; $("mypage").appendChild(el("b", host || "Your link")); $("mypage").appendChild(el("span", "A tap goes straight here. Want a page with up to 8 buttons instead? Ask for it under Change.")); }
+      else { var host = ""; try { host = new URL(v.destination).hostname.replace(/^www\./, ""); } catch (e) {} $("mypage").innerHTML = '<svg viewBox="0 0 48 48" fill="none" stroke="#E8B94A" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M20 28l8-8M17 23l-4 4a7 7 0 0 0 10 10l4-4M31 25l4-4a7 7 0 0 0-10-10l-4 4"/></svg>'; $("mypage").appendChild(el("b", host || "Your link")); $("mypage").appendChild(el("span", "A tap goes straight here. Want a page with up to 30 buttons instead? Ask for it under Change.")); }
       if (!PE.touched) { var g = TapPage.guess(v.destination); PE.set(pg.items.length ? pg : { items: g ? [g] : [] }); prev(); }
       var sc = (v.schedules || []).filter(function (s) { return s.active; }), sl = $("sched"); while (sl.firstChild) sl.removeChild(sl.firstChild);
       sc.forEach(function (s) { var li = el("li", s.destination); li.appendChild(el("small", (s.label ? s.label + ": " : "") + when(s))); sl.appendChild(li); });
@@ -382,9 +384,18 @@
       var b = el("button", x[0]); b.type = "button"; b.appendChild(el("small", x[1])); $("ideas").appendChild(b);
       b.addEventListener("click", function () { kind = "schedule"; days = {}; x[2].forEach(function (d) { days[d] = true; }); Array.prototype.forEach.call($("sdays").children, function (c, i) { press(c, days[i + 1]); }); $("slabel").value = x[0]; $("sfrom").value = x[3]; $("sto").value = x[4]; $("sstart").value = $("send1").value = ""; fsay(""); sync(); RG.go(1); $("dest").focus(); });
     });
+    $("lf").addEventListener("submit", function (e) {
+      e.preventDefault(); var n = $("ln").value.trim(), m = $("le").value.trim(), b = $("lb"), out = function (t) { $("lm").textContent = t; b.disabled = false; b.textContent = "Log in"; };
+      if (!n || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)) return out("Type your order number and the email you ordered with."); b.disabled = true; b.textContent = "Checking\u2026"; $("lm").textContent = "";
+      fetch(S.supabaseUrl + "/rest/v1/rpc/track_order", { method: "POST", headers: { "Content-Type": "application/json", apikey: S.supabaseAnonKey, Authorization: "Bearer " + S.supabaseAnonKey }, body: JSON.stringify({ p_number: n, p_email: m }) }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }).then(function (r) {
+        if (!r.ok) return out(/too many/i.test(JSON.stringify(r.j)) ? "Too many tries. Please wait ten minutes and try again." : "Something went wrong. Please try again in a minute."); var o = r.j; if (!o) return out("We couldn't find an order with that number and email. Check both match your emails from us.");
+        if (o.stand && o.stand.p && o.stand.t) { location.href = "stand.html?p=" + encodeURIComponent(o.stand.p) + "&t=" + encodeURIComponent(o.stand.t); return; }
+        out(o.status === "cancelled" ? "That order was cancelled, so it has no page." : o.plan && o.status !== "shipped" ? "Your page opens once your stand is posted. We'll email you when it is." : "That order isn't on Plus+. Reply to any email from us if you'd like to add it.");
+      }).catch(function () { out("Couldn't reach us. Check your connection and try again."); });
+    });
     function fixLink(v) { v = v.trim(); return TapPage.kinds.website[3](v); }
     if (DEMO) { $("demo").hidden = false; document.title = "Example private page"; }
-    if (!DEMO && (!P || T.length < 20 || !S.supabaseUrl || !S.supabaseAnonKey)) { say("This link isn't complete. Please use the link in the email we sent you."); $("lost").hidden = false; return; }
+    if (!DEMO && (!P || T.length < 20 || !S.supabaseUrl || !S.supabaseAnonKey)) { say("This link isn't complete. Please use the link in the email we sent you."); if (!P && !T) { say(""); $("h").textContent = "Your Plus+ page"; } $("lost").hidden = false; return; }
     function whenErr() { var f = $("sfrom").value, t = $("sto").value, a = $("sstart").value, z = $("send1").value; if (!f !== !t || f && f === t) return "Pick both a from and an until time, or leave both empty."; if (a && z && z < a) return "The last day is before the first day."; return Object.keys(days).some(function (x) { return days[x]; }) || f || a || z ? "" : "Pick when it should switch: some days, a time or a date."; }
     function sum() {
       var d = $("dest").value.trim(); if (kind === "page") return "Your page will have: " + TapPage.names({ items: PE.get().items.map(function (i) { return i.u || i.k === "wifi" ? i : { k: i.k, l: i.l, u: "https://www.google.com/" }; }) }); if (kind === "change") return "A tap will open " + d;
